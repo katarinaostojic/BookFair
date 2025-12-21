@@ -10,6 +10,7 @@
     <Folder Include="Models\" />
     <Folder Include="DAO\" />
     <Folder Include="Interfaces\" />
+    <Folder Include="Storage\" />
     <Folder Include="Utils\" />
     <Folder Include="Services\" />
   </ItemGroup>
