@@ -9,16 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookFair.WPF", "BookFair.WP
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookFair.Console", "BookFair.Console\BookFair.Console.csproj", "{5DC2CC9F-91CD-4219-B586-97624CF9D3E9}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
-	ProjectSection(SolutionItems) = preProject
-		adresses.csv = adresses.csv
-		authors.csv = authors.csv
-		books.csv = books.csv
-		publishers.csv = publishers.csv
-		purchases.csv = purchases.csv
-		visitors.csv = visitors.csv
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

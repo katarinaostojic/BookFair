@@ -13,9 +13,9 @@ public class Storage<T> where T : ISerializable, new()
     {
         char sep = Path.DirectorySeparatorChar;
 
-        string dataDir = ".." + sep + ".." + sep + ".." + sep + "Data";
+        string dataDir = ".." + sep + ".." + sep + ".." + sep + "BookFair.Core" + sep + "Data";
 
-        if(!Directory.Exists(dataDir))
+        if (!Directory.Exists(dataDir))
             Directory.CreateDirectory(dataDir);
 
         _filePath = dataDir + sep + fileName;
