@@ -18,7 +18,7 @@ namespace BookFair.Core.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public DateTime DateOfBirth { get; set; }
-        //public string Address { get; set; }
+        public Address Address { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
         public string MembershipNumberCard { get; set; }
@@ -43,13 +43,14 @@ namespace BookFair.Core.Models
             WishList = new List<string>();
         }
 
-        // Parse from CSV row
+        
         public void FromCSV(string[] values)
         {
             FirstName = values[0];
             LastName = values[1];
             DateOfBirth = DateTime.Parse(values[2]);
-            //Address = values[3];
+            Address = new Address();
+            Address.FromCSV(values[3].Split('|'));
             PhoneNumber = values[4];
             Email = values[5];
             MembershipNumberCard = values[6];
@@ -60,7 +61,6 @@ namespace BookFair.Core.Models
             WishList = values[11].Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
         }
 
-        // Convert to CSV row
         public string[] ToCSV()
         {
             return new string[]
@@ -68,7 +68,7 @@ namespace BookFair.Core.Models
                 FirstName,
                 LastName,
                 DateOfBirth.ToString("yyyy-MM-dd"),
-                //Address,
+                string.Join("|", Address.ToCSV()),
                 PhoneNumber,
                 Email,
                 MembershipNumberCard,

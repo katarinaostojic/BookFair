@@ -15,7 +15,6 @@ namespace BookFair.Core.DAO
         }
 
         
-        // 8.1 ADD VISITOR
         public Visitor AddVisitor(Visitor visitor)
         {
             _visitors.Add(visitor);
@@ -24,7 +23,7 @@ namespace BookFair.Core.DAO
         }
 
         
-        // 8.3 DELETE VISITOR
+        
         public Visitor? DeleteVisitor(string membershipNumber)
         {
             Visitor? visitor = GetVisitorByMembershipNumber(membershipNumber);
@@ -36,14 +35,14 @@ namespace BookFair.Core.DAO
         }
 
         
-        // HELPER – GET BY MEMBERSHIP NUMBER
+        
         public Visitor? GetVisitorByMembershipNumber(string membershipNumber)
         {
             return _visitors.Find(v => v.MembershipNumberCard == membershipNumber);
         }
 
 
-        // 8.2 EDIT VISITOR
+        
         public Visitor? EditVisitor(Visitor updated)
         {
             Visitor? existing = GetVisitorByMembershipNumber(updated.MembershipNumberCard);
@@ -52,7 +51,7 @@ namespace BookFair.Core.DAO
             existing.FirstName = updated.FirstName;
             existing.LastName = updated.LastName;
             existing.DateOfBirth = updated.DateOfBirth;
-            //existing.Address = updated.Address;
+            existing.Address = updated.Address;
             existing.PhoneNumber = updated.PhoneNumber;
             existing.Email = updated.Email;
             existing.CurrentYearOfMembership = updated.CurrentYearOfMembership;
@@ -66,7 +65,6 @@ namespace BookFair.Core.DAO
         }
 
 
-        // 8.4 GET ALL VISITORS
         public List<Visitor> GetAllVisitors()
         {
             return _visitors;
