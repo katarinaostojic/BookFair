@@ -6,17 +6,19 @@ using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 
+using BookFair.Core.Serialization;
+
 namespace BookFair.Core.Models
 {
     public enum MembershipStatus { R, //redovan
                                    V //VIP
                                  }
-    public class Visitor
+    public class Visitor : ISerializable
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public DateTime DateOfBirth { get; set; }
-        public string Address { get; set; }
+        //public string Address { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
         public string MembershipNumberCard { get; set; }
@@ -47,7 +49,7 @@ namespace BookFair.Core.Models
             FirstName = values[0];
             LastName = values[1];
             DateOfBirth = DateTime.Parse(values[2]);
-            Address = values[3];
+            //Address = values[3];
             PhoneNumber = values[4];
             Email = values[5];
             MembershipNumberCard = values[6];
@@ -66,7 +68,7 @@ namespace BookFair.Core.Models
                 FirstName,
                 LastName,
                 DateOfBirth.ToString("yyyy-MM-dd"),
-                Address,
+                //Address,
                 PhoneNumber,
                 Email,
                 MembershipNumberCard,
