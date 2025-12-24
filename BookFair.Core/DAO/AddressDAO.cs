@@ -46,7 +46,7 @@ public class AddressDAO
         return address;
 
     }
-    private Address? getAddressId(int id)
+    public Address? getAddressId(int id)
     {
         return _addresses.Find(a => a.Id == id);
     }
