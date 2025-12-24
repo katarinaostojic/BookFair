@@ -1,73 +1,100 @@
 ﻿using BookFair.Core.Models;
 using BookFair.Core.Storage;
+using System.Net;
+using System.Numerics;
 
-namespace BookFair.Core.DAO
+namespace BookFair.Core.DAO;
+
+public class VisitorDAO
 {
-    internal class VisitorDAO
+    private readonly List<Visitor> _visitors;
+    private readonly Storage<Visitor> _storage;
+    
+    public VisitorDAO()
     {
-        private readonly List<Visitor> _visitors;
-        private readonly Storage<Visitor> _storage;
+        _storage = new Storage<Visitor>("visitors.csv");
+        _visitors = _storage.Load();
+    }
 
-        public VisitorDAO()
-        {
-            _storage = new Storage<Visitor>("visitors.csv");
-            _visitors = _storage.Load();
-        }
+    private int GenerateId()
+    {
+        if (_visitors.Count == 0) return 1; //krecu id-evi od jedan
+        return _visitors[^1].Id + 1;
+    }
 
-        
-        public Visitor AddVisitor(Visitor visitor)
-        {
-            _visitors.Add(visitor);
-            _storage.Save(_visitors);
-            return visitor;
-        }
-
-        
-        
-        public Visitor? DeleteVisitor(string membershipNumber)
-        {
-            Visitor? visitor = GetVisitorByMembershipNumber(membershipNumber);
-            if (visitor == null) return null;
-
-            _visitors.Remove(visitor);
-            _storage.Save(_visitors);
-            return visitor;
-        }
+    public Visitor AddVisitor(Visitor visitor)
+    {
+        visitor.Id = GenerateId();
+        _visitors.Add(visitor);
+        _storage.Save(_visitors);
+        return visitor;
+    }
 
         
         
-        public Visitor? GetVisitorByMembershipNumber(string membershipNumber)
-        {
-            return _visitors.Find(v => v.MembershipNumberCard == membershipNumber);
-        }
+    public Visitor? DeleteVisitor(int id)
+    {
+        Visitor? visitor = getVisitorId(id);
+        if (visitor == null) return null;
+
+        _visitors.Remove(visitor);
+        _storage.Save(_visitors);
+        return visitor;
+    }
+
+        
+        
+    public Visitor? getVisitorId(int id)
+    {
+        return _visitors.Find(v => v.Id == id);
+    }
 
 
         
-        public Visitor? EditVisitor(Visitor updated)
-        {
-            Visitor? existing = GetVisitorByMembershipNumber(updated.MembershipNumberCard);
-            if (existing == null) return null;
+    public Visitor? EditVisitor(int id, string firstName, string lastName, DateTime dob, Address a, string phone, string email,
+                    string mnc, int cyom, MembershipStatus ms, int ars)
+    {
+        Visitor? existing = getVisitorId(id);
+        if (existing == null) return null;
 
-            existing.FirstName = updated.FirstName;
-            existing.LastName = updated.LastName;
-            existing.DateOfBirth = updated.DateOfBirth;
-            existing.Address = updated.Address;
-            existing.PhoneNumber = updated.PhoneNumber;
-            existing.Email = updated.Email;
-            existing.CurrentYearOfMembership = updated.CurrentYearOfMembership;
-            existing.VisitorStatus = updated.VisitorStatus;
-            existing.AverageReviewScore = updated.AverageReviewScore;
-            existing.ListOfPurchasedBooks = updated.ListOfPurchasedBooks;
-            existing.WishList = updated.WishList;
+        existing.FirstName = firstName;
+        existing.LastName = lastName;
+        existing.DateOfBirth = dob;
+        existing.AddressId = a.Id;
+        existing.PhoneNumber = phone;
+        existing.Email = email;
+        existing.MembershipNumberCard = mnc;
+        existing.CurrentYearOfMembership = cyom;
+        existing.VisitorStatus = ms;
+        existing.AverageReviewScore = ars;
 
-            _storage.Save(_visitors);
-            return existing;
-        }
+        _storage.Save(_visitors);
+        return existing;
+    }
 
+    public Visitor? EditVisitor(Visitor v)
+    {
+        Visitor? existing = getVisitorId(v.Id);
+        if (existing == null) return null;
 
-        public List<Visitor> GetAllVisitors()
-        {
-            return _visitors;
-        }
+        existing.FirstName = v.FirstName;
+        existing.LastName = v.LastName;
+        existing.DateOfBirth = v.DateOfBirth;
+        existing.AddressId = v.AddressId;
+        existing.PhoneNumber = v.PhoneNumber;
+        existing.Email = v.Email;
+        existing.MembershipNumberCard = v.MembershipNumberCard;
+        existing.CurrentYearOfMembership = v.CurrentYearOfMembership;
+        existing.VisitorStatus = v.VisitorStatus;
+        existing.AverageReviewScore = v.AverageReviewScore;
+
+        _storage.Save(_visitors);
+        return existing;
+    }
+
+    public List<Visitor> getAllVisitors()
+    {
+        return _visitors;
     }
 }
+
