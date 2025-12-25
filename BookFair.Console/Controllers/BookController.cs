@@ -36,7 +36,7 @@ public class BookController
             System.Console.WriteLine("2. Add New Book");
             System.Console.WriteLine("3. Update Book");
             System.Console.WriteLine("4. Remove Book");
-            System.Console.WriteLine("0. Back to Main Menu");
+            System.Console.WriteLine("0. Back to main menu");
             System.Console.Write("Select an option: ");
 
             string choice = System.Console.ReadLine() ?? "";

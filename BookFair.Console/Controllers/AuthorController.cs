@@ -36,7 +36,7 @@ public class AuthorController
             System.Console.WriteLine("2. Add New Author");
             System.Console.WriteLine("3. Update Author");
             System.Console.WriteLine("4. Remove Author");
-            System.Console.WriteLine("0. Back");
+            System.Console.WriteLine("0. Back to main menu");
             System.Console.Write("Select an option: ");
 
             string choice = System.Console.ReadLine() ?? "";
