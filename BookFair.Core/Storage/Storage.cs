@@ -13,7 +13,7 @@ public class Storage<T> where T : ISerializable, new()
     {
         char sep = Path.DirectorySeparatorChar;
 
-        string dataDir = ".." + sep + ".." + sep + ".." + sep + "BookFair.Core" + sep + "Data";
+        string dataDir = ".." + sep + ".." + sep + ".." + sep + ".." + sep + "BookFair.Core" + sep + "Data";
 
         if (!Directory.Exists(dataDir))
             Directory.CreateDirectory(dataDir);
