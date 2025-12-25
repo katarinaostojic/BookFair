@@ -116,7 +116,14 @@ public class Author : ISerializable
         sb.Append($"First Name: {FirstName} \n");
         sb.Append($"Last Name: {LastName} \n");
         sb.Append($"Date of Birth: {DateOfBirth.ToShortDateString()} \n");
-        sb.Append($"Adresa: {Address} \n");
+        if (Address != null)
+        {
+            sb.Append($"Adresa: {Address.Street} {Address.Number}, {Address.City}, {Address.Country} \n");
+        }
+        else
+        {
+            sb.Append($"Adresa: [ID: {AddressId}] (Nisu učitani detalji adrese) \n");
+        }
         sb.Append($"Email: {Email} \n");
         sb.Append($"Phone number: {PhoneNumber} \n");
         sb.Append($"Id-Card number: {IdCardNumber} \n");

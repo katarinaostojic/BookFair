@@ -10,6 +10,10 @@ namespace BookFair.Console
             AddressDAO addressDao = new AddressDAO();
             AddressController addressController = new AddressController(addressDao);
             addressController.RunMenu();
+
+            AuthorDAO authorDao = new AuthorDAO(addressDao);
+            AuthorController authorController = new AuthorController(authorDao, addressDao);
+            authorController.RunMenu();
         }
     }
 }
