@@ -11,8 +11,4 @@
     <ProjectReference Include="..\BookFair.Core\BookFair.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Commands\PublisherCommands\" />
-  </ItemGroup>
-
 </Project>
