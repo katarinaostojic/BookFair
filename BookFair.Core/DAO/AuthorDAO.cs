@@ -11,7 +11,6 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace BookFair.Core.DAO;
 public class AuthorDAO
 {
-
     private readonly List<Author> _authors;
     private readonly Storage<Author> _storage;
     private readonly AddressDAO _addressDAO;
