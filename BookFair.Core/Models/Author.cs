@@ -32,7 +32,7 @@ public class Author : ISerializable
 
     public int YearsOfExperience { get; set; }
 
-    //public List<Book> Books { get; set; }
+    public List<Book> Books { get; set; }
 
     public Author() 
     {
@@ -45,7 +45,7 @@ public class Author : ISerializable
         Email = string.Empty;
         IdCardNumber = string.Empty;
         YearsOfExperience = -1;
-       // Books = new List<Book>();
+        Books = new List<Book>();
  
     }
 
@@ -61,7 +61,7 @@ public class Author : ISerializable
         PhoneNumber = phone;
         IdCardNumber = idCard;
         YearsOfExperience = xp;
-        //Books = new List<Book>();
+        Books = new List<Book>();
 
     }
 
@@ -77,7 +77,7 @@ public class Author : ISerializable
         PhoneNumber = phone;
         IdCardNumber = idCard;
         YearsOfExperience = xp;
-       // Books = new List<Book>();
+        Books = new List<Book>();
 
     }
 
@@ -123,7 +123,7 @@ public class Author : ISerializable
         sb.Append($"Years of experience: {YearsOfExperience} \n");
         sb.Append("List of books: ");
 
-        /* if (Books != null && Books.Count > 0)
+        if (Books != null && Books.Count > 0)
         {
              sb.Append(string.Join(", ", Books.Select(b => b.Title)));
         }
@@ -131,7 +131,7 @@ public class Author : ISerializable
         {
              sb.Append("This author has written no books!");
         }
-        */
+        
 
         return sb.ToString();
     }
