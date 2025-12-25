@@ -10,10 +10,16 @@ namespace BookFair.Console
             AddressDAO addressDao = new AddressDAO();
             AuthorDAO authorDao = new AuthorDAO(addressDao);
             BookDAO bookDao = new BookDAO(authorDao);
+            VisitorDAO visitorDao = new VisitorDAO(addressDao);
+            PublisherDAO publisherDao = new PublisherDAO(authorDao);
+            PurchaseDAO purchaseDao = new PurchaseDAO(visitorDao, bookDao);
 
             AddressController addressController = new AddressController(addressDao);
             AuthorController authorController = new AuthorController(authorDao, addressDao);
             BookController bookController = new BookController(bookDao, authorDao);
+            VisitorController visitorController = new VisitorController(visitorDao, addressDao);
+            PublisherController publisherController = new PublisherController(publisherDao, authorDao);
+            PurchaseController purchaseController = new PurchaseController(purchaseDao, visitorDao, bookDao);
 
             while (true)
             {
@@ -21,6 +27,9 @@ namespace BookFair.Console
                 System.Console.WriteLine("1: Addresses");
                 System.Console.WriteLine("2: Authors");
                 System.Console.WriteLine("3: Books");
+                System.Console.WriteLine("4: Visitors");   
+                System.Console.WriteLine("5: Publishers"); 
+                System.Console.WriteLine("6: Purchases");  
                 System.Console.WriteLine("0: Exit");
 
                 string input = System.Console.ReadLine() ?? "0";
@@ -37,6 +46,18 @@ namespace BookFair.Console
                         break;
                     case "3":
                         bookController.RunMenu();
+                        break;
+                    case "4":
+                        visitorController.RunMenu();
+                        break;
+                    case "5":
+                        publisherController.RunMenu();
+                        break;
+                    case "6":
+                        purchaseController.RunMenu();
+                        break;
+                    default:
+                        System.Console.WriteLine("Invalid option, try again.");
                         break;
                 }
             }
