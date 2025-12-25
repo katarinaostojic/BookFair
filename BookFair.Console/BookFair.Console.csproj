@@ -12,8 +12,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-    <Folder Include="Commands\" />
+    <Folder Include="Commands\AuthorCommands\" />
+    <Folder Include="Commands\BookCommands\" />
+    <Folder Include="Commands\PurchaseCommands\" />
+    <Folder Include="Commands\PublisherCommands\" />
+    <Folder Include="Commands\VisitorCommands\" />
   </ItemGroup>
 
 </Project>

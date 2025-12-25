@@ -1,10 +1,15 @@
-﻿namespace BookFair.Console
+﻿using BookFair.Console.Controllers;
+using BookFair.Core.DAO;
+
+namespace BookFair.Console
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
-            System.Console.WriteLine("Hello, World!");
+            AddressDAO addressDao = new AddressDAO();
+            AddressController addressController = new AddressController(addressDao);
+            addressController.RunMenu();
         }
     }
 }
