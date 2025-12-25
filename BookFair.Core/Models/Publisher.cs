@@ -14,7 +14,8 @@ namespace BookFair.Core.Models
         public Author HeadOfPublisher { get; set; }
         public int AuthorId { get; set; }
         public List<Author> Authors { get; set; }
-        //public List<Book> Books { get; set; }
+        public List<int> AuthorIds { get; set; }
+        public List<Book> Books { get; set; }
 
         public Publisher()
         {
@@ -22,10 +23,11 @@ namespace BookFair.Core.Models
             PublisherName = string.Empty;
             HeadOfPublisher = new Author();
             Authors = new List<Author>();
-            //Books = new List<Book>();
+            AuthorIds = new List<int>();
+            Books = new List<Book>();
         }
 
-        public Publisher(int id, string name, Author hop, int authorId)
+        public Publisher(int id, string name, Author hop, int authorId, List<int> authorIds)
         {
             Id = id;
             PublisherName = name;
@@ -40,10 +42,11 @@ namespace BookFair.Core.Models
             }
             AuthorId = authorId;
             Authors = new List<Author>();
-            //Books = new List<Book>();
+            AuthorIds = authorIds;
+            Books = new List<Book>();
         }
 
-        public Publisher(string name, Author hop, int authorId)
+        public Publisher(string name, Author hop, int authorId, List<int> authorIds)
         {
             Id = -1;
             PublisherName = name;
@@ -57,16 +60,20 @@ namespace BookFair.Core.Models
             }
             AuthorId = authorId;
             Authors = new List<Author>();
-            //Books = new List<Book>();
+            AuthorIds = authorIds;
+            Books = new List<Book>();
         }
 
         public string[] ToCSV()
         {
+            string authorIdsCsv = string.Join(";", AuthorIds);
+
             string[] csvValues =
             {
                 Id.ToString(),
                 PublisherName,
-                AuthorId != null ? AuthorId.ToString() : "-1"
+                AuthorId != null ? AuthorId.ToString() : "-1",
+                authorIdsCsv
             };
             return csvValues;
         }
@@ -76,6 +83,16 @@ namespace BookFair.Core.Models
             Id = int.Parse(values[0]);
             PublisherName = values[1];
             AuthorId = int.Parse(values[2]);
+            if (!string.IsNullOrEmpty(values[3]))
+            {
+                AuthorIds = values[3].Split(';')
+                                     .Select(int.Parse)
+                                     .ToList();
+            }
+            else
+            {
+                AuthorIds = new List<int>();
+            }
         }
 
         public override string ToString()
@@ -88,14 +105,14 @@ namespace BookFair.Core.Models
             sb.AppendLine("Authors: ");
             if (Authors != null && Authors.Count > 0)
             {
-                sb.AppendLine(string.Join(", ", Authors.Select(a => a.FirstName + " " + a.LastName)));
+                sb.Append(string.Join(", ", Authors.Select(a => $"{a.FirstName} {a.LastName}")));
             }
             else
             {
-                sb.AppendLine("No authors listed.");
+                sb.Append($"Ids ({string.Join(";", AuthorIds)})");
             }
 
-            /*sb.AppendLine("Books: ");
+            sb.AppendLine("Books: ");
             if (Books != null && Books.Count > 0)
             {
                 sb.AppendLine(string.Join(", ", Books.Select(b => b.Title)));
@@ -103,7 +120,7 @@ namespace BookFair.Core.Models
             else
             {
                 sb.AppendLine("No books listed.");
-            } */
+            } 
 
             return sb.ToString();
         }

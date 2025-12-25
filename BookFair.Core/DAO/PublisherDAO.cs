@@ -12,15 +12,37 @@ namespace BookFair.Core.DAO
     {
         private readonly List<Publisher> _publishers;
         private readonly Storage<Publisher> _storage;
+        private readonly AuthorDAO _authorDAO;
 
-        public PublisherDAO()
+        public PublisherDAO(AuthorDAO authorDAO)
         {
+            _authorDAO = authorDAO;
             _storage = new Storage<Publisher>("publishers.csv");
             _publishers = _storage.Load();
+
+            // Povezivanje Id-eva autora sa njihovim objektima
+            foreach (Publisher publisher in _publishers)
+            {
+                BindAuthors(publisher);
+            }
+        }
+
+        private void BindAuthors(Publisher publisher)
+        {
+            //mora biti prvo prazna lista
+            publisher.Authors.Clear();
+            foreach (int id in publisher.AuthorIds)
+            {
+                Author? author = _authorDAO.GetAllAuthors().Find(a => a.Id == id);
+                if (author != null)
+                {
+                    publisher.Authors.Add(author);
+                }
+            }
         }
         private int GenerateId()
         {
-            if (_publishers.Count == 0) return 1; // Kreću id-evi od jedan
+            if (_publishers.Count == 0) return 1; 
             return _publishers[^1].Id + 1;
         }
         public Publisher AddPublisher(Publisher publisher)
@@ -28,6 +50,7 @@ namespace BookFair.Core.DAO
             publisher.Id = GenerateId();
             _publishers.Add(publisher);
             _storage.Save(_publishers);
+            BindAuthors(publisher);
             return publisher;
         }
         public Publisher? DeletePublisher(int id)
@@ -43,7 +66,7 @@ namespace BookFair.Core.DAO
         {
             return _publishers.Find(p => p.Id == id);
         }
-        public Publisher? EditPublisher(int id, string name, Author hop, int authorId)
+        public Publisher? EditPublisher(int id, string name, Author hop, int authorId, List<int> authorIds)
         {
             Publisher? existing = GetPublisherId(id);
             if (existing == null) return null;
@@ -59,6 +82,8 @@ namespace BookFair.Core.DAO
                 existing.HeadOfPublisher = null;
             }
             existing.AuthorId = hop.Id;
+            existing.AuthorIds = authorIds;
+            BindAuthors(existing);
             _storage.Save(_publishers);
             return existing;
         }
@@ -70,6 +95,8 @@ namespace BookFair.Core.DAO
             existing.PublisherName = p.PublisherName;
             existing.HeadOfPublisher = p.HeadOfPublisher;
             existing.AuthorId = p.AuthorId;
+            existing.AuthorIds = p.AuthorIds;
+            BindAuthors(existing);
 
             _storage.Save(_publishers);
             return existing;
