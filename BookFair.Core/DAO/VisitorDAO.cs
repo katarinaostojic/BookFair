@@ -9,16 +9,23 @@ public class VisitorDAO
 {
     private readonly List<Visitor> _visitors;
     private readonly Storage<Visitor> _storage;
-    
-    public VisitorDAO()
+    private readonly AddressDAO _addressDAO;
+
+    public VisitorDAO(AddressDAO addressDAO)
     {
+        _addressDAO = addressDAO;
         _storage = new Storage<Visitor>("visitors.csv");
         _visitors = _storage.Load();
+
+        foreach (Visitor visitor in _visitors)
+        {
+            visitor.Address = _addressDAO.getAddressId(visitor.AddressId);
+        }
     }
 
     private int GenerateId()
     {
-        if (_visitors.Count == 0) return 1; //krecu id-evi od jedan
+        if (_visitors.Count == 0) return 1; 
         return _visitors[^1].Id + 1;
     }
 
@@ -80,6 +87,7 @@ public class VisitorDAO
         existing.FirstName = v.FirstName;
         existing.LastName = v.LastName;
         existing.DateOfBirth = v.DateOfBirth;
+        existing.Address = _addressDAO.getAddressId(v.AddressId);
         existing.AddressId = v.AddressId;
         existing.PhoneNumber = v.PhoneNumber;
         existing.Email = v.Email;

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookFair.Core.DAO
 {
-    internal class PublisherDAO
+    public class PublisherDAO
     {
         private readonly List<Publisher> _publishers;
         private readonly Storage<Publisher> _storage;
@@ -29,7 +29,6 @@ namespace BookFair.Core.DAO
 
         private void BindAuthors(Publisher publisher)
         {
-            //mora biti prvo prazna lista
             publisher.Authors.Clear();
             foreach (int id in publisher.AuthorIds)
             {
