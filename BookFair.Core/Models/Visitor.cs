@@ -27,8 +27,8 @@ namespace BookFair.Core.Models
         public int CurrentYearOfMembership { get; set; }
         public MembershipStatus VisitorStatus { get; set; }     
         public double AverageReviewScore { get; set; }
-        //public List<Book> ListOfPurchasedBooks { get; set; }
-        public List<string> WishList { get; set; }
+        public List<Book> ListOfPurchasedBooks { get; set; }
+        public List<int> WishList { get; set; }
 
         public Visitor()
         {
@@ -43,8 +43,8 @@ namespace BookFair.Core.Models
             CurrentYearOfMembership = 0;
             VisitorStatus = MembershipStatus.R;
             AverageReviewScore = 0;
-            //ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<string>();
+            ListOfPurchasedBooks = new List<Book>();
+            WishList = new List<int>();
         }
 
         public Visitor(int id, string firstName, string lastName, DateTime dob, Address ast, int addressid, string phone, string email,
@@ -62,8 +62,8 @@ namespace BookFair.Core.Models
             CurrentYearOfMembership = cyom;
             VisitorStatus = ms;
             AverageReviewScore = ars;
-            //ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<string>();
+            ListOfPurchasedBooks = new List<Book>();
+            WishList = new List<int>();
         }
 
         public Visitor(string firstName, string lastName, DateTime dob, Address ast, int addressid, string phone, string email,
@@ -81,8 +81,8 @@ namespace BookFair.Core.Models
             CurrentYearOfMembership = cyom;
             VisitorStatus = ms;
             AverageReviewScore = ars;
-            //ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<string>();
+            ListOfPurchasedBooks = new List<Book>();
+            WishList = new List<int>();
         }
 
         public string[] ToCSV()
@@ -104,6 +104,7 @@ namespace BookFair.Core.Models
                 Email,
                 MembershipNumberCard,
                 CurrentYearOfMembership.ToString(),
+                statusTemp,
                 AverageReviewScore.ToString()
             };
             return csvValues;
@@ -147,16 +148,16 @@ namespace BookFair.Core.Models
             sb.AppendLine($"Year of Membership: {CurrentYearOfMembership}\n");
             sb.AppendLine($"Status: {statusTemp}\n");
             sb.AppendLine($"Average Score: {AverageReviewScore}\n");
-            /*sb.AppendLine($"Purchased Books: ");
+            sb.AppendLine($"Purchased Books: ");
             if (ListOfPurchasedBooks != null && ListOfPurchasedBooks.Count > 0)
             {
-                // Ovo će ispisati naslove knjiga razdvojene zarezom
                 sb.Append(string.Join(", ", ListOfPurchasedBooks.Select(b => b.Title)));
             }
             else
             {
                 sb.Append("There is no books!");
-            } */
+            }
+            sb.Append($"Wishlists: {WishList.Count} \n");
             return sb.ToString();
         }
 
