@@ -8,12 +8,18 @@ namespace BookFair.Console
         static void Main(string[] args)
         {
             AddressDAO addressDao = new AddressDAO();
+            AuthorDAO authorDao = new AuthorDAO(addressDao);
+            BookDAO bookDao = new BookDAO(authorDao);
+
             AddressController addressController = new AddressController(addressDao);
+            AuthorController authorController = new AuthorController(authorDao, addressDao);
+            BookController bookController = new BookController(bookDao, authorDao);
+           
             addressController.RunMenu();
 
-            AuthorDAO authorDao = new AuthorDAO(addressDao);
-            AuthorController authorController = new AuthorController(authorDao, addressDao);
+
             authorController.RunMenu();
+            bookController.RunMenu();
         }
     }
 }
