@@ -1,0 +1,73 @@
+﻿using BookFair.Core.DAO;
+using BookFair.Core.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BookFair.Console.Commands.PurchaseCommands
+{
+    public class AddPurchaseCommand
+    {
+        private readonly PurchaseDAO _purchaseDao;
+        private readonly VisitorDAO _visitorDao;
+        private readonly BookDAO _bookDao;
+
+        public AddPurchaseCommand(PurchaseDAO purchaseDao, VisitorDAO visitorDao, BookDAO bookDao)
+        {
+            _purchaseDao = purchaseDao;
+            _visitorDao = visitorDao;
+            _bookDao = bookDao;
+        }
+
+        public void Execute()
+        {
+            System.Console.WriteLine("\n--- ADD NEW PURCHASE ---");
+
+            //Izbor Posetioca
+            System.Console.WriteLine("\nAvailable Visitors:");
+            foreach (var v in _visitorDao.getAllVisitors())
+            {
+                System.Console.WriteLine($"{v.Id}: {v.FirstName} {v.LastName}");
+            }
+            System.Console.Write("Enter Visitor ID: ");
+            int visitorId = int.Parse(System.Console.ReadLine() ?? "0");
+            Visitor? visitor = _visitorDao.getVisitorId(visitorId);
+
+            //Izbor Knjige
+            System.Console.WriteLine("\nAvailable Books:");
+            foreach (var b in _bookDao.GetAllBooks())
+            {
+                System.Console.WriteLine($"{b.Id}: {b.Title} (Price: {b.Price})");
+            }
+            System.Console.Write("Enter Book ID: ");
+            int bookId = int.Parse(System.Console.ReadLine() ?? "0");
+            Book? book = _bookDao.GetBookId(bookId);
+
+            if (visitor == null || book == null)
+            {
+                System.Console.WriteLine("Error: Visitor or Book not found!");
+                return;
+            }
+
+            //Ostali podaci
+            System.Console.Write("Purchase Date (yyyy-mm-dd) [Enter for today]: ");
+            string dateInput = System.Console.ReadLine() ?? "";
+            DateTime date = string.IsNullOrEmpty(dateInput) ? DateTime.Now : DateTime.Parse(dateInput);
+
+            System.Console.Write("Rating (1-5): ");
+            int rating = int.Parse(System.Console.ReadLine() ?? "5");
+
+            System.Console.Write("Comment: ");
+            string comment = System.Console.ReadLine() ?? "";
+
+            // Kreiranje objekta (koristimo konstruktor bez ID-a, DAO će ga generisati)
+            Purchase newPurchase = new Purchase(visitor, visitorId, book, bookId, date, rating, comment);
+
+            _purchaseDao.AddPurchase(newPurchase);
+
+            System.Console.WriteLine("\nSuccessfully saved Purchase!");
+        }
+    }
+}

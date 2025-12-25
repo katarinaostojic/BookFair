@@ -1,0 +1,95 @@
+﻿using BookFair.Core.DAO;
+using BookFair.Core.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BookFair.Console.Commands.PurchaseCommands
+{
+    public class UpdatePurchaseCommand
+    {
+        private readonly PurchaseDAO _purchaseDao;
+        private readonly VisitorDAO _visitorDao;
+        private readonly BookDAO _bookDao;
+
+        public UpdatePurchaseCommand(PurchaseDAO purchaseDao, VisitorDAO visitorDao, BookDAO bookDao)
+        {
+            _purchaseDao = purchaseDao;
+            _visitorDao = visitorDao;
+            _bookDao = bookDao;
+        }
+
+        public void Execute()
+        {
+            System.Console.Write("Enter Purchase ID to update: ");
+            string inputId = System.Console.ReadLine() ?? "";
+
+            int id;
+            if (int.TryParse(inputId, out id))
+            {
+                Purchase? old = _purchaseDao.getPurchaseId(id);
+
+                if (old == null)
+                {
+                    System.Console.WriteLine("Purchase not found.");
+                    return;
+                }
+
+                System.Console.WriteLine("Enter new info (or press Enter to keep old):");
+
+                // Izmena Visitor-a
+                System.Console.WriteLine("\nAvailable Visitors:");
+                foreach (var v in _visitorDao.getAllVisitors())
+                {
+                    System.Console.WriteLine($"{v.Id}: {v.FirstName} {v.LastName}");
+                }
+                System.Console.Write($"New Visitor ID [{old.VisitorId}]: ");
+                string vIdInput = System.Console.ReadLine() ?? "";
+                int vId = string.IsNullOrEmpty(vIdInput) ? old.VisitorId : int.Parse(vIdInput);
+                Visitor? visitor = _visitorDao.getVisitorId(vId);
+
+                // Izmena Knjige
+                System.Console.WriteLine("\nAvailable Books:");
+                foreach (var b in _bookDao.GetAllBooks())
+                {
+                    System.Console.WriteLine($"{b.Id}: {b.Title}");
+                }
+                System.Console.Write($"New Book ID [{old.BookId}]: ");
+                string bIdInput = System.Console.ReadLine() ?? "";
+                int bId = string.IsNullOrEmpty(bIdInput) ? old.BookId : int.Parse(bIdInput);
+                Book? book = _bookDao.GetBookId(bId);
+
+                // Datum
+                System.Console.Write($"New Date [{old.PurchaseDate:yyyy-MM-dd}]: ");
+                string dateInput = System.Console.ReadLine() ?? "";
+                DateTime date = string.IsNullOrEmpty(dateInput) ? old.PurchaseDate : DateTime.Parse(dateInput);
+
+                // Ocena
+                System.Console.Write($"New Rating [{old.Rating}]: ");
+                string ratingInput = System.Console.ReadLine() ?? "";
+                int rating = string.IsNullOrEmpty(ratingInput) ? old.Rating : int.Parse(ratingInput);
+
+                // Komentar
+                System.Console.Write($"New Comment [{old.Comment}]: ");
+                string comment = System.Console.ReadLine() ?? "";
+                if (string.IsNullOrEmpty(comment)) { comment = old.Comment; }
+
+                if (visitor != null && book != null)
+                {
+                    _purchaseDao.EditPurchase(id, visitor, book, date, rating, comment);
+                    System.Console.WriteLine("Purchase updated!");
+                }
+                else
+                {
+                    System.Console.WriteLine("Update failed: Invalid Visitor or Book ID.");
+                }
+            }
+            else
+            {
+                System.Console.WriteLine("Invalid ID format.");
+            }
+        }
+    }
+}

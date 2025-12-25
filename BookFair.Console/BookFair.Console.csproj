@@ -13,7 +13,6 @@
 
   <ItemGroup>
     <Folder Include="Commands\PublisherCommands\" />
-    <Folder Include="Commands\PurchaseCommands\" />
   </ItemGroup>
 
 </Project>
