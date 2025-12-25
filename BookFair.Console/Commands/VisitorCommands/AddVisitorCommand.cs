@@ -1,0 +1,75 @@
+﻿using BookFair.Core.DAO;
+using BookFair.Core.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BookFair.Console.Commands.VisitorCommands
+{
+    public class AddVisitorCommand
+    {
+        private readonly VisitorDAO _visitorDao;
+        private readonly AddressDAO _addressDao;
+
+        public AddVisitorCommand(VisitorDAO visitorDao, AddressDAO addressDao)
+        {
+            _visitorDao = visitorDao;
+            _addressDao = addressDao;
+        }
+
+        public void Execute()
+        {
+            System.Console.WriteLine("\n--- ADD NEW VISITOR ---");
+
+            System.Console.Write("First Name: ");
+            string fn = System.Console.ReadLine() ?? "";
+            System.Console.Write("Last Name: ");
+            string ln = System.Console.ReadLine() ?? "";
+
+            System.Console.Write("Date of Birth (yyyy-mm-dd): ");
+            DateTime dob = DateTime.Parse(System.Console.ReadLine() ?? "2000-01-01");
+
+            System.Console.Write("Phone Number: ");
+            string phone = System.Console.ReadLine() ?? "";
+
+            System.Console.Write("Email: ");
+            string email = System.Console.ReadLine() ?? "";
+
+            System.Console.Write("Membership Card Number: ");
+            string mnc = System.Console.ReadLine() ?? "";
+
+            System.Console.Write("Current Year of Membership: ");
+            int cyom = int.Parse(System.Console.ReadLine() ?? "0");
+
+            System.Console.Write("Status (R - Regular, V - VIP): ");
+            string statusInput = System.Console.ReadLine()?.ToUpper() ?? "R";
+            MembershipStatus status = (statusInput == "V") ? MembershipStatus.V : MembershipStatus.R;
+
+            System.Console.Write("Average Review Score: ");
+            double ars = double.Parse(System.Console.ReadLine() ?? "0");
+
+            System.Console.WriteLine("\n--- Enter Visitor's Address ---");
+            System.Console.Write("Street: ");
+            string street = System.Console.ReadLine() ?? "";
+            System.Console.Write("Number: ");
+            string number = System.Console.ReadLine() ?? "";
+            System.Console.Write("City: ");
+            string city = System.Console.ReadLine() ?? "";
+            System.Console.Write("Country: ");
+            string country = System.Console.ReadLine() ?? "";
+
+            // Prvo dodajemo adresu u bazu
+            Address newAddr = new Address(-1, street, number, city, country);
+            _addressDao.AddAddress(newAddr);
+
+            // Kreiramo posetioca sa ID-em nove adrese
+            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr, newAddr.Id, phone, email, mnc, cyom, status, (int)ars);
+
+            _visitorDao.AddVisitor(newVisitor);
+
+            System.Console.WriteLine("\nSuccessfully saved Visitor and their Address!");
+        }
+    }
+}
