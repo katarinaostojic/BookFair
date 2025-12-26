@@ -21,7 +21,6 @@ namespace BookFair.Core.Models
         {
             Id = -1;
             PublisherName = string.Empty;
-            HeadOfPublisher = new Author();
             Authors = new List<Author>();
             //AuthorIds = new List<int>();
             Books = new List<Book>();
@@ -31,14 +30,7 @@ namespace BookFair.Core.Models
         {
             Id = id;
             PublisherName = name;
-            if (hop != null && hop.YearsOfExperience >= 5)
-            {
-                HeadOfPublisher = hop;
-            }
-            else
-            {
-                HeadOfPublisher = null;
-            }
+            HeadOfPublisher = hop;
             AuthorId = authorId;
             Authors = new List<Author>();
             //AuthorIds = authorIds;
@@ -49,14 +41,7 @@ namespace BookFair.Core.Models
         {
             Id = -1;
             PublisherName = name;
-            if (hop != null && hop.YearsOfExperience >= 5)
-            {
-                HeadOfPublisher = hop;
-            }
-            else
-            {
-                HeadOfPublisher = null;
-            }
+            HeadOfPublisher = hop;
             AuthorId = authorId;
             Authors = new List<Author>();
             //AuthorIds = authorIds;
@@ -89,7 +74,7 @@ namespace BookFair.Core.Models
             StringBuilder sb = new StringBuilder();
             sb.AppendLine($"Id: {Id}\n");
             sb.AppendLine($"Name: {PublisherName}\n");
-            sb.AppendLine($"Head of Publisher: {(HeadOfPublisher != null ? HeadOfPublisher.FirstName + " " + HeadOfPublisher.LastName : "None")}");
+            sb.AppendLine($"Head of Publisher: {(HeadOfPublisher != null ? $"{HeadOfPublisher.FirstName} {HeadOfPublisher.LastName}" : "None")}");
 
             sb.AppendLine("\nAuthors: ");
             if (Authors != null && Authors.Count > 0)
