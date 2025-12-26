@@ -20,7 +20,7 @@ public class Book : ISerializable
     //puni se preko AuthorsBook
     public List<Author> Authors { get; set; }
 
-    //public Publisher Publisher { get; set; }
+    public Publisher Publisher { get; set; }
     public int PublisherId { get; set; }
 
     public List<int> BuyerIds { get; set; }

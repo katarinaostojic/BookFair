@@ -34,7 +34,7 @@ public class AddressDAO
         return address;
     }
 
-    //// Upitnik (?) oznacava 'nullable' tip - metoda vraca Address objekat ako postoji, 
+    // Upitnik (?) oznacava 'nullable' tip - metoda vraca Address objekat ako postoji, 
     // ili 'null' ako adresa sa tim ID-em nije pronadjena u listi.
     public Address? RemoveAddress(int id)
     {

@@ -19,15 +19,14 @@ public class AddAuthorCommand
     {
         System.Console.WriteLine("\n--- ADD NEW AUTHOR ---");
 
-        // 1. Podaci o Autoru
-        System.Console.Write("First Name: ");
+        System.Console.Write("First Name: ");
         string fn = System.Console.ReadLine() ?? "";
         System.Console.Write("Last Name: ");
         string ln = System.Console.ReadLine() ?? "";
 
         DateOnly dob;
-        //beskonacno ponavlja u slucaju da korisnik beskonacno mnogo puta pogresi
-        while (true)
+        //beskonacno ponavlja u slucaju da korisnik beskonacno mnogo puta pogresi
+        while (true)
         {
             System.Console.Write("Date of Birth (yyyy-mm-dd): ");
             string input = System.Console.ReadLine() ?? "";
@@ -37,6 +36,17 @@ public class AddAuthorCommand
             }
             System.Console.WriteLine("Invalid date! Format must be yyyy-mm-dd and cannot be in the future.");
         }
+
+        System.Console.WriteLine("\n--- Enter Author's Address ---");
+        System.Console.Write("Street: ");
+        string street = System.Console.ReadLine() ?? "";
+        System.Console.Write("Number: ");
+        string number = System.Console.ReadLine() ?? "";
+        System.Console.Write("City: ");
+        string city = System.Console.ReadLine() ?? "";
+        System.Console.Write("Country: ");
+        string country = System.Console.ReadLine() ?? "";
+
 
         System.Console.Write("Email: ");
         string email = System.Console.ReadLine() ?? "";
@@ -57,16 +67,6 @@ public class AddAuthorCommand
             }
             System.Console.WriteLine("Invalid input! Experience must be a positive number.");
         }
-
-        System.Console.WriteLine("\n--- Enter Author's Address ---");
-        System.Console.Write("Street: ");
-        string street = System.Console.ReadLine() ?? "";
-        System.Console.Write("Number: ");
-        string number = System.Console.ReadLine() ?? "";
-        System.Console.Write("City: ");
-        string city = System.Console.ReadLine() ?? "";
-        System.Console.Write("Country: ");
-        string country = System.Console.ReadLine() ?? "";
 
         Address newAddr = new Address(street, number, city, country);
         _addressDao.AddAddress(newAddr);

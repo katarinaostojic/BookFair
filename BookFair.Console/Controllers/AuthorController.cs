@@ -9,21 +9,22 @@ public class AuthorController
     private readonly AuthorDAO _authorDao;
     private readonly AddressDAO _addressDao;
     private readonly AuthorBookDAO _authorBookDao;
+    private readonly BookDAO _bookDao;
 
     private readonly AddAuthorCommand _addCommand;
     private readonly ShowAuthorsCommand _showCommand;
     private readonly RemoveAuthorCommand _removeCommand;
     private readonly UpdateAuthorCommand _updateCommand;
 
-    public AuthorController(AuthorDAO authorDao, AddressDAO addressDao, AuthorBookDAO authorBookDao)
+    public AuthorController(AuthorDAO authorDao, AddressDAO addressDao, AuthorBookDAO authorBookDao, BookDAO bookDao)
     {
         _authorDao = authorDao;
         _addressDao = addressDao;
         _authorBookDao = authorBookDao;
+        _bookDao = bookDao;
 
-        // Svaka komanda dobija pristup potrebnim DAO objektima
         _addCommand = new AddAuthorCommand(_authorDao, _addressDao);
-        _showCommand = new ShowAuthorsCommand(_authorDao);
+        _showCommand = new ShowAuthorsCommand(_authorDao, _bookDao, _authorBookDao);
         _removeCommand = new RemoveAuthorCommand(_authorDao, _authorBookDao);
         _updateCommand = new UpdateAuthorCommand(_authorDao, _addressDao);
     }
