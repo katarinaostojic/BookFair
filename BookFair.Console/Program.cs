@@ -11,14 +11,15 @@ namespace BookFair.Console
             AuthorBookDAO authorBookDao = new AuthorBookDAO();
             AuthorDAO authorDao = new AuthorDAO(addressDao);
             PublisherDAO publisherDao = new PublisherDAO(authorDao);
-            BookDAO bookDao = new BookDAO(authorDao, authorBookDao, publisherDao);
+         s   BookDAO bookDao = new BookDAO(authorDao, authorBookDao, publisherDao);
             VisitorDAO visitorDao = new VisitorDAO(addressDao);
             PurchaseDAO purchaseDao = new PurchaseDAO(visitorDao, bookDao);
+            VisitorBookDAO visitorBookDao = new VisitorBookDAO();
 
             AddressController addressController = new AddressController(addressDao);
             AuthorController authorController = new AuthorController(authorDao, addressDao, authorBookDao, bookDao);
             BookController bookController = new BookController(bookDao, authorDao, authorBookDao);
-            VisitorController visitorController = new VisitorController(visitorDao, addressDao);
+            VisitorController visitorController = new VisitorController(visitorDao, addressDao, visitorBookDao, bookDao);
             PublisherController publisherController = new PublisherController(publisherDao, authorDao);
             PurchaseController purchaseController = new PurchaseController(purchaseDao, visitorDao, bookDao);
 
