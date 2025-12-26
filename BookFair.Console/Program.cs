@@ -10,8 +10,8 @@ namespace BookFair.Console
             AddressDAO addressDao = new AddressDAO();
             AuthorBookDAO authorBookDao = new AuthorBookDAO();
             AuthorDAO authorDao = new AuthorDAO(addressDao);
-            PublisherDAO publisherDao = new PublisherDAO(authorDao);
-         s   BookDAO bookDao = new BookDAO(authorDao, authorBookDao, publisherDao);
+            BookDAO bookDao = new BookDAO(authorDao, authorBookDao);
+            PublisherDAO publisherDao = new PublisherDAO(authorDao, bookDao);
             VisitorDAO visitorDao = new VisitorDAO(addressDao);
             PurchaseDAO purchaseDao = new PurchaseDAO(visitorDao, bookDao);
             VisitorBookDAO visitorBookDao = new VisitorBookDAO();

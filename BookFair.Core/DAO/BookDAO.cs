@@ -12,18 +12,29 @@ public class BookDAO
     private readonly Storage<Book> _storage;
     private readonly AuthorDAO _authorDAO;
     private readonly AuthorBookDAO _authorBookDAO;
-    private readonly PublisherDAO _publisherDAO;
-    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO, PublisherDAO publisherDAO)
+    // Sklonjen 'readonly' jer se dodeljuje naknadno kroz SetPublisherDAO
+    private PublisherDAO _publisherDAO;
+
+    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO)
     {
         _authorDAO = authorDAO;
         _authorBookDAO = authorBookDAO;
-        _publisherDAO = publisherDAO; // NOVO
         _storage = new Storage<Book>("books.csv");
         _books = _storage.Load();
 
         foreach (Book book in _books)
         {
             BindAuthors(book);
+            // BindPublisher ne zovemo ovde jer _publisherDAO još uvek nije postavljen u Program.cs
+        }
+    }
+
+    // Metoda koja rešava kružnu zavisnost (Circular Dependency)
+    public void SetPublisherDAO(PublisherDAO publisherDAO)
+    {
+        _publisherDAO = publisherDAO;
+        foreach (Book book in _books)
+        {
             BindPublisher(book);
         }
     }
@@ -42,9 +53,14 @@ public class BookDAO
             }
         }
     }
+
     private void BindPublisher(Book book)
     {
-        book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
+        // Provera da li je DAO postavljen da ne bi pukao program
+        if (_publisherDAO != null)
+        {
+            book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
+        }
     }
 
     private int GenerateId()
@@ -57,6 +73,8 @@ public class BookDAO
     {
         book.Id = GenerateId();
         _books.Add(book);
+        BindAuthors(book);
+        BindPublisher(book);
         _storage.Save(_books);
         return book;
     }
