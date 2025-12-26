@@ -39,6 +39,7 @@ public class AuthorDAO
         author.Id = GenerateId();
         _authors.Add(author);
         _storage.Save(_authors);
+        author.Address = _addressDAO.getAddressId(author.AddressId);
         return author;
     }
 
@@ -52,12 +53,12 @@ public class AuthorDAO
         return author;
 
     }
-    private Author? getAuthorId(int id)
+    public Author? getAuthorId(int id)
     {
         return _authors.Find(a => a.Id == id);
     }
 
-    public Author? UpdateAuthor(int id, string firstName, string lastName, DateTime dob, string email, string phone, string idCard, int xp, int addressId)
+    public Author? UpdateAuthor(int id, string firstName, string lastName, DateOnly dob, string email, string phone, string idCard, int xp, int addressId)
     {
         Author? oldAuthor = getAuthorId(id);
         if (oldAuthor == null) return null;
@@ -67,6 +68,7 @@ public class AuthorDAO
         oldAuthor.LastName = lastName;
         oldAuthor.DateOfBirth = dob;
         oldAuthor.AddressId = addressId;
+        oldAuthor.Address = _addressDAO.getAddressId(addressId);
         oldAuthor.Email = email;
         oldAuthor.PhoneNumber = phone;
         oldAuthor.IdCardNumber = idCard;

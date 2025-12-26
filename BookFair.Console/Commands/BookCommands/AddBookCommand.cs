@@ -10,11 +10,13 @@ public class AddBookCommand
 {
     private readonly BookDAO _bookDao;
     private readonly AuthorDAO _authorDao;
+    private readonly AuthorBookDAO _authorBookDao;
 
-    public AddBookCommand(BookDAO bookDao, AuthorDAO authorDao)
+    public AddBookCommand(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao)
     {
         _bookDao = bookDao;
         _authorDao = authorDao;
+        _authorBookDao = authorBookDao;
     }
 
     public void Execute()
@@ -30,33 +32,67 @@ public class AddBookCommand
         System.Console.Write("Genre: ");
         string genre = System.Console.ReadLine() ?? "";
 
-        System.Console.Write("Release Year: ");
-        int releaseYear = int.Parse(System.Console.ReadLine() ?? "0");
+        int releaseYear;
+        while (true)
+        {
+            System.Console.Write("Release Year: ");
+            if (int.TryParse(System.Console.ReadLine(), out releaseYear) && releaseYear > 0 && releaseYear <= DateTime.Now.Year)
+            {
+                break;
+            }
+            System.Console.WriteLine($"Error! Please enter a valid year between 1 and {DateTime.Now.Year}.");
+        }
 
-        System.Console.Write("Price: ");
-        double price = double.Parse(System.Console.ReadLine() ?? "0");
+        double price;
+        while (true)
+        {
+            System.Console.Write("Price: ");
+            if (double.TryParse(System.Console.ReadLine(), out price) && price > 0)
+            {
+                break;
+            }
+            System.Console.WriteLine("Error! Price must be a number greater than 0.");
+        }
 
-        System.Console.Write("Page Count: ");
-        int pageCount = int.Parse(System.Console.ReadLine() ?? "0");
+        int pageCount;
+        while (true)
+        {
+            System.Console.Write("Page Count: ");
+            if (int.TryParse(System.Console.ReadLine(), out pageCount) && pageCount > 0)
+            {
+                break;
+            }
+            System.Console.WriteLine("Error! Page count must be greater than 0.");
+        }
 
         System.Console.Write("Publisher ID: ");
         int publisherId = int.Parse(System.Console.ReadLine() ?? "-1");
 
-        // Unos više autora
-        System.Console.WriteLine("\nAvailable Authors:");
-        foreach (var author in _authorDao.GetAllAuthors())
-        {
-            System.Console.WriteLine($"{author.Id}: {author.FirstName} {author.LastName}");
-        }
-        System.Console.Write("Enter Author IDs (separated by ';' e.g. 1;2): ");
-        string authInput = System.Console.ReadLine() ?? "";
-        List<int> authorIds = authInput.Split(';')
-                                      .Where(s => !string.IsNullOrWhiteSpace(s))
-                                      .Select(int.Parse)
-                                      .ToList();
-
-        Book newBook = new Book(isbn, title, genre, releaseYear, price, pageCount, authorIds, publisherId);
+        Book newBook = new Book(isbn, title, genre, releaseYear, price, pageCount, publisherId);
         _bookDao.AddBook(newBook);
-        System.Console.WriteLine("Book successfully added!");
+
+        System.Console.WriteLine("\nAvailable Authors:");
+        _authorDao.GetAllAuthors().ForEach(a => System.Console.WriteLine($"{a.Id}: {a.FirstName} {a.LastName}"));
+
+        while (true)
+        {
+            System.Console.Write("Enter Author ID (or '0' to finish): ");
+            if (int.TryParse(System.Console.ReadLine(), out int authorId))
+            {
+                if (authorId == 0) break;
+
+                if (_authorDao.getAuthorId(authorId) != null)
+                {
+                    _authorBookDao.Add(new AuthorBook(newBook.Id, authorId));
+                    System.Console.WriteLine($"Author {authorId} added to this book.");
+                }
+                else
+                {
+                    System.Console.WriteLine("Author not found. Try again.");
+                }
+            }
+        }
+
+        System.Console.WriteLine("Book and author relations successfully added!");
     }
 }

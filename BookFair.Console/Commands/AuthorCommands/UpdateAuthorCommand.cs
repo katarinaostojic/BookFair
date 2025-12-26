@@ -46,9 +46,21 @@ public class UpdateAuthorCommand
             string lastName = System.Console.ReadLine() ?? "";
             if (string.IsNullOrEmpty(lastName)) { lastName = oldAuthor.LastName; }
 
-            System.Console.Write($"New Date of Birth [{oldAuthor.DateOfBirth:yyyy-MM-dd}]: ");
-            string dobInput = System.Console.ReadLine() ?? "";
-            DateTime dob = string.IsNullOrEmpty(dobInput) ? oldAuthor.DateOfBirth : DateTime.Parse(dobInput);
+            DateOnly dob = oldAuthor.DateOfBirth;
+            while (true)
+            {
+                System.Console.Write($"New Date of Birth [{oldAuthor.DateOfBirth:yyyy-MM-dd}]: ");
+                string dobInput = System.Console.ReadLine() ?? "";
+
+                if (string.IsNullOrEmpty(dobInput)) break;
+
+                if (DateOnly.TryParse(dobInput, out DateOnly newDob) && newDob <= DateOnly.FromDateTime(DateTime.Now))
+                {
+                    dob = newDob;
+                    break;
+                }
+                System.Console.WriteLine("Invalid format! Use yyyy-mm-dd and avoid future dates.");
+            }
 
             System.Console.Write($"New Email [{oldAuthor.Email}]: ");
             string email = System.Console.ReadLine() ?? "";
@@ -62,21 +74,46 @@ public class UpdateAuthorCommand
             string idCard = System.Console.ReadLine() ?? "";
             if (string.IsNullOrEmpty(idCard)) { idCard = oldAuthor.IdCardNumber; }
 
-            System.Console.Write($"New Years of Experience [{oldAuthor.YearsOfExperience}]: ");
-            string xpInput = System.Console.ReadLine() ?? "";
-            int xp = string.IsNullOrEmpty(xpInput) ? oldAuthor.YearsOfExperience : int.Parse(xpInput);
+            int xp = oldAuthor.YearsOfExperience;
+            while (true)
+            {
+                System.Console.Write($"New Years of Experience [{oldAuthor.YearsOfExperience}]: ");
+                string xpInput = System.Console.ReadLine() ?? "";
+
+                if (string.IsNullOrEmpty(xpInput)) break;
+
+                if (int.TryParse(xpInput, out int newXp) && newXp >= 0)
+                {
+                    xp = newXp;
+                    break;
+                }
+                System.Console.WriteLine("Invalid input! Experience must be a positive number.");
+            }
 
             System.Console.WriteLine("\nAvailable Addresses:");
             foreach (var addr in _addressDao.GetAllAddresses())
             {
                 System.Console.WriteLine($"{addr.Id}: {addr.Street}, {addr.City}");
             }
-            System.Console.Write($"New Address ID [{oldAuthor.AddressId}]: ");
-            string addrIdInput = System.Console.ReadLine() ?? "";
-            int addressId = string.IsNullOrEmpty(addrIdInput) ? oldAuthor.AddressId : int.Parse(addrIdInput);
+
+            int addressId = oldAuthor.AddressId;
+            while (true)
+            {
+                System.Console.Write($"New Address ID [{oldAuthor.AddressId}]: ");
+                string addrIdInput = System.Console.ReadLine() ?? "";
+
+                if (string.IsNullOrEmpty(addrIdInput)) break;
+
+                if (int.TryParse(addrIdInput, out int newAddrId))
+                {
+                    addressId = newAddrId;
+                    break;
+                }
+                System.Console.WriteLine("Invalid ID format.");
+            }
 
             _authorDao.UpdateAuthor(id, firstName, lastName, dob, email, phone, idCard, xp, addressId);
-            System.Console.WriteLine("Author updated!");
+            System.Console.WriteLine("Author updated successfully!");
         }
         else
         {

@@ -11,10 +11,12 @@ namespace BookFair.Console.Commands.AuthorCommands;
 public class RemoveAuthorCommand
 {
     private readonly AuthorDAO _authorDao;
+    private readonly AuthorBookDAO _authorBookDao;
 
-    public RemoveAuthorCommand(AuthorDAO authorDao)
+    public RemoveAuthorCommand(AuthorDAO authorDao, AuthorBookDAO authorBookDao)
     {
         _authorDao = authorDao;
+        _authorBookDao = authorBookDao;
     }
 
     public void Execute()
@@ -22,16 +24,15 @@ public class RemoveAuthorCommand
         System.Console.Write("Enter Author ID to remove: ");
         string input = System.Console.ReadLine() ?? "";
 
-        int id;
-        bool isNumber = int.TryParse(input, out id);
-
-        if (isNumber)
+        if (int.TryParse(input, out int id))
         {
+            _authorBookDao.RemoveByAuthorId(id);
+
             Author? removedAuthor = _authorDao.RemoveAuthor(id);
 
             if (removedAuthor != null)
             {
-                System.Console.WriteLine("Author successfully removed.");
+                System.Console.WriteLine($"Author '{removedAuthor.FirstName} {removedAuthor.LastName}' and all their book links were successfully removed.");
             }
             else
             {

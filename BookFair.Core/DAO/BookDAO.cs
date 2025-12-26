@@ -12,10 +12,12 @@ public class BookDAO
     private readonly List<Book> _books;
     private readonly Storage<Book> _storage;
     private readonly AuthorDAO _authorDAO;
+    private readonly AuthorBookDAO _authorBookDAO;
 
-    public BookDAO(AuthorDAO authorDAO)
+    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO)
     {
         _authorDAO = authorDAO;
+        _authorBookDAO = authorBookDAO;
         _storage = new Storage<Book>("books.csv");
         _books = _storage.Load();
 
@@ -30,7 +32,10 @@ public class BookDAO
     {
         //mora biti prvo prazna lista
         book.Authors.Clear();
-        foreach (int id in book.AuthorIds)
+
+        List<int> authorIds = _authorBookDAO.GetAuthorIdsByBookId(book.Id);
+
+        foreach (int id in authorIds)
         {
             Author? author = _authorDAO.GetAllAuthors().Find(a => a.Id == id);
             if (author != null)
@@ -51,7 +56,6 @@ public class BookDAO
         book.Id = GenerateId();
         _books.Add(book);
         _storage.Save(_books);
-        BindAuthors(book);
         return book;
     }
 
@@ -62,13 +66,16 @@ public class BookDAO
 
         _books.Remove(book);
         _storage.Save(_books);
+
+        _authorBookDAO.RemoveByBookId(id);
+
         return book;
     }
     public Book? GetBookId(int id)
     {
         return _books.Find(b => b.Id == id);
     }
-    public Book? UpdateBook(int id, string isbn, string title, string genre, int releaseYear, double price, int pageCount, List<int> authorIds, int publisherId)
+    public Book? UpdateBook(int id, string isbn, string title, string genre, int releaseYear, double price, int pageCount, int publisherId)
     {
         Book? oldBook = GetBookId(id);
         if (oldBook == null) return null;
@@ -79,7 +86,6 @@ public class BookDAO
         oldBook.ReleaseYear = releaseYear;
         oldBook.Price = price;
         oldBook.PageCount = pageCount;
-        oldBook.AuthorIds = authorIds;
         oldBook.PublisherId = publisherId;
 
         //ako su se id-evi autora promenili
@@ -98,7 +104,6 @@ public class BookDAO
         oldBook.ReleaseYear = b.ReleaseYear;
         oldBook.Price = b.Price;
         oldBook.PageCount = b.PageCount;
-        oldBook.AuthorIds = b.AuthorIds;
         oldBook.PublisherId = b.PublisherId;
 
         BindAuthors(oldBook);

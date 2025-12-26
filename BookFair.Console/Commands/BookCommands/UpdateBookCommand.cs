@@ -10,11 +10,13 @@ public class UpdateBookCommand
 {
     private readonly BookDAO _bookDao;
     private readonly AuthorDAO _authorDao;
+    private readonly AuthorBookDAO _authorBookDao;
 
-    public UpdateBookCommand(BookDAO bookDao, AuthorDAO authorDao)
+    public UpdateBookCommand(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao)
     {
         _bookDao = bookDao;
         _authorDao = authorDao;
+        _authorBookDao = authorBookDao;
     }
 
     public void Execute()
@@ -55,12 +57,29 @@ public class UpdateBookCommand
         string pubIn = System.Console.ReadLine() ?? "";
         int pubId = string.IsNullOrEmpty(pubIn) ? oldBook.PublisherId : int.Parse(pubIn);
 
-        System.Console.Write($"New Author IDs [{string.Join(";", oldBook.AuthorIds)}]: ");
-        string authIn = System.Console.ReadLine() ?? "";
-        List<int> authorIds = string.IsNullOrEmpty(authIn) ? oldBook.AuthorIds :
-                             authIn.Split(';').Select(int.Parse).ToList();
+        System.Console.Write("Do you want to update authors? (y/n): ");
+        if (System.Console.ReadLine()?.ToLower() == "y")
+        {
+            _authorBookDao.RemoveByBookId(id);
 
-        _bookDao.UpdateBook(id, isbn, title, genre, year, price, pages, authorIds, pubId);
-        System.Console.WriteLine("Book updated!");
+            _authorDao.GetAllAuthors().ForEach(a => System.Console.WriteLine($"{a.Id}: {a.FirstName} {a.LastName}"));
+
+            while (true)
+            {
+                System.Console.Write("Enter Author ID to add (or '0' to finish): ");
+                if (int.TryParse(System.Console.ReadLine(), out int authorId))
+                {
+                    if (authorId == 0) break;
+                    if (_authorDao.getAuthorId(authorId) != null)
+                    {
+                        _authorBookDao.Add(new AuthorBook(authorId, id));
+                        System.Console.WriteLine("Author added.");
+                    }
+                    else System.Console.WriteLine("Author not found.");
+                }
+            }
+        }
+
+        System.Console.WriteLine("Book updated successfully!");
     }
 }
