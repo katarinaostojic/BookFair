@@ -12,21 +12,23 @@ namespace BookFair.Console.Controllers
     {
         private readonly PublisherDAO _publisherDao;
         private readonly AuthorDAO _authorDao;
+        private readonly BookDAO _bookDao;
 
         private readonly AddPublisherCommand _addCommand;
         private readonly ShowPublisherCommand _showCommand;
         private readonly RemovePublisherCommand _removeCommand;
         private readonly UpdatePublisherCommand _updateCommand;
 
-        public PublisherController(PublisherDAO publisherDao, AuthorDAO authorDao)
+        public PublisherController(PublisherDAO publisherDao, AuthorDAO authorDao, BookDAO bookDao)
         {
             _publisherDao = publisherDao;
             _authorDao = authorDao;
+            _bookDao = bookDao;
 
-            _addCommand = new AddPublisherCommand(_publisherDao, _authorDao);
+            _addCommand = new AddPublisherCommand(_publisherDao, _authorDao, _bookDao);
             _showCommand = new ShowPublisherCommand(_publisherDao);
             _removeCommand = new RemovePublisherCommand(_publisherDao);
-            _updateCommand = new UpdatePublisherCommand(_publisherDao, _authorDao);
+            _updateCommand = new UpdatePublisherCommand(_publisherDao, _authorDao, _bookDao);
         }
 
         public void RunMenu()
