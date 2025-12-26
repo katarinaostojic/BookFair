@@ -111,7 +111,7 @@ public class Book : ISerializable
 
         if (Publisher != null)
         {
-            sb.Append($"Publisher: {Publisher.PublisherName} \n"); // Pretpostavljam da Publisher ima polje Name
+            sb.Append($"Publisher: {Publisher.PublisherName} \n");
         }
         else
         {

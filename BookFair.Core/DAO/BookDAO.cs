@@ -12,29 +12,18 @@ public class BookDAO
     private readonly Storage<Book> _storage;
     private readonly AuthorDAO _authorDAO;
     private readonly AuthorBookDAO _authorBookDAO;
-    // Sklonjen 'readonly' jer se dodeljuje naknadno kroz SetPublisherDAO
-    private PublisherDAO _publisherDAO;
-
-    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO)
+    private readonly PublisherDAO _publisherDAO;
+    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO, PublisherDAO publisherDAO)
     {
         _authorDAO = authorDAO;
         _authorBookDAO = authorBookDAO;
+        _publisherDAO = publisherDAO;
         _storage = new Storage<Book>("books.csv");
         _books = _storage.Load();
 
         foreach (Book book in _books)
         {
             BindAuthors(book);
-            // BindPublisher ne zovemo ovde jer _publisherDAO još uvek nije postavljen u Program.cs
-        }
-    }
-
-    // Metoda koja rešava kružnu zavisnost (Circular Dependency)
-    public void SetPublisherDAO(PublisherDAO publisherDAO)
-    {
-        _publisherDAO = publisherDAO;
-        foreach (Book book in _books)
-        {
             BindPublisher(book);
         }
     }
@@ -53,14 +42,9 @@ public class BookDAO
             }
         }
     }
-
     private void BindPublisher(Book book)
     {
-        // Provera da li je DAO postavljen da ne bi pukao program
-        if (_publisherDAO != null)
-        {
-            book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
-        }
+        book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
     }
 
     private int GenerateId()
@@ -73,8 +57,6 @@ public class BookDAO
     {
         book.Id = GenerateId();
         _books.Add(book);
-        BindAuthors(book);
-        BindPublisher(book);
         _storage.Save(_books);
         return book;
     }
@@ -118,6 +100,14 @@ public class BookDAO
     public void SyncAuthors(Book book)
     {
         BindAuthors(book);
+    }
+
+    public void SyncPublisher(Book book)
+    {
+        if (_publisherDAO != null)
+        {
+            book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
+        }
     }
 
     public Book? UpdateBook(Book b)

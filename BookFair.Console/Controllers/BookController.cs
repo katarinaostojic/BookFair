@@ -8,21 +8,27 @@ public class BookController
     private readonly BookDAO _bookDao;
     private readonly AuthorDAO _authorDao;
     private readonly AuthorBookDAO _authorBookDao;
+    private readonly PublisherDAO _publisherDao; // Dodato
 
     private readonly ShowBooksCommand _showCommand;
     private readonly AddBookCommand _addCommand;
     private readonly UpdateBookCommand _updateCommand;
     private readonly RemoveBookCommand _removeCommand;
 
-    public BookController(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao)
+    // Dodat PublisherDAO u konstruktor
+    public BookController(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao, PublisherDAO publisherDao)
     {
         _bookDao = bookDao;
         _authorDao = authorDao;
         _authorBookDao = authorBookDao;
+        _publisherDao = publisherDao; // Inicijalizacija
 
         _showCommand = new ShowBooksCommand(_bookDao);
-        _addCommand = new AddBookCommand(_bookDao, _authorDao, _authorBookDao);
-        _updateCommand = new UpdateBookCommand(_bookDao, _authorDao, authorBookDao);
+
+        // Ovde prosleđujemo _publisherDao komandama
+        _addCommand = new AddBookCommand(_bookDao, _authorDao, _authorBookDao, _publisherDao);
+        _updateCommand = new UpdateBookCommand(_bookDao, _authorDao, _authorBookDao, _publisherDao);
+
         _removeCommand = new RemoveBookCommand(_bookDao, _authorBookDao);
     }
 
