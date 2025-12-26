@@ -3,36 +3,34 @@ using BookFair.Core.Storage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BookFair.Core.DAO;
+
 public class BookDAO
 {
     private readonly List<Book> _books;
     private readonly Storage<Book> _storage;
     private readonly AuthorDAO _authorDAO;
     private readonly AuthorBookDAO _authorBookDAO;
-
-    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO)
+    private readonly PublisherDAO _publisherDAO;
+    public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO, PublisherDAO publisherDAO)
     {
         _authorDAO = authorDAO;
         _authorBookDAO = authorBookDAO;
+        _publisherDAO = publisherDAO; // NOVO
         _storage = new Storage<Book>("books.csv");
         _books = _storage.Load();
 
-        // Povezivanje Id-eva autora sa njihovim objektima
         foreach (Book book in _books)
         {
             BindAuthors(book);
+            BindPublisher(book);
         }
     }
 
     private void BindAuthors(Book book)
     {
-        //mora biti prvo prazna lista
         book.Authors.Clear();
-
         List<int> authorIds = _authorBookDAO.GetAuthorIdsByBookId(book.Id);
 
         foreach (int id in authorIds)
@@ -43,6 +41,10 @@ public class BookDAO
                 book.Authors.Add(author);
             }
         }
+    }
+    private void BindPublisher(Book book)
+    {
+        book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
     }
 
     private int GenerateId()
@@ -66,16 +68,16 @@ public class BookDAO
 
         _books.Remove(book);
         _storage.Save(_books);
-
         _authorBookDAO.RemoveByBookId(id);
 
         return book;
     }
+
     public Book? GetBookId(int id)
     {
         return _books.Find(b => b.Id == id);
     }
- 
+
     public Book? UpdateBook(int id, string isbn, string title, string genre, int releaseYear, double price, int pageCount, int publisherId)
     {
         Book? oldBook = GetBookId(id);
@@ -89,15 +91,17 @@ public class BookDAO
         oldBook.PageCount = pageCount;
         oldBook.PublisherId = publisherId;
 
-        //ako su se id-evi autora promenili
-        BindAuthors(oldBook); 
+        BindAuthors(oldBook);
+        BindPublisher(oldBook);
         _storage.Save(_books);
         return oldBook;
     }
+
     public void SyncAuthors(Book book)
     {
         BindAuthors(book);
     }
+
     public Book? UpdateBook(Book b)
     {
         Book? oldBook = GetBookId(b.Id);
@@ -112,6 +116,7 @@ public class BookDAO
         oldBook.PublisherId = b.PublisherId;
 
         BindAuthors(oldBook);
+        BindPublisher(oldBook);
         _storage.Save(_books);
         return oldBook;
     }
@@ -120,5 +125,4 @@ public class BookDAO
     {
         return _books;
     }
-
 }

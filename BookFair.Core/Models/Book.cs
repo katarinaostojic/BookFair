@@ -108,7 +108,16 @@ public class Book : ISerializable
         sb.Append($"Release Year: {ReleaseYear} \n");
         sb.Append($"Price: {Price} RSD \n");
         sb.Append($"Page Count: {PageCount} \n");
-        sb.Append($"Publisher Id: {PublisherId} \n");
+
+        if (Publisher != null)
+        {
+            sb.Append($"Publisher: {Publisher.PublisherName} \n"); // Pretpostavljam da Publisher ima polje Name
+        }
+        else
+        {
+            sb.Append("Publisher: Not assigned \n");
+        }
+
         sb.Append("Authors: ");
 
         if (Authors != null && Authors.Count > 0)
