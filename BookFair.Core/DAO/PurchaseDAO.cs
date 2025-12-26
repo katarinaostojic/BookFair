@@ -45,6 +45,8 @@ namespace BookFair.Core.DAO
             purchase.Id = GenerateId();
             _purchases.Add(purchase);
             _storage.Save(_purchases);
+            purchase.Buyer = _visitorDAO.getVisitorId(purchase.VisitorId);
+            purchase.PurchasedBook = _bookDAO.GetBookId(purchase.BookId);
             return purchase;
         }
 
@@ -63,13 +65,15 @@ namespace BookFair.Core.DAO
             return _purchases.Find(p => p.Id == id);
         }
 
-        public Purchase? EditPurchase(int id, Visitor v, Book b, DateTime purchaseDate, int rating, string comment)
+        public Purchase? EditPurchase(int id, int visitorId, int bookId, DateTime purchaseDate, int rating, string comment)
         {
             Purchase? existing = getPurchaseId(id);
             if (existing == null) return null;
 
-            existing.VisitorId = v.Id;
-            existing.BookId = b.Id;
+            existing.VisitorId = visitorId;
+            existing.Buyer = _visitorDAO.getVisitorId(visitorId);
+            existing.BookId = bookId;
+            existing.PurchasedBook = _bookDAO.GetBookId(bookId);
             existing.PurchaseDate = purchaseDate;
             existing.Rating = rating;
             existing.Comment = comment;

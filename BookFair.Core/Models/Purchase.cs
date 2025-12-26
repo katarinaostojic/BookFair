@@ -24,20 +24,20 @@ namespace BookFair.Core.Models
         public Purchase()
         {
             Id = -1;
-            Buyer = new Visitor();
-            PurchasedBook = new Book();
+            Buyer = null;
+            PurchasedBook = null;
             PurchaseDate = DateTime.MinValue;
             Rating = 0;
             Comment = string.Empty;
         }
 
-        public Purchase(int id, Visitor buyer, int visitorId, Book purchasedBook, int bookId,
+        public Purchase(int id, int visitorId, int bookId,
                         DateTime purchaseDate, int rating, string comment)
         {
             Id = id;
-            Buyer = buyer;
+            Buyer = null;
             VisitorId = visitorId;
-            PurchasedBook = purchasedBook;
+            PurchasedBook = null;
             BookId = bookId;
             PurchaseDate = purchaseDate;
             Rating = rating;
@@ -46,14 +46,27 @@ namespace BookFair.Core.Models
 
 
 
-        public Purchase(Visitor buyer, int visitorId, Book purchasedBook, int bookId,
+        public Purchase(int visitorId, int bookId,
+                        DateTime purchaseDate, int rating, string comment)
+        {
+            Id = -1;
+            Buyer = null;
+            VisitorId = visitorId;
+            PurchasedBook = null;
+            BookId = bookId;
+            PurchaseDate = purchaseDate;
+            Rating = rating;
+            Comment = comment;
+        }
+
+        public Purchase(Visitor buyer, Book purchasedBook,
                         DateTime purchaseDate, int rating, string comment)
         {
             Id = -1;
             Buyer = buyer;
-            VisitorId = visitorId;
+            VisitorId = buyer.Id;
             PurchasedBook = purchasedBook;
-            BookId = bookId;
+            BookId = purchasedBook.Id;
             PurchaseDate = purchaseDate;
             Rating = rating;
             Comment = comment;
@@ -89,8 +102,22 @@ namespace BookFair.Core.Models
         {
             StringBuilder sb = new StringBuilder();
             sb.Append($"Purchase ID: {Id}\n");
-            sb.AppendLine($"Visitor: {Buyer?.FirstName} {Buyer?.LastName} (ID: {VisitorId})\n");
-            sb.AppendLine($"Book: {PurchasedBook?.Title} (ID: {BookId})\n");
+            if (Buyer != null)
+            {
+                sb.Append($"Adresa: {Buyer.FirstName} {Buyer.LastName} \n");
+            }
+            else
+            {
+                sb.Append($"Buyer cannot be found \n");
+            }
+            if (PurchasedBook != null)
+            {
+                sb.Append($"Book: {PurchasedBook.Title} \n");
+            }
+            else
+            {
+                sb.Append($"Book cannot be found \n");
+            }
             sb.AppendLine($"Date: {PurchaseDate:yyyy-MM-dd}\n");
             sb.AppendLine($"Rating: {Rating}/5\n");
             sb.AppendLine($"Comment: {Comment}\n");

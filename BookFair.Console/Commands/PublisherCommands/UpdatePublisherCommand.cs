@@ -36,15 +36,11 @@ namespace BookFair.Console.Commands.PublisherCommands
             System.Console.Write($"New Head of Publisher ID [{oldPub.AuthorId}]: ");
             string hopIn = System.Console.ReadLine() ?? "";
             int hopId = string.IsNullOrEmpty(hopIn) ? oldPub.AuthorId : int.Parse(hopIn);
-            Author? hop = _authorDao.GetAllAuthors().Find(a => a.Id == hopId);
+            //Author? hop = _authorDao.GetAllAuthors().Find(a => a.Id == hopId);
 
-            System.Console.Write($"New Author IDs [{string.Join(";", oldPub.AuthorIds)}]: ");
-            string authIn = System.Console.ReadLine() ?? "";
-            List<int> authorIds = string.IsNullOrEmpty(authIn) ? oldPub.AuthorIds :
-                                 authIn.Split(';').Where(s => !string.IsNullOrWhiteSpace(s)).Select(int.Parse).ToList();
+            Author? hop = _authorDao.getAuthorId(hopId);
 
-
-            _publisherDao.EditPublisher(id, name, hop, hopId, authorIds);
+            _publisherDao.EditPublisher(id, name, hop);
 
             System.Console.WriteLine("Publisher updated!");
         }
