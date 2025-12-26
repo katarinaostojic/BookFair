@@ -15,7 +15,7 @@ public class Author : ISerializable
     public string FirstName { get; set; }
     public string LastName { get; set; }
 
-    public DateTime DateOfBirth { get; set; }
+    public DateOnly DateOfBirth { get; set; }
 
     //Povezivanje
     //ceo objekat adresa
@@ -39,7 +39,7 @@ public class Author : ISerializable
         Id = -1;
         FirstName = string.Empty;
         LastName = string.Empty;
-        DateOfBirth = DateTime.MinValue;
+        DateOfBirth = DateOnly.MinValue;
         Address = new Address();
         PhoneNumber = string.Empty;
         Email = string.Empty;
@@ -49,7 +49,7 @@ public class Author : ISerializable
  
     }
 
-    public Author(int id, string firstName, string lastName, DateTime dob, string email, string phone, string idCard, int xp, int addressId)
+    public Author(int id, string firstName, string lastName, DateOnly dob, string email, string phone, string idCard, int xp, int addressId)
     {
         Id = id;
         FirstName = firstName;
@@ -65,7 +65,7 @@ public class Author : ISerializable
 
     }
 
-    public Author(string firstName, string lastName, DateTime dob, string email, string phone, string idCard, int xp, int addressId)
+    public Author(string firstName, string lastName, DateOnly dob, string email, string phone, string idCard, int xp, int addressId)
     {
         Id = -1;
         FirstName = firstName;
@@ -79,6 +79,21 @@ public class Author : ISerializable
         YearsOfExperience = xp;
         Books = new List<Book>();
 
+    }
+
+    public Author(string firstName, string lastName, DateOnly dob, string email, string phone, string idCard, int xp, Address address)
+    {
+        Id = -1;
+        FirstName = firstName;
+        LastName = lastName;
+        DateOfBirth = dob;
+        Email = email;
+        PhoneNumber = phone;
+        IdCardNumber = idCard;
+        YearsOfExperience = xp;
+        Address = address;
+        AddressId = address.Id;
+        Books = new List<Book>();
     }
 
     public string[] ToCSV()
@@ -100,7 +115,7 @@ public class Author : ISerializable
         Id = int.Parse(values[0]);
         FirstName = values[1];  
         LastName = values[2];
-        DateOfBirth = DateTime.Parse(values[3]);
+        DateOfBirth = DateOnly.Parse(values[3]);
         AddressId = int.Parse(values[4]);
         Email = values[5];
         PhoneNumber = values[6];

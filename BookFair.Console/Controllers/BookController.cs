@@ -7,23 +7,23 @@ public class BookController
 {
     private readonly BookDAO _bookDao;
     private readonly AuthorDAO _authorDao;
+    private readonly AuthorBookDAO _authorBookDao;
 
-    // Komande
     private readonly ShowBooksCommand _showCommand;
     private readonly AddBookCommand _addCommand;
     private readonly UpdateBookCommand _updateCommand;
     private readonly RemoveBookCommand _removeCommand;
 
-    public BookController(BookDAO bookDao, AuthorDAO authorDao)
+    public BookController(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao)
     {
         _bookDao = bookDao;
         _authorDao = authorDao;
+        _authorBookDao = authorBookDao;
 
-        // Inicijalizacija komandi
         _showCommand = new ShowBooksCommand(_bookDao);
-        _addCommand = new AddBookCommand(_bookDao, _authorDao);
-        _updateCommand = new UpdateBookCommand(_bookDao, _authorDao);
-        _removeCommand = new RemoveBookCommand(_bookDao);
+        _addCommand = new AddBookCommand(_bookDao, _authorDao, _authorBookDao);
+        _updateCommand = new UpdateBookCommand(_bookDao, _authorDao, authorBookDao);
+        _removeCommand = new RemoveBookCommand(_bookDao, _authorBookDao);
     }
 
     public void RunMenu()

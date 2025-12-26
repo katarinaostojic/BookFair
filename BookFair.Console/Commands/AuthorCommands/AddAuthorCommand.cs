@@ -25,8 +25,18 @@ public class AddAuthorCommand
         System.Console.Write("Last Name: ");
         string ln = System.Console.ReadLine() ?? "";
 
-        System.Console.Write("Date of Birth (yyyy-mm-dd): ");
-        DateTime dob = DateTime.Parse(System.Console.ReadLine() ?? "2000-01-01");
+        DateOnly dob;
+        //beskonacno ponavlja u slucaju da korisnik beskonacno mnogo puta pogresi
+        while (true)
+        {
+            System.Console.Write("Date of Birth (yyyy-mm-dd): ");
+            string input = System.Console.ReadLine() ?? "";
+            if (DateOnly.TryParse(input, out dob) && dob <= DateOnly.FromDateTime(DateTime.Now))
+            {
+                break;
+            }
+            System.Console.WriteLine("Invalid date! Format must be yyyy-mm-dd and cannot be in the future.");
+        }
 
         System.Console.Write("Email: ");
         string email = System.Console.ReadLine() ?? "";
@@ -37,8 +47,16 @@ public class AddAuthorCommand
         System.Console.Write("ID Card Number: ");
         string idCard = System.Console.ReadLine() ?? "";
 
-        System.Console.Write("Years of Experience: ");
-        int xp = int.Parse(System.Console.ReadLine() ?? "0");
+        int xp;
+        while (true)
+        {
+            System.Console.Write("Years of Experience: ");
+            if (int.TryParse(System.Console.ReadLine(), out xp) && xp >= 0)
+            {
+                break;
+            }
+            System.Console.WriteLine("Invalid input! Experience must be a positive number.");
+        }
 
         System.Console.WriteLine("\n--- Enter Author's Address ---");
         System.Console.Write("Street: ");
@@ -50,10 +68,10 @@ public class AddAuthorCommand
         System.Console.Write("Country: ");
         string country = System.Console.ReadLine() ?? "";
 
-        Address newAddr = new Address(-1, street, number, city, country);
+        Address newAddr = new Address(street, number, city, country);
         _addressDao.AddAddress(newAddr);
-      
-        Author newAuthor = new Author(fn, ln, dob, email, phone, idCard, xp, newAddr.Id);
+
+        Author newAuthor = new Author(fn, ln, dob, email, phone, idCard, xp, newAddr);
 
         _authorDao.AddAuthor(newAuthor);
 

@@ -34,25 +34,24 @@ public class UpdateAddressCommand
 
             System.Console.WriteLine("Enter new info (or press Enter to keep old):");
 
-            System.Console.Write("New Street: ");
+            System.Console.Write($"New Street [{oldAddress.Street}]: ");
             string street = System.Console.ReadLine() ?? "";
-            //ako ne unese nista ostavlja staru
-            if (street == "") { street = oldAddress.Street; }
+            if (string.IsNullOrEmpty(street)) { street = oldAddress.Street; }
 
-            System.Console.Write("New Number: ");
+            System.Console.Write($"New Number [{oldAddress.Number}]: ");
             string number = System.Console.ReadLine() ?? "";
-            if (number == "") { number = oldAddress.Number; }
+            if (string.IsNullOrEmpty(number)) { number = oldAddress.Number; }
 
-            System.Console.Write("New City: ");
+            System.Console.Write($"New City [{oldAddress.City}]: ");
             string city = System.Console.ReadLine() ?? "";
-            if (city == "") { city = oldAddress.City; }
+            if (string.IsNullOrEmpty(city)) { city = oldAddress.City; }
 
-            System.Console.Write("New Country: ");
+            System.Console.Write($"New Country [{oldAddress.Country}]: ");
             string country = System.Console.ReadLine() ?? "";
-            if (country == "") { country = oldAddress.Country; }
+            if (string.IsNullOrEmpty(country)) { country = oldAddress.Country; }
 
             _addressDao.UpdateAddress(id, street, number, city, country);
-            System.Console.WriteLine("Address updated!");
+            System.Console.WriteLine("\nAddress updated successfully!");
         }
     }
 }

@@ -11,10 +11,12 @@ namespace BookFair.Console.Commands.BookCommands;
 public class RemoveBookCommand
 {
     private readonly BookDAO _bookDao;
+    private readonly AuthorBookDAO _authorBookDao;
 
-    public RemoveBookCommand(BookDAO bookDao)
+    public RemoveBookCommand(BookDAO bookDao, AuthorBookDAO authorBookDao)
     {
         _bookDao = bookDao;
+        _authorBookDao = authorBookDao;
     }
 
     public void Execute()
@@ -22,16 +24,15 @@ public class RemoveBookCommand
         System.Console.Write("Enter Book ID to remove: ");
         string input = System.Console.ReadLine() ?? "";
 
-        int id;
-        bool isNumber = int.TryParse(input, out id);
-
-        if (isNumber)
+        if (int.TryParse(input, out int id))
         {
+            _authorBookDao.RemoveByBookId(id);
+
             Book? removedBook = _bookDao.RemoveBook(id);
 
             if (removedBook != null)
             {
-                System.Console.WriteLine("Book successfully removed.");
+                System.Console.WriteLine($"Book '{removedBook.Title}' and its author links were successfully removed.");
             }
             else
             {
@@ -40,7 +41,7 @@ public class RemoveBookCommand
         }
         else
         {
-            System.Console.WriteLine("Invalid ID. Please enter a number.");
+            System.Console.WriteLine("Invalid ID. Please enter a numeric value.");
         }
     }
 }
