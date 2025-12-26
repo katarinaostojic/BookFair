@@ -83,7 +83,7 @@ public class AddBookCommand
 
                 if (_authorDao.getAuthorId(authorId) != null)
                 {
-                    _authorBookDao.Add(new AuthorBook(newBook.Id, authorId));
+                    _authorBookDao.Add(new AuthorBook(authorId, newBook.Id));
                     System.Console.WriteLine($"Author {authorId} added to this book.");
                 }
                 else
@@ -93,6 +93,7 @@ public class AddBookCommand
             }
         }
 
+        _bookDao.SyncAuthors(newBook);
         System.Console.WriteLine("Book and author relations successfully added!");
     }
 }
