@@ -28,8 +28,17 @@ namespace BookFair.Console.Commands.VisitorCommands
             System.Console.Write("Last Name: ");
             string ln = System.Console.ReadLine() ?? "";
 
-            System.Console.Write("Date of Birth (yyyy-mm-dd): ");
-            DateTime dob = DateTime.Parse(System.Console.ReadLine() ?? "2000-01-01");
+            DateOnly dob;
+            while (true)
+            {
+                System.Console.Write("Date of Birth (yyyy-mm-dd): ");
+                string input = System.Console.ReadLine() ?? "";
+                if (DateOnly.TryParse(input, out dob) && dob <= DateOnly.FromDateTime(DateTime.Now))
+                {
+                    break;
+                }
+                System.Console.WriteLine("Invalid date! Format must be yyyy-mm-dd and cannot be in the future.");
+            }
 
             System.Console.Write("Phone Number: ");
             string phone = System.Console.ReadLine() ?? "";
@@ -65,7 +74,7 @@ namespace BookFair.Console.Commands.VisitorCommands
             _addressDao.AddAddress(newAddr);
 
             // Kreiramo posetioca sa ID-em nove adrese
-            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr, newAddr.Id, phone, email, mnc, cyom, status, (int)ars);
+            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mnc, cyom, status, ars);
 
             _visitorDao.AddVisitor(newVisitor);
 

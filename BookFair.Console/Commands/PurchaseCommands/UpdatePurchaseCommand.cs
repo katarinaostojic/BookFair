@@ -78,7 +78,7 @@ namespace BookFair.Console.Commands.PurchaseCommands
 
                 if (visitor != null && book != null)
                 {
-                    _purchaseDao.EditPurchase(id, visitor, book, date, rating, comment);
+                    _purchaseDao.EditPurchase(id, visitor.Id, book.Id, date, rating, comment);
                     System.Console.WriteLine("Purchase updated!");
                 }
                 else

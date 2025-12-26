@@ -18,7 +18,7 @@ namespace BookFair.Core.Models
         public int Id { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
         public Address Address { get; set; }
         public int AddressId { get; set; }
         public string PhoneNumber { get; set; }
@@ -35,8 +35,8 @@ namespace BookFair.Core.Models
             Id = -1;
             FirstName = string.Empty;
             LastName = string.Empty;
-            DateOfBirth = DateTime.MinValue;
-            Address = new Address();
+            DateOfBirth = DateOnly.MinValue;
+            Address = null;
             PhoneNumber = string.Empty;
             Email = string.Empty;
             MembershipNumberCard = string.Empty;
@@ -47,14 +47,14 @@ namespace BookFair.Core.Models
             WishList = new List<int>();
         }
 
-        public Visitor(int id, string firstName, string lastName, DateTime dob, Address ast, int addressid, string phone, string email,
-                        string mnc, int cyom, MembershipStatus ms, int ars)
+        public Visitor(int id, string firstName, string lastName, DateOnly dob, int addressid, string phone, string email,
+                        string mnc, int cyom, MembershipStatus ms, double ars)
         {
             Id = id;
             FirstName = firstName;
             LastName = lastName;
             DateOfBirth = dob;
-            Address = ast;
+            Address = null;
             AddressId = addressid;
             PhoneNumber = phone;
             Email = email;
@@ -66,8 +66,27 @@ namespace BookFair.Core.Models
             WishList = new List<int>();
         }
 
-        public Visitor(string firstName, string lastName, DateTime dob, Address ast, int addressid, string phone, string email,
-                        string mnc, int cyom, MembershipStatus ms, int ars)
+        public Visitor(string firstName, string lastName, DateOnly dob, int addressid, string phone, string email,
+                        string mnc, int cyom, MembershipStatus ms, double ars)
+        {
+            Id = -1;
+            FirstName = firstName;
+            LastName = lastName;
+            DateOfBirth = dob;
+            Address = null;
+            AddressId = addressid;
+            PhoneNumber = phone;
+            Email = email;
+            MembershipNumberCard = mnc;
+            CurrentYearOfMembership = cyom;
+            VisitorStatus = ms;
+            AverageReviewScore = ars;
+            ListOfPurchasedBooks = new List<Book>();
+            WishList = new List<int>();
+        }
+
+        public Visitor(string firstName, string lastName, DateOnly dob, Address ast, int addressid, string phone, string email,
+                        string mnc, int cyom, MembershipStatus ms, double ars)
         {
             Id = -1;
             FirstName = firstName;
@@ -115,7 +134,7 @@ namespace BookFair.Core.Models
             Id = int.Parse(values[0]);
             FirstName = values[1];
             LastName = values[2];
-            DateOfBirth = DateTime.Parse(values[3]);
+            DateOfBirth = DateOnly.Parse(values[3]);
             AddressId = int.Parse(values[4]);
             PhoneNumber = values[5];
             Email = values[6];
@@ -141,7 +160,14 @@ namespace BookFair.Core.Models
             sb.AppendLine($"First Name: {FirstName}\n");
             sb.AppendLine($"Last Name: {LastName}\n");
             sb.AppendLine($"Date of Birth: {DateOfBirth:yyyy-MM-dd}\n");
-            sb.AppendLine($"Address: {Address}\n");
+            if (Address != null)
+            {
+                sb.Append($"Address: {Address.Street} {Address.Number}, {Address.City}, {Address.Country} \n");
+            }
+            else
+            {
+                sb.Append($"Authors address cannot be found \n");
+            }
             sb.AppendLine($"Phone: {PhoneNumber}\n");
             sb.AppendLine($"Email: {Email}\n");
             sb.AppendLine($"Membership Number: {MembershipNumberCard}\n");
@@ -155,7 +181,7 @@ namespace BookFair.Core.Models
             }
             else
             {
-                sb.Append("There is no books!");
+                sb.Append("There is no books! \n");
             }
             sb.Append($"Wishlists: {WishList.Count} \n");
             return sb.ToString();

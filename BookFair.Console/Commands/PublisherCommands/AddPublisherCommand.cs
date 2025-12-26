@@ -43,9 +43,9 @@ namespace BookFair.Console.Commands.PublisherCommands
                                           .Where(s => !string.IsNullOrWhiteSpace(s))
                                           .Select(int.Parse)
                                           .ToList();
+            Author selectedHop = _authorDao.getAuthorId(hopId);
 
-            
-            Publisher newPublisher = new Publisher(name, hop, hopId, authorIds);
+            Publisher newPublisher = new Publisher(name, selectedHop, hopId);
 
             _publisherDao.AddPublisher(newPublisher);
             System.Console.WriteLine("Publisher successfully added!");

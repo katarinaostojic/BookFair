@@ -34,6 +34,7 @@ public class VisitorDAO
         visitor.Id = GenerateId();
         _visitors.Add(visitor);
         _storage.Save(_visitors);
+        visitor.Address = _addressDAO.getAddressId(visitor.AddressId);
         return visitor;
     }
 
@@ -58,8 +59,8 @@ public class VisitorDAO
 
 
         
-    public Visitor? EditVisitor(int id, string firstName, string lastName, DateTime dob, Address a, string phone, string email,
-                    string mnc, int cyom, MembershipStatus ms, int ars)
+    public Visitor? EditVisitor(int id, string firstName, string lastName, DateOnly dob, int addressId, string phone, string email,
+                    string mnc, int cyom, MembershipStatus ms, double ars)
     {
         Visitor? existing = getVisitorId(id);
         if (existing == null) return null;
@@ -67,7 +68,8 @@ public class VisitorDAO
         existing.FirstName = firstName;
         existing.LastName = lastName;
         existing.DateOfBirth = dob;
-        existing.AddressId = a.Id;
+        existing.Address = _addressDAO.getAddressId(addressId);
+        existing.AddressId = addressId;
         existing.PhoneNumber = phone;
         existing.Email = email;
         existing.MembershipNumberCard = mnc;
@@ -103,6 +105,30 @@ public class VisitorDAO
     public List<Visitor> getAllVisitors()
     {
         return _visitors;
+    }
+
+    public void BindPurchasesAndCalculateScores(List<Purchase> allPurchases)
+    {
+        foreach (var visitor in _visitors)
+        {
+            // 1. Filtriramo kupovine samo za ovog posetioca
+            var visitorPurchases = allPurchases.Where(p => p.VisitorId == visitor.Id).ToList();
+
+            if (visitorPurchases.Count > 0)
+            {
+                // 2. Računamo prosek ocena
+                // .Average je LINQ metoda koja sabira sve i deli sa brojem elemenata
+                visitor.AverageReviewScore = visitorPurchases.Average(p => p.Rating);
+            }
+            else
+            {
+                // Ako nema kupovina, prosek je 0
+                visitor.AverageReviewScore = 0;
+            }
+        }
+
+        // 3. SNIMANJE: Ovo je ključno da bi prosek ostao zapamćen u fajlu
+        _storage.Save(_visitors);
     }
 }
 

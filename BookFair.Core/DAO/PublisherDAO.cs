@@ -13,32 +13,50 @@ namespace BookFair.Core.DAO
         private readonly List<Publisher> _publishers;
         private readonly Storage<Publisher> _storage;
         private readonly AuthorDAO _authorDAO;
+        private readonly BookDAO _bookDAO;
 
-        public PublisherDAO(AuthorDAO authorDAO)
+        public PublisherDAO(AuthorDAO authorDAO, BookDAO bookDAO)
         {
             _authorDAO = authorDAO;
+            _bookDAO = bookDAO;
             _storage = new Storage<Publisher>("publishers.csv");
             _publishers = _storage.Load();
 
             // Povezivanje Id-eva autora sa njihovim objektima
             foreach (Publisher publisher in _publishers)
             {
-                BindAuthors(publisher);
+                BindData(publisher);
             }
         }
 
-        private void BindAuthors(Publisher publisher)
+        private void BindData(Publisher publisher)
         {
-            publisher.Authors.Clear();
-            foreach (int id in publisher.AuthorIds)
+            publisher.HeadOfPublisher = _authorDAO.GetAllAuthors().Find(a => a.Id == publisher.AuthorId);
+
+            publisher.Books.Clear();
+            var allBooks = _bookDAO.GetAllBooks();
+            foreach (var book in allBooks)
             {
-                Author? author = _authorDAO.GetAllAuthors().Find(a => a.Id == id);
-                if (author != null)
+                if (book.PublisherId == publisher.Id)
                 {
-                    publisher.Authors.Add(author);
+                    publisher.Books.Add(book);
+                }
+            }
+
+            publisher.Authors.Clear();
+            foreach (var book in publisher.Books)
+            {
+                foreach (var author in book.Authors)
+                {
+                    // Dodajemo autora samo ako već nije u listi (da izbegnemo duplikate)
+                    if (!publisher.Authors.Any(a => a.Id == author.Id))
+                    {
+                        publisher.Authors.Add(author);
+                    }
                 }
             }
         }
+
         private int GenerateId()
         {
             if (_publishers.Count == 0) return 1; 
@@ -49,13 +67,21 @@ namespace BookFair.Core.DAO
             publisher.Id = GenerateId();
             _publishers.Add(publisher);
             _storage.Save(_publishers);
-            BindAuthors(publisher);
+            BindData(publisher);
             return publisher;
         }
         public Publisher? DeletePublisher(int id)
         {
             Publisher? publisher = GetPublisherId(id);
             if (publisher == null) return null;
+
+            foreach (var book in _bookDAO.GetAllBooks())
+            {
+                if (book.PublisherId == id)
+                {
+                    book.PublisherId = -1;
+                }
+            }
 
             _publishers.Remove(publisher);
             _storage.Save(_publishers);
@@ -65,7 +91,7 @@ namespace BookFair.Core.DAO
         {
             return _publishers.Find(p => p.Id == id);
         }
-        public Publisher? EditPublisher(int id, string name, Author hop, int authorId, List<int> authorIds)
+        public Publisher? EditPublisher(int id, string name, Author hop)
         {
             Publisher? existing = GetPublisherId(id);
             if (existing == null) return null;
@@ -80,9 +106,7 @@ namespace BookFair.Core.DAO
             {
                 existing.HeadOfPublisher = null;
             }
-            existing.AuthorId = hop.Id;
-            existing.AuthorIds = authorIds;
-            BindAuthors(existing);
+            BindData(existing);
             _storage.Save(_publishers);
             return existing;
         }
@@ -93,10 +117,7 @@ namespace BookFair.Core.DAO
 
             existing.PublisherName = p.PublisherName;
             existing.HeadOfPublisher = p.HeadOfPublisher;
-            existing.AuthorId = p.AuthorId;
-            existing.AuthorIds = p.AuthorIds;
-            BindAuthors(existing);
-
+            BindData(existing);
             _storage.Save(_publishers);
             return existing;
         }

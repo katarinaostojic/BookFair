@@ -48,7 +48,7 @@ namespace BookFair.Console.Commands.VisitorCommands
 
                 System.Console.Write($"New Date of Birth [{oldVisitor.DateOfBirth:yyyy-MM-dd}]: ");
                 string dobInput = System.Console.ReadLine() ?? "";
-                DateTime dob = string.IsNullOrEmpty(dobInput) ? oldVisitor.DateOfBirth : DateTime.Parse(dobInput);
+                DateOnly dob = string.IsNullOrEmpty(dobInput) ? oldVisitor.DateOfBirth : DateOnly.Parse(dobInput);
 
                 System.Console.Write($"New Phone Number [{oldVisitor.PhoneNumber}]: ");
                 string phone = System.Console.ReadLine() ?? "";
@@ -85,7 +85,7 @@ namespace BookFair.Console.Commands.VisitorCommands
 
                 Address selectedAddress = _addressDao.getAddressId(addressId);
 
-                _visitorDao.EditVisitor(id, firstName, lastName, dob, selectedAddress, phone, email, mnc, cyom, status, (int)ars);
+                _visitorDao.EditVisitor(id, firstName, lastName, dob, addressId, phone, email, mnc, cyom, status, ars);
                 System.Console.WriteLine("Visitor updated!");
             }
             else

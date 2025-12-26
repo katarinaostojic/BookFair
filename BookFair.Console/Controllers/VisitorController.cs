@@ -12,19 +12,23 @@ namespace BookFair.Console.Controllers
     {
         private readonly VisitorDAO _visitorDao;
         private readonly AddressDAO _addressDao;
+        private readonly VisitorBookDAO _visitorBookDao;
+        private readonly BookDAO _bookDao;
 
         private readonly AddVisitorCommand _addCommand;
         private readonly ShowVisitorCommand _showCommand;
         private readonly RemoveVisitorCommand _removeCommand;
         private readonly UpdateVisitorCommand _updateCommand;
 
-        public VisitorController(VisitorDAO visitorDao, AddressDAO addressDao)
+        public VisitorController(VisitorDAO visitorDao, AddressDAO addressDao, VisitorBookDAO visitorBookDao, BookDAO bookDao)
         {
             _visitorDao = visitorDao;
             _addressDao = addressDao;
+            _visitorBookDao = visitorBookDao;
+            _bookDao = bookDao;
 
             _addCommand = new AddVisitorCommand(_visitorDao, _addressDao);
-            _showCommand = new ShowVisitorCommand(_visitorDao);
+            _showCommand = new ShowVisitorCommand(_visitorDao, _bookDao, _visitorBookDao);
             _removeCommand = new RemoveVisitorCommand(_visitorDao);
             _updateCommand = new UpdateVisitorCommand(_visitorDao, _addressDao);
         }
