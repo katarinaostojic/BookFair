@@ -40,7 +40,7 @@ public class Author : ISerializable
         FirstName = string.Empty;
         LastName = string.Empty;
         DateOfBirth = DateOnly.MinValue;
-        Address = new Address();
+        Address = null;
         PhoneNumber = string.Empty;
         Email = string.Empty;
         IdCardNumber = string.Empty;
@@ -56,7 +56,7 @@ public class Author : ISerializable
         LastName = lastName;
         DateOfBirth = dob;
         AddressId = addressId;
-        Address = new Address();
+        Address = null;
         Email = email;
         PhoneNumber = phone;
         IdCardNumber = idCard;
@@ -72,7 +72,7 @@ public class Author : ISerializable
         LastName = lastName;
         DateOfBirth = dob;
         AddressId = addressId;
-        Address = new Address();
+        Address = null;
         Email = email;
         PhoneNumber = phone;
         IdCardNumber = idCard;
@@ -137,7 +137,7 @@ public class Author : ISerializable
         }
         else
         {
-            sb.Append($"Adresa: [ID: {AddressId}] (Nisu učitani detalji adrese) \n");
+            sb.Append($"Authors address cannot be found \n");
         }
         sb.Append($"Email: {Email} \n");
         sb.Append($"Phone number: {PhoneNumber} \n");
@@ -145,15 +145,6 @@ public class Author : ISerializable
         sb.Append($"Years of experience: {YearsOfExperience} \n");
         sb.Append("List of books: ");
 
-        if (Books != null && Books.Count > 0)
-        {
-             sb.Append(string.Join(", ", Books.Select(b => b.Title)));
-        }
-        else
-        {
-             sb.Append("This author has written no books!");
-        }
-        
 
         return sb.ToString();
     }

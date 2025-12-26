@@ -31,7 +31,7 @@ public class BookController
         bool exit = false;
         while (!exit)
         {
-            System.Console.WriteLine("\n======= BOOK MANAGEMENT =======");
+            System.Console.WriteLine("\n--- BOOK MANAGEMENT ---");
             System.Console.WriteLine("1. Show All Books");
             System.Console.WriteLine("2. Add New Book");
             System.Console.WriteLine("3. Update Book");

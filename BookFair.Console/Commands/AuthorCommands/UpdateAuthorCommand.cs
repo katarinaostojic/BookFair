@@ -62,6 +62,28 @@ public class UpdateAuthorCommand
                 System.Console.WriteLine("Invalid format! Use yyyy-mm-dd and avoid future dates.");
             }
 
+              System.Console.WriteLine("\nAvailable Addresses:");
+            foreach (var addr in _addressDao.GetAllAddresses())
+            {
+                System.Console.WriteLine($"{addr.Id}: {addr.Street}, {addr.City}");
+            }
+
+            int addressId = oldAuthor.AddressId;
+            while (true)
+            {
+                System.Console.Write($"New Address ID [{oldAuthor.AddressId}]: ");
+                string addrIdInput = System.Console.ReadLine() ?? "";
+
+                if (string.IsNullOrEmpty(addrIdInput)) break;
+
+                if (int.TryParse(addrIdInput, out int newAddrId))
+                {
+                    addressId = newAddrId;
+                    break;
+                }
+                System.Console.WriteLine("Invalid ID format.");
+            }
+
             System.Console.Write($"New Email [{oldAuthor.Email}]: ");
             string email = System.Console.ReadLine() ?? "";
             if (string.IsNullOrEmpty(email)) { email = oldAuthor.Email; }
@@ -90,27 +112,7 @@ public class UpdateAuthorCommand
                 System.Console.WriteLine("Invalid input! Experience must be a positive number.");
             }
 
-            System.Console.WriteLine("\nAvailable Addresses:");
-            foreach (var addr in _addressDao.GetAllAddresses())
-            {
-                System.Console.WriteLine($"{addr.Id}: {addr.Street}, {addr.City}");
-            }
-
-            int addressId = oldAuthor.AddressId;
-            while (true)
-            {
-                System.Console.Write($"New Address ID [{oldAuthor.AddressId}]: ");
-                string addrIdInput = System.Console.ReadLine() ?? "";
-
-                if (string.IsNullOrEmpty(addrIdInput)) break;
-
-                if (int.TryParse(addrIdInput, out int newAddrId))
-                {
-                    addressId = newAddrId;
-                    break;
-                }
-                System.Console.WriteLine("Invalid ID format.");
-            }
+          
 
             _authorDao.UpdateAuthor(id, firstName, lastName, dob, email, phone, idCard, xp, addressId);
             System.Console.WriteLine("Author updated successfully!");
