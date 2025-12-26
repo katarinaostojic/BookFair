@@ -75,6 +75,7 @@ public class BookDAO
     {
         return _books.Find(b => b.Id == id);
     }
+ 
     public Book? UpdateBook(int id, string isbn, string title, string genre, int releaseYear, double price, int pageCount, int publisherId)
     {
         Book? oldBook = GetBookId(id);
@@ -92,6 +93,10 @@ public class BookDAO
         BindAuthors(oldBook); 
         _storage.Save(_books);
         return oldBook;
+    }
+    public void SyncAuthors(Book book)
+    {
+        BindAuthors(book);
     }
     public Book? UpdateBook(Book b)
     {

@@ -80,6 +80,15 @@ public class UpdateBookCommand
             }
         }
 
+        oldBook.ISBN = isbn;
+        oldBook.Title = title;
+        oldBook.Genre = genre;
+        oldBook.ReleaseYear = year;
+        oldBook.Price = price;
+        oldBook.PageCount = pages;
+        oldBook.PublisherId = pubId;
+        _bookDao.UpdateBook(oldBook);
+
         System.Console.WriteLine("Book updated successfully!");
     }
 }
