@@ -52,9 +52,21 @@ namespace BookFair.Console.Commands.PurchaseCommands
             }
 
 
-            System.Console.Write("Purchase Date (yyyy-mm-dd) [Enter for today]: ");
-            string dateInput = System.Console.ReadLine() ?? "";
-            DateTime date = string.IsNullOrEmpty(dateInput) ? DateTime.Now : DateTime.Parse(dateInput);
+            //System.Console.Write("Purchase Date (yyyy-mm-dd) [Enter for today]: ");
+            //string dateInput = System.Console.ReadLine() ?? "";
+            //DateTime date = string.IsNullOrEmpty(dateInput) ? DateTime.Now : DateTime.Parse(dateInput);
+
+            DateOnly dob;
+            while (true)
+            {
+                System.Console.Write("Purchase Date (yyyy-mm-dd): ");
+                string input = System.Console.ReadLine() ?? "";
+                if (DateOnly.TryParse(input, out dob) && dob <= DateOnly.FromDateTime(DateTime.Now))
+                {
+                    break;
+                }
+                System.Console.WriteLine("Invalid date! Format must be yyyy-mm-dd and cannot be in the future.");
+            }
 
             int rating;
             bool isValidRating;
@@ -74,7 +86,7 @@ namespace BookFair.Console.Commands.PurchaseCommands
             string comment = System.Console.ReadLine() ?? "";
 
 
-            Purchase newPurchase = new Purchase(visitorId, bookId, date, rating, comment);
+            Purchase newPurchase = new Purchase(visitorId, bookId, dob, rating, comment);
             _purchaseDao.AddPurchase(newPurchase);
 
             _visitorDao.BindPurchasesAndCalculateScores(_purchaseDao.getAllPurchases());

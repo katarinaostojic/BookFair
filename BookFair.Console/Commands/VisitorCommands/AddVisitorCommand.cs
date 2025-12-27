@@ -86,8 +86,8 @@ namespace BookFair.Console.Commands.VisitorCommands
                 System.Console.WriteLine("Error! Status must be either 'R' or 'V'.");
             }
 
-            System.Console.Write("Average Review Score: ");
-            double ars = double.Parse(System.Console.ReadLine() ?? "0");
+            //System.Console.Write("Average Review Score: ");
+            //double ars = double.Parse(System.Console.ReadLine() ?? "0");
 
             System.Console.WriteLine("\n--- Enter Visitor's Address ---");
             System.Console.Write("Street: ");
@@ -104,7 +104,7 @@ namespace BookFair.Console.Commands.VisitorCommands
             Address newAddr = new Address(-1, street, number, city, country);
             _addressDao.AddAddress(newAddr);
 
-            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mncInt, cyom, status, ars);
+            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mncInt, cyom, status, 0.0);
 
             _visitorDao.AddVisitor(newVisitor);
 

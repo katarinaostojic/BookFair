@@ -75,7 +75,7 @@ namespace BookFair.Core.DAO
             return _purchases.Find(p => p.Id == id);
         }
 
-        public Purchase? EditPurchase(int id, int visitorId, int bookId, DateTime purchaseDate, int rating, string comment)
+        public Purchase? EditPurchase(int id, int visitorId, int bookId, DateOnly purchaseDate, int rating, string comment)
         {
             Purchase? existing = getPurchaseId(id);
             if (existing == null) return null;

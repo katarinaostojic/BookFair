@@ -20,6 +20,18 @@ namespace BookFair.Console
 
             visitorDao.BindBooksToVisitors(purchaseDao.getAllPurchases());
 
+            // ... nakon što napraviš sve DAO objekte ...
+            var sveKupovine = purchaseDao.getAllPurchases();
+            var sveKnjige = bookDao.GetAllBooks();
+
+            // SINHRONIZACIJA SVEGA:
+            visitorDao.BindPurchasesAndCalculateScores(sveKupovine);
+            visitorDao.BindBooksToVisitors(sveKupovine);
+
+            // OVO REŠAVA TVOJ PROBLEM SA PUBLISHEROM:
+            publisherDao.BindBooksAndAuthors(sveKnjige);
+
+
             AddressController addressController = new AddressController(addressDao);
             AuthorController authorController = new AuthorController(authorDao, addressDao, authorBookDao, bookDao);
             BookController bookController = new BookController(bookDao, authorDao, authorBookDao, publisherDao);

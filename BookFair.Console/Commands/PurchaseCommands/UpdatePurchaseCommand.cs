@@ -62,13 +62,48 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 Book? book = _bookDao.GetBookId(bId);
 
 
-                System.Console.Write($"New Date [{old.PurchaseDate:yyyy-MM-dd}]: ");
-                string dateInput = System.Console.ReadLine() ?? "";
-                DateTime date = string.IsNullOrEmpty(dateInput) ? old.PurchaseDate : DateTime.Parse(dateInput);
+                //System.Console.Write($"New Date [{old.PurchaseDate:yyyy-MM-dd}]: ");
+                //string dateInput = System.Console.ReadLine() ?? "";
+                //DateTime date = string.IsNullOrEmpty(dateInput) ? old.PurchaseDate : DateOnly.Parse(dateInput);
 
-                System.Console.Write($"New Rating [{old.Rating}]: ");
-                string ratingInput = System.Console.ReadLine() ?? "";
-                int rating = string.IsNullOrEmpty(ratingInput) ? old.Rating : int.Parse(ratingInput);
+
+                DateOnly dob = old.PurchaseDate;
+                while (true)
+                {
+                    System.Console.Write($"New Date of Birth [{old.PurchaseDate:yyyy-MM-dd}]: ");
+                    string dobInput = System.Console.ReadLine() ?? "";
+                    if (string.IsNullOrEmpty(dobInput)) break;
+
+                    if (DateOnly.TryParse(dobInput, out DateOnly newDob) && newDob <= DateOnly.FromDateTime(DateTime.Now))
+                    {
+                        dob = newDob;
+                        break;
+                    }
+                    System.Console.WriteLine("Invalid format! Use yyyy-mm-dd and avoid future dates.");
+                }
+
+
+                //System.Console.Write($"New Rating [{old.Rating}]: ");
+                //string ratingInput = System.Console.ReadLine() ?? "";
+                //int rating = string.IsNullOrEmpty(ratingInput) ? old.Rating : int.Parse(ratingInput);
+
+                int rating = old.Rating;
+                while (true)
+                {
+                    System.Console.Write($"New Rating (1-5) [{old.Rating}]: ");
+                    string ratingInput = System.Console.ReadLine() ?? "";
+
+                    // Ako je Enter, ostaje stari rejting
+                    if (string.IsNullOrEmpty(ratingInput)) break;
+
+                    if (int.TryParse(ratingInput, out int newRating) && newRating >= 1 && newRating <= 5)
+                    {
+                        rating = newRating;
+                        break;
+                    }
+                    System.Console.WriteLine("Invalid input! Please enter a whole number between 1 and 5.");
+                }
+
 
                 System.Console.Write($"New Comment [{old.Comment}]: ");
                 string comment = System.Console.ReadLine() ?? "";
@@ -76,7 +111,7 @@ namespace BookFair.Console.Commands.PurchaseCommands
 
                 if (visitor != null && book != null)
                 {
-                    _purchaseDao.EditPurchase(id, visitor.Id, book.Id, date, rating, comment);
+                    _purchaseDao.EditPurchase(id, visitor.Id, book.Id, dob, rating, comment);
                     System.Console.WriteLine("Purchase updated!");
                 }
                 else

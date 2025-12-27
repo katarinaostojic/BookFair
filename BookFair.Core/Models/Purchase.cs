@@ -17,7 +17,7 @@ namespace BookFair.Core.Models
         public int VisitorId { get; set; }
         public Book PurchasedBook { get; set; }
         public int BookId { get; set; }
-        public DateTime PurchaseDate { get; set; }
+        public DateOnly PurchaseDate { get; set; }
         public int Rating { get; set; } // 1-5
         public string Comment { get; set; }
 
@@ -26,13 +26,13 @@ namespace BookFair.Core.Models
             Id = -1;
             Buyer = null;
             PurchasedBook = null;
-            PurchaseDate = DateTime.MinValue;
+            PurchaseDate = DateOnly.MinValue;
             Rating = 0;
             Comment = string.Empty;
         }
 
         public Purchase(int id, int visitorId, int bookId,
-                        DateTime purchaseDate, int rating, string comment)
+                        DateOnly purchaseDate, int rating, string comment)
         {
             Id = id;
             Buyer = null;
@@ -47,7 +47,7 @@ namespace BookFair.Core.Models
 
 
         public Purchase(int visitorId, int bookId,
-                        DateTime purchaseDate, int rating, string comment)
+                        DateOnly purchaseDate, int rating, string comment)
         {
             Id = -1;
             Buyer = null;
@@ -60,7 +60,7 @@ namespace BookFair.Core.Models
         }
 
         public Purchase(Visitor buyer, Book purchasedBook,
-                        DateTime purchaseDate, int rating, string comment)
+                        DateOnly purchaseDate, int rating, string comment)
         {
             Id = -1;
             Buyer = buyer;
@@ -93,7 +93,7 @@ namespace BookFair.Core.Models
             Id = int.Parse(values[0]);
             VisitorId = int.Parse(values[1]);
             BookId = int.Parse(values[2]);
-            PurchaseDate = DateTime.Parse(values[3]);
+            PurchaseDate = DateOnly.Parse(values[3]);
             Rating = int.Parse(values[4]);
             Comment = values[5];
         }
