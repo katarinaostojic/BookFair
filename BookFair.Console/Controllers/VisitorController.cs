@@ -29,7 +29,7 @@ namespace BookFair.Console.Controllers
 
             _addCommand = new AddVisitorCommand(_visitorDao, _addressDao);
             _showCommand = new ShowVisitorCommand(_visitorDao, _bookDao, _visitorBookDao);
-            _removeCommand = new RemoveVisitorCommand(_visitorDao);
+            _removeCommand = new RemoveVisitorCommand(_visitorDao, visitorBookDao);
             _updateCommand = new UpdateVisitorCommand(_visitorDao, _addressDao);
         }
 

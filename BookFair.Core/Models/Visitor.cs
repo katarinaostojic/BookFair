@@ -23,7 +23,7 @@ namespace BookFair.Core.Models
         public int AddressId { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
-        public string MembershipNumberCard { get; set; }
+        public int MembershipNumberCard { get; set; }
         public int CurrentYearOfMembership { get; set; }
         public MembershipStatus VisitorStatus { get; set; }     
         public double AverageReviewScore { get; set; }
@@ -39,7 +39,7 @@ namespace BookFair.Core.Models
             Address = null;
             PhoneNumber = string.Empty;
             Email = string.Empty;
-            MembershipNumberCard = string.Empty;
+            MembershipNumberCard = -1;
             CurrentYearOfMembership = 0;
             VisitorStatus = MembershipStatus.R;
             AverageReviewScore = 0;
@@ -48,7 +48,7 @@ namespace BookFair.Core.Models
         }
 
         public Visitor(int id, string firstName, string lastName, DateOnly dob, int addressid, string phone, string email,
-                        string mnc, int cyom, MembershipStatus ms, double ars)
+                        int mnc, int cyom, MembershipStatus ms, double ars)
         {
             Id = id;
             FirstName = firstName;
@@ -67,7 +67,7 @@ namespace BookFair.Core.Models
         }
 
         public Visitor(string firstName, string lastName, DateOnly dob, int addressid, string phone, string email,
-                        string mnc, int cyom, MembershipStatus ms, double ars)
+                        int mnc, int cyom, MembershipStatus ms, double ars)
         {
             Id = -1;
             FirstName = firstName;
@@ -86,7 +86,7 @@ namespace BookFair.Core.Models
         }
 
         public Visitor(string firstName, string lastName, DateOnly dob, Address ast, int addressid, string phone, string email,
-                        string mnc, int cyom, MembershipStatus ms, double ars)
+                        int mnc, int cyom, MembershipStatus ms, double ars)
         {
             Id = -1;
             FirstName = firstName;
@@ -121,7 +121,7 @@ namespace BookFair.Core.Models
                 AddressId.ToString(),
                 PhoneNumber,
                 Email,
-                MembershipNumberCard,
+                MembershipNumberCard.ToString(),
                 CurrentYearOfMembership.ToString(),
                 statusTemp,
                 AverageReviewScore.ToString()
@@ -138,7 +138,7 @@ namespace BookFair.Core.Models
             AddressId = int.Parse(values[4]);
             PhoneNumber = values[5];
             Email = values[6];
-            MembershipNumberCard = values[7];
+            MembershipNumberCard = int.Parse(values[7]);
             CurrentYearOfMembership = int.Parse(values[8]);
             if (values[9] == "R")
                 VisitorStatus = MembershipStatus.R;

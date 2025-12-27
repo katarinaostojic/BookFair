@@ -46,15 +46,45 @@ namespace BookFair.Console.Commands.VisitorCommands
             System.Console.Write("Email: ");
             string email = System.Console.ReadLine() ?? "";
 
-            System.Console.Write("Membership Card Number: ");
-            string mnc = System.Console.ReadLine() ?? "";
+            int mncInt;
+            while (true)
+            {
+                System.Console.Write("Membership Card Number: ");
+                if (int.TryParse(System.Console.ReadLine(), out mncInt) && mncInt > 0)
+                {
+                    break;
+                }
+                System.Console.WriteLine("Error! Membership card number must be a positive integer.");
+            }
 
-            System.Console.Write("Current Year of Membership: ");
-            int cyom = int.Parse(System.Console.ReadLine() ?? "0");
+            int cyom;
+            while (true)
+            {
+                System.Console.Write("Current Year of Membership: ");
+                if (int.TryParse(System.Console.ReadLine(), out cyom) && cyom > 0)
+                {
+                    break;
+                }
+                System.Console.WriteLine("Error! Current year of membership must be a positive number.");
+            }
 
-            System.Console.Write("Status (R - Regular, V - VIP): ");
-            string statusInput = System.Console.ReadLine()?.ToUpper() ?? "R";
-            MembershipStatus status = (statusInput == "V") ? MembershipStatus.V : MembershipStatus.R;
+            MembershipStatus status;
+            while (true)
+            {
+                System.Console.Write("Status (R - Regular, V - VIP): ");
+                string statusInput = System.Console.ReadLine()?.ToUpper() ?? "";
+                if (statusInput == "R")
+                {
+                    status = MembershipStatus.R;
+                    break;
+                }
+                else if (statusInput == "V")
+                {
+                    status = MembershipStatus.V;
+                    break;
+                }
+                System.Console.WriteLine("Error! Status must be either 'R' or 'V'.");
+            }
 
             System.Console.Write("Average Review Score: ");
             double ars = double.Parse(System.Console.ReadLine() ?? "0");
@@ -74,7 +104,7 @@ namespace BookFair.Console.Commands.VisitorCommands
             _addressDao.AddAddress(newAddr);
 
             // Kreiramo posetioca sa ID-em nove adrese
-            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mnc, cyom, status, ars);
+            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mncInt, cyom, status, ars);
 
             _visitorDao.AddVisitor(newVisitor);
 

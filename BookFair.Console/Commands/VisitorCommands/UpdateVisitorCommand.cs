@@ -46,9 +46,20 @@ namespace BookFair.Console.Commands.VisitorCommands
                 string lastName = System.Console.ReadLine() ?? "";
                 if (string.IsNullOrEmpty(lastName)) { lastName = oldVisitor.LastName; }
 
-                System.Console.Write($"New Date of Birth [{oldVisitor.DateOfBirth:yyyy-MM-dd}]: ");
-                string dobInput = System.Console.ReadLine() ?? "";
-                DateOnly dob = string.IsNullOrEmpty(dobInput) ? oldVisitor.DateOfBirth : DateOnly.Parse(dobInput);
+                DateOnly dob = oldVisitor.DateOfBirth;
+                while (true)
+                {
+                    System.Console.Write($"New Date of Birth [{oldVisitor.DateOfBirth:yyyy-MM-dd}]: ");
+                    string dobInput = System.Console.ReadLine() ?? "";
+                    if (string.IsNullOrEmpty(dobInput)) break;
+
+                    if (DateOnly.TryParse(dobInput, out DateOnly newDob) && newDob <= DateOnly.FromDateTime(DateTime.Now))
+                    {
+                        dob = newDob;
+                        break;
+                    }
+                    System.Console.WriteLine("Invalid format! Use yyyy-mm-dd and avoid future dates.");
+                }
 
                 System.Console.Write($"New Phone Number [{oldVisitor.PhoneNumber}]: ");
                 string phone = System.Console.ReadLine() ?? "";
@@ -58,35 +69,74 @@ namespace BookFair.Console.Commands.VisitorCommands
                 string email = System.Console.ReadLine() ?? "";
                 if (string.IsNullOrEmpty(email)) { email = oldVisitor.Email; }
 
-                System.Console.Write($"New Membership Card [{oldVisitor.MembershipNumberCard}]: ");
-                string mnc = System.Console.ReadLine() ?? "";
-                if (string.IsNullOrEmpty(mnc)) { mnc = oldVisitor.MembershipNumberCard; }
+                int mnc = oldVisitor.MembershipNumberCard;
+                while (true)
+                {
+                    System.Console.Write($"New Membership Card [{oldVisitor.MembershipNumberCard}]: ");
+                    string mncInput = System.Console.ReadLine() ?? "";
+                    if (string.IsNullOrEmpty(mncInput)) break;
 
-                System.Console.Write($"New Year of Membership [{oldVisitor.CurrentYearOfMembership}]: ");
-                string cyomInput = System.Console.ReadLine() ?? "";
-                int cyom = string.IsNullOrEmpty(cyomInput) ? oldVisitor.CurrentYearOfMembership : int.Parse(cyomInput);
+                    if (int.TryParse(mncInput, out int newMnc) && newMnc > 0)
+                    {
+                        mnc = newMnc;
+                        break;
+                    }
+                    System.Console.WriteLine("Error! Membership card number must be a positive integer.");
+                }
 
-                System.Console.Write($"New Status (R/V) [{oldVisitor.VisitorStatus}]: ");
-                string statusInput = System.Console.ReadLine()?.ToUpper() ?? "";
-                MembershipStatus status = string.IsNullOrEmpty(statusInput) ? oldVisitor.VisitorStatus : (statusInput == "V" ? MembershipStatus.V : MembershipStatus.R);
+                int cyom = oldVisitor.CurrentYearOfMembership;
+                while (true)
+                {
+                    System.Console.Write($"New Year of Membership [{oldVisitor.CurrentYearOfMembership}]: ");
+                    string cyomInput = System.Console.ReadLine() ?? "";
+                    if (string.IsNullOrEmpty(cyomInput)) break;
+
+                    if (int.TryParse(cyomInput, out int newCyom) && newCyom > 0)
+                    {
+                        cyom = newCyom;
+                        break;
+                    }
+                    System.Console.WriteLine("Invalid input! Year must be a positive number.");
+                }
+
+                MembershipStatus status = oldVisitor.VisitorStatus;
+                while (true)
+                {
+                    System.Console.Write($"New Status (R - Regular, V - VIP) [{oldVisitor.VisitorStatus}]: ");
+                    string statusInput = System.Console.ReadLine()?.ToUpper() ?? "";
+                    if (string.IsNullOrEmpty(statusInput)) break;
+
+                    if (statusInput == "R") { status = MembershipStatus.R; break; }
+                    if (statusInput == "V") { status = MembershipStatus.V; break; }
+
+                    System.Console.WriteLine("Error! Status must be either 'R' or 'V'.");
+                }
 
                 System.Console.Write($"New Average Score [{oldVisitor.AverageReviewScore}]: ");
                 string arsInput = System.Console.ReadLine() ?? "";
                 double ars = string.IsNullOrEmpty(arsInput) ? oldVisitor.AverageReviewScore : double.Parse(arsInput);
 
                 System.Console.WriteLine("\nAvailable Addresses:");
-                foreach (var addr in _addressDao.GetAllAddresses())
+                _addressDao.GetAllAddresses().ForEach(a => System.Console.WriteLine($"{a.Id}: {a.Street}, {a.City}"));
+
+                int addressId = oldVisitor.AddressId;
+                while (true)
                 {
-                    System.Console.WriteLine($"{addr.Id}: {addr.Street}, {addr.City}");
+                    System.Console.Write($"New Address ID [{oldVisitor.AddressId}]: ");
+                    string addrIdInput = System.Console.ReadLine() ?? "";
+                    if (string.IsNullOrEmpty(addrIdInput)) break;
+
+                    if (int.TryParse(addrIdInput, out int newAddrId) && _addressDao.getAddressId(newAddrId) != null)
+                    {
+                        addressId = newAddrId;
+                        break;
+                    }
+                    System.Console.WriteLine("Invalid Address ID or address not found.");
                 }
-                System.Console.Write($"New Address ID [{oldVisitor.AddressId}]: ");
-                string addrIdInput = System.Console.ReadLine() ?? "";
-                int addressId = string.IsNullOrEmpty(addrIdInput) ? oldVisitor.AddressId : int.Parse(addrIdInput);
 
-                Address selectedAddress = _addressDao.getAddressId(addressId);
-
+                // Slanje u DAO
                 _visitorDao.EditVisitor(id, firstName, lastName, dob, addressId, phone, email, mnc, cyom, status, ars);
-                System.Console.WriteLine("Visitor updated!");
+                System.Console.WriteLine("\nVisitor updated successfully!");
             }
             else
             {

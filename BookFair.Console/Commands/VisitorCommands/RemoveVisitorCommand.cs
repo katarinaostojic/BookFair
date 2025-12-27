@@ -11,10 +11,12 @@ namespace BookFair.Console.Commands.VisitorCommands
     public class RemoveVisitorCommand
     {
         private readonly VisitorDAO _visitorDao;
+        private readonly VisitorBookDAO _visitorBookDao;
 
-        public RemoveVisitorCommand(VisitorDAO visitorDao)
+        public RemoveVisitorCommand(VisitorDAO visitorDao, VisitorBookDAO visitorBookDao)
         {
             _visitorDao = visitorDao;
+            _visitorBookDao = visitorBookDao;
         }
 
         public void Execute()
@@ -27,6 +29,7 @@ namespace BookFair.Console.Commands.VisitorCommands
 
             if (isNumber)
             {
+                _visitorBookDao.RemoveByVisitorId(id);
                 Visitor? removedVisitor = _visitorDao.DeleteVisitor(id);
 
                 if (removedVisitor != null)
