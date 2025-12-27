@@ -61,17 +61,15 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 int bId = string.IsNullOrEmpty(bIdInput) ? old.BookId : int.Parse(bIdInput);
                 Book? book = _bookDao.GetBookId(bId);
 
-                // Datum
+
                 System.Console.Write($"New Date [{old.PurchaseDate:yyyy-MM-dd}]: ");
                 string dateInput = System.Console.ReadLine() ?? "";
                 DateTime date = string.IsNullOrEmpty(dateInput) ? old.PurchaseDate : DateTime.Parse(dateInput);
 
-                // Ocena
                 System.Console.Write($"New Rating [{old.Rating}]: ");
                 string ratingInput = System.Console.ReadLine() ?? "";
                 int rating = string.IsNullOrEmpty(ratingInput) ? old.Rating : int.Parse(ratingInput);
 
-                // Komentar
                 System.Console.Write($"New Comment [{old.Comment}]: ");
                 string comment = System.Console.ReadLine() ?? "";
                 if (string.IsNullOrEmpty(comment)) { comment = old.Comment; }

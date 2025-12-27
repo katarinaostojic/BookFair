@@ -99,11 +99,11 @@ namespace BookFair.Console.Commands.VisitorCommands
             System.Console.Write("Country: ");
             string country = System.Console.ReadLine() ?? "";
 
-            // Prvo dodajemo adresu u bazu
+
+
             Address newAddr = new Address(-1, street, number, city, country);
             _addressDao.AddAddress(newAddr);
 
-            // Kreiramo posetioca sa ID-em nove adrese
             Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mncInt, cyom, status, ars);
 
             _visitorDao.AddVisitor(newVisitor);

@@ -16,6 +16,10 @@ namespace BookFair.Console
             PurchaseDAO purchaseDao = new PurchaseDAO(visitorDao, bookDao);
             VisitorBookDAO visitorBookDao = new VisitorBookDAO();
 
+            visitorDao.BindPurchasesAndCalculateScores(purchaseDao.getAllPurchases());
+
+            visitorDao.BindBooksToVisitors(purchaseDao.getAllPurchases());
+
             AddressController addressController = new AddressController(addressDao);
             AuthorController authorController = new AuthorController(authorDao, addressDao, authorBookDao, bookDao);
             BookController bookController = new BookController(bookDao, authorDao, authorBookDao, publisherDao);

@@ -28,7 +28,7 @@ namespace BookFair.Console.Commands.PublisherCommands
             System.Console.Write("Publisher Name: ");
             string name = System.Console.ReadLine() ?? "";
 
-            // 1. IZBOR ŠEFA (Head of Publisher) SA PROVEROM ISKUSTVA
+
             System.Console.WriteLine("\nAvailable Authors for Head of Publisher (Min 5 years XP):");
             _authorDao.GetAllAuthors()
                 .Where(a => a.YearsOfExperience >= 5)
@@ -46,14 +46,14 @@ namespace BookFair.Console.Commands.PublisherCommands
                     selectedHop = _authorDao.getAuthorId(hopId);
                     if (selectedHop != null && selectedHop.YearsOfExperience >= 5)
                     {
-                        break; // Uslov ispunjen
+                        break; 
                     }
                     System.Console.WriteLine("Error! Author not found or doesn't have 5+ years of experience.");
                 }
             }
 
-            // 2. KREIRANJE IZDAVAČA
-            // Prvo ga dodajemo u bazu da dobije ID, pre nego što mu dodelimo knjige
+
+
             Publisher newPublisher = new Publisher(name, selectedHop, hopId);
             _publisherDao.AddPublisher(newPublisher);
 
@@ -75,7 +75,7 @@ namespace BookFair.Console.Commands.PublisherCommands
                     {
                         // Menjamo PublisherId u knjizi
                         book.PublisherId = newPublisher.Id;
-                        _bookDao.UpdateBook(book); // Čuvamo promenu u books.csv
+                        _bookDao.UpdateBook(book); 
                         System.Console.WriteLine($"Book '{book.Title}' added to {newPublisher.PublisherName}.");
                     }
                     else
@@ -85,35 +85,11 @@ namespace BookFair.Console.Commands.PublisherCommands
                 }
             }
 
-            // 4. SINHRONIZACIJA
-            // Pozivamo SetBookDAO ponovo ili BindData da bi izdavač povukao listu knjiga i autore
+
             _publisherDao.SetBookDAO(_bookDao);
 
             System.Console.WriteLine("\nPublisher, books, and authors successfully linked!");
 
-            /* Prikazujemo autore da bi korisnik mogao da izabere šefa i članove
-            System.Console.WriteLine("\nAvailable Authors:");
-            foreach (var author in _authorDao.GetAllAuthors())
-            {
-                System.Console.WriteLine($"{author.Id}: {author.FirstName} {author.LastName} (XP: {author.YearsOfExperience})");
-            }
-
-            System.Console.Write("\nEnter Head of Publisher ID (Must have 5+ years of XP): ");
-            int hopId = int.Parse(System.Console.ReadLine() ?? "-1");
-            Author? hop = _authorDao.GetAllAuthors().Find(a => a.Id == hopId);
-
-            System.Console.Write("Enter IDs of Authors working for this publisher (separated by ';' e.g. 1;2): ");
-            string authInput = System.Console.ReadLine() ?? "";
-            List<int> authorIds = authInput.Split(';')
-                                          .Where(s => !string.IsNullOrWhiteSpace(s))
-                                          .Select(int.Parse)
-                                          .ToList();
-            Author selectedHop = _authorDao.getAuthorId(hopId);
-
-            Publisher newPublisher = new Publisher(name, selectedHop, hopId);
-
-            _publisherDao.AddPublisher(newPublisher);
-            System.Console.WriteLine("Publisher successfully added!");*/
         }
     }
 }

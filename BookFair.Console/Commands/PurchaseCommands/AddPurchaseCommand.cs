@@ -51,7 +51,7 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 return;
             }
 
-            //Ostali podaci
+
             System.Console.Write("Purchase Date (yyyy-mm-dd) [Enter for today]: ");
             string dateInput = System.Console.ReadLine() ?? "";
             DateTime date = string.IsNullOrEmpty(dateInput) ? DateTime.Now : DateTime.Parse(dateInput);
@@ -66,14 +66,14 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 if (!isValidRating || rating < 1 || rating > 5)
                 {
                     System.Console.WriteLine("Invalid input! Please enter a whole number between 1 and 5.");
-                    isValidRating = false; // Nastavljamo petlju
+                    isValidRating = false; 
                 }
             } while (!isValidRating);
 
             System.Console.Write("Comment: ");
             string comment = System.Console.ReadLine() ?? "";
 
-            // Kreiranje objekta (koristimo konstruktor bez ID-a, DAO će ga generisati)
+
             Purchase newPurchase = new Purchase(visitorId, bookId, date, rating, comment);
             _purchaseDao.AddPurchase(newPurchase);
 

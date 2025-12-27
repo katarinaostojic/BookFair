@@ -36,7 +36,7 @@ namespace BookFair.Core.DAO
 
         private int GenerateId()
         {
-            if (_purchases.Count == 0) return 1; // Kreću id-evi od jedan
+            if (_purchases.Count == 0) return 1;
             return _purchases[^1].Id + 1;
         }
 
@@ -47,6 +47,16 @@ namespace BookFair.Core.DAO
             _storage.Save(_purchases);
             purchase.Buyer = _visitorDAO.getVisitorId(purchase.VisitorId);
             purchase.PurchasedBook = _bookDAO.GetBookId(purchase.BookId);
+
+
+            if (purchase.Buyer != null && purchase.PurchasedBook != null)
+            {
+                purchase.Buyer.ListOfPurchasedBooks.Add(purchase.PurchasedBook);
+            }
+
+            // Da bi nam osvezilo ocenu odmah nakon kupovine
+            _visitorDAO.UpdateSingleVisitorScore(purchase.VisitorId, _purchases);
+
             return purchase;
         }
 

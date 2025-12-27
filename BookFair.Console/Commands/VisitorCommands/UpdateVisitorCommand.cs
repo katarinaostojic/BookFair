@@ -134,7 +134,7 @@ namespace BookFair.Console.Commands.VisitorCommands
                     System.Console.WriteLine("Invalid Address ID or address not found.");
                 }
 
-                // Slanje u DAO
+
                 _visitorDao.EditVisitor(id, firstName, lastName, dob, addressId, phone, email, mnc, cyom, status, ars);
                 System.Console.WriteLine("\nVisitor updated successfully!");
             }

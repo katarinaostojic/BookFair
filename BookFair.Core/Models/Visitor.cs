@@ -183,7 +183,7 @@ namespace BookFair.Core.Models
             {
                 sb.Append("There is no books! \n");
             }
-            sb.Append($"Wishlists: {WishList.Count} \n");
+            sb.Append($"\nWishlists: {WishList.Count} \n");
             return sb.ToString();
         }
 

@@ -15,10 +15,9 @@ namespace BookFair.Core.DAO
         private readonly AuthorDAO _authorDAO;
         private BookDAO _bookDAO;
 
-        public PublisherDAO(AuthorDAO authorDAO /*BookDAO bookDAO*/)
+        public PublisherDAO(AuthorDAO authorDAO)
         {
             _authorDAO = authorDAO;
-            //_bookDAO = bookDAO;
             _storage = new Storage<Publisher>("publishers.csv");
             _publishers = _storage.Load();
         }
@@ -31,12 +30,6 @@ namespace BookFair.Core.DAO
                     BindData(publisher);
                 }
             }
-
-            /* Povezivanje Id-eva autora sa njihovim objektima
-            foreach (Publisher publisher in _publishers)
-            {
-                BindData(publisher);
-            }*/
         
 
         private void BindData(Publisher publisher)
@@ -45,7 +38,7 @@ namespace BookFair.Core.DAO
 
             if (_bookDAO != null)
             {
-                // 1. Resetujemo i punimo listu knjiga koje pripadaju ovom izdavaču
+                // Resetujemo i punimo listu knjiga koje pripadaju ovom izdavaču
                 publisher.Books.Clear();
                 var publisherBooks = _bookDAO.GetAllBooks().Where(b => b.PublisherId == publisher.Id).ToList();
                 foreach (var book in publisherBooks)
@@ -53,7 +46,7 @@ namespace BookFair.Core.DAO
                     publisher.Books.Add(book);
                 }
 
-                // 2. Resetujemo i punimo listu autora koji rade za ovog izdavača (skupljamo ih iz knjiga)
+                // Resetujemo i punimo listu autora koji rade za ovog izdavača (skupljamo ih iz knjiga)
                 publisher.Authors.Clear();
                 foreach (var book in publisher.Books)
                 {
@@ -86,14 +79,13 @@ namespace BookFair.Core.DAO
             Publisher? publisher = GetPublisherId(id);
             if (publisher == null) return null;
 
-            // Logika za "čišćenje" knjiga: Ako se izdavač obriše, knjige ostaju bez izdavača
             if (_bookDAO != null)
             {
                 foreach (var book in _bookDAO.GetAllBooks())
                 {
                     if (book.PublisherId == id)
                     {
-                        book.PublisherId = -1; // -1 označava da knjiga nema izdavača
+                        book.PublisherId = -1; 
                         book.Publisher = null;
                     }
                 }
@@ -113,15 +105,6 @@ namespace BookFair.Core.DAO
             if (existing == null) return null;
 
             existing.PublisherName = name;
-            /* Logika za proveru iskustva šefa izdavača
-            if (hop != null && hop.YearsOfExperience >= 5)
-            {
-                existing.HeadOfPublisher = hop;
-            }
-            else
-            {
-                existing.HeadOfPublisher = null;
-            }*/
             BindData(existing);
             _storage.Save(_publishers);
             return existing;

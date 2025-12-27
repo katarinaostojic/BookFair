@@ -38,24 +38,22 @@ namespace BookFair.Console.Commands.PublisherCommands
             System.Console.Write($"New Head of Publisher ID [{oldPub.AuthorId}]: ");
             string hopIn = System.Console.ReadLine() ?? "";
             int hopId = string.IsNullOrEmpty(hopIn) ? oldPub.AuthorId : int.Parse(hopIn);
-            //Author? hop = _authorDao.GetAllAuthors().Find(a => a.Id == hopId);
-
-            //Author? hop = _authorDao.getAuthorId(hopId);
+ 
 
             Author? selectedHop = _authorDao.getAuthorId(hopId);
 
-            // Ako je korisnik uneo novog šefa, proveravamo uslov od 5 godina
+            // Provera uslova od 5 godina
             if (selectedHop == null || selectedHop.YearsOfExperience < 5)
             {
                 System.Console.WriteLine("Error! Author not found or doesn't have 5+ years of experience. Keeping old Head of Publisher.");
                 hopId = oldPub.AuthorId;
             }
 
-            // 3. AŽURIRANJE KNJIGA (Po uzoru na autore u UpdateBookCommand)
+
             System.Console.Write("Do you want to update books for this publisher? (y/n): ");
             if (System.Console.ReadLine()?.ToLower() == "y")
             {
-                // Prvo "oslobađamo" stare knjige ovog izdavača
+                // Prvo oslobadjamo stare knjige ovog izdavača
                 foreach (var book in _bookDao.GetAllBooks().Where(b => b.PublisherId == id))
                 {
                     book.PublisherId = -1;

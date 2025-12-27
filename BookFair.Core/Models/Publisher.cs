@@ -14,7 +14,6 @@ namespace BookFair.Core.Models
         public Author HeadOfPublisher { get; set; }
         public int AuthorId { get; set; }
         public List<Author> Authors { get; set; }
-        //public List<int> AuthorIds { get; set; }
         public List<Book> Books { get; set; }
 
         public Publisher()
@@ -22,42 +21,37 @@ namespace BookFair.Core.Models
             Id = -1;
             PublisherName = string.Empty;
             Authors = new List<Author>();
-            //AuthorIds = new List<int>();
             Books = new List<Book>();
         }
 
-        public Publisher(int id, string name, Author hop, int authorId /*List<int> authorIds*/)
+        public Publisher(int id, string name, Author hop, int authorId)
         {
             Id = id;
             PublisherName = name;
             HeadOfPublisher = hop;
             AuthorId = authorId;
             Authors = new List<Author>();
-            //AuthorIds = authorIds;
             Books = new List<Book>();
         }
 
-        public Publisher(string name, Author hop, int authorId/*, List<int> authorIds*/)
+        public Publisher(string name, Author hop, int authorId)
         {
             Id = -1;
             PublisherName = name;
             HeadOfPublisher = hop;
             AuthorId = authorId;
             Authors = new List<Author>();
-            //AuthorIds = authorIds;
             Books = new List<Book>();
         }
 
         public string[] ToCSV()
         {
-            //string authorIdsCsv = string.Join(";", AuthorIds);
 
             string[] csvValues =
             {
                 Id.ToString(),
                 PublisherName,
                 AuthorId.ToString()
-                //authorIdsCsv
             };
             return csvValues;
         }

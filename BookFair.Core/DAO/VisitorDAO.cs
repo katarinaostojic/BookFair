@@ -111,24 +111,59 @@ public class VisitorDAO
     {
         foreach (var visitor in _visitors)
         {
-            // 1. Filtriramo kupovine samo za ovog posetioca
+            //Filtriramo kupovine samo za ovog posetioca
             var visitorPurchases = allPurchases.Where(p => p.VisitorId == visitor.Id).ToList();
 
             if (visitorPurchases.Count > 0)
             {
-                // 2. Računamo prosek ocena
-                // .Average je LINQ metoda koja sabira sve i deli sa brojem elemenata
+                //Računamo prosek ocena
                 visitor.AverageReviewScore = visitorPurchases.Average(p => p.Rating);
             }
             else
             {
-                // Ako nema kupovina, prosek je 0
+                //Ako nema kupovina, prosek je 0
                 visitor.AverageReviewScore = 0;
             }
         }
-
-        // 3. SNIMANJE: Ovo je ključno da bi prosek ostao zapamćen u fajlu
         _storage.Save(_visitors);
     }
+
+
+    public void UpdateSingleVisitorScore(int visitorId, List<Purchase> allPurchases)
+    {
+        Visitor? visitor = getVisitorId(visitorId);
+        if (visitor == null) return;
+
+        var scores = allPurchases
+            .Where(p => p.VisitorId == visitorId)
+            .Select(p => p.Rating)
+            .ToList();
+
+        visitor.AverageReviewScore = scores.Count > 0 ? scores.Average() : 0;
+
+        _storage.Save(_visitors);
+    }
+
+
+    public void BindBooksToVisitors(List<Purchase> allPurchases)
+    {
+        foreach (var visitor in _visitors)
+        {
+            // Očistimo listu da ne bi duplirali podatke pri svakom pozivu
+            visitor.ListOfPurchasedBooks.Clear();
+
+            // Pronalazimo sve knjige koje je ovaj posetilac kupio
+            var visitorBooks = allPurchases
+                .Where(p => p.VisitorId == visitor.Id && p.PurchasedBook != null)
+                .Select(p => p.PurchasedBook)
+                .ToList();
+
+            visitor.ListOfPurchasedBooks.AddRange(visitorBooks);
+        }
+    }
+
+
+
+
 }
 
