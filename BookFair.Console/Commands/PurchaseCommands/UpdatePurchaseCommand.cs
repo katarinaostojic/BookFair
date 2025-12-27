@@ -64,7 +64,7 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 DateOnly dob = old.PurchaseDate;
                 while (true)
                 {
-                    System.Console.Write($"New Date of Birth [{old.PurchaseDate:yyyy-MM-dd}]: ");
+                    System.Console.Write($"New Date of Purchase [{old.PurchaseDate:yyyy-MM-dd}]: ");
                     string dobInput = System.Console.ReadLine() ?? "";
                     if (string.IsNullOrEmpty(dobInput)) break;
 
