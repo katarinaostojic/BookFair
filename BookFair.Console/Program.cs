@@ -20,15 +20,15 @@ namespace BookFair.Console
 
             visitorDao.BindBooksToVisitors(purchaseDao.getAllPurchases());
 
-            // ... nakon što napraviš sve DAO objekte ...
+
+
+            // za prikazivanje u publisheru authora i booka
             var sveKupovine = purchaseDao.getAllPurchases();
             var sveKnjige = bookDao.GetAllBooks();
 
-            // SINHRONIZACIJA SVEGA:
             visitorDao.BindPurchasesAndCalculateScores(sveKupovine);
             visitorDao.BindBooksToVisitors(sveKupovine);
 
-            // OVO REŠAVA TVOJ PROBLEM SA PUBLISHEROM:
             publisherDao.BindBooksAndAuthors(sveKnjige);
 
 

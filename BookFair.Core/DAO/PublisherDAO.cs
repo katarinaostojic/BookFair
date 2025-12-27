@@ -129,18 +129,16 @@ namespace BookFair.Core.DAO
         {
             foreach (var publisher in _publishers)
             {
-                // 1. Očisti liste da ne bi duplirao podatke
+                // Da se ne bi dupliralo
                 publisher.Books.Clear();
                 publisher.Authors.Clear();
 
-                // 2. Pronađi sve knjige ovog izdavača
                 var publisherBooks = allBooks.Where(b => b.PublisherId == publisher.Id).ToList();
                 publisher.Books.AddRange(publisherBooks);
 
-                // 3. Izvuci sve jedinstvene autore iz tih knjiga
                 var publisherAuthors = publisherBooks
                     .SelectMany(b => b.Authors)
-                    .DistinctBy(a => a.Id) // Potreban using System.Linq
+                    .DistinctBy(a => a.Id) 
                     .ToList();
                 publisher.Authors.AddRange(publisherAuthors);
             }

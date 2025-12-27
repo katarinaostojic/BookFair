@@ -61,12 +61,6 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 int bId = string.IsNullOrEmpty(bIdInput) ? old.BookId : int.Parse(bIdInput);
                 Book? book = _bookDao.GetBookId(bId);
 
-
-                //System.Console.Write($"New Date [{old.PurchaseDate:yyyy-MM-dd}]: ");
-                //string dateInput = System.Console.ReadLine() ?? "";
-                //DateTime date = string.IsNullOrEmpty(dateInput) ? old.PurchaseDate : DateOnly.Parse(dateInput);
-
-
                 DateOnly dob = old.PurchaseDate;
                 while (true)
                 {
@@ -82,18 +76,12 @@ namespace BookFair.Console.Commands.PurchaseCommands
                     System.Console.WriteLine("Invalid format! Use yyyy-mm-dd and avoid future dates.");
                 }
 
-
-                //System.Console.Write($"New Rating [{old.Rating}]: ");
-                //string ratingInput = System.Console.ReadLine() ?? "";
-                //int rating = string.IsNullOrEmpty(ratingInput) ? old.Rating : int.Parse(ratingInput);
-
                 int rating = old.Rating;
                 while (true)
                 {
                     System.Console.Write($"New Rating (1-5) [{old.Rating}]: ");
                     string ratingInput = System.Console.ReadLine() ?? "";
 
-                    // Ako je Enter, ostaje stari rejting
                     if (string.IsNullOrEmpty(ratingInput)) break;
 
                     if (int.TryParse(ratingInput, out int newRating) && newRating >= 1 && newRating <= 5)

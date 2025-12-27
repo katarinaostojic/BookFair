@@ -116,12 +116,10 @@ public class VisitorDAO
 
             if (visitorPurchases.Count > 0)
             {
-                //Računamo prosek ocena
                 visitor.AverageReviewScore = visitorPurchases.Average(p => p.Rating);
             }
             else
             {
-                //Ako nema kupovina, prosek je 0
                 visitor.AverageReviewScore = 0;
             }
         }
@@ -149,7 +147,6 @@ public class VisitorDAO
     {
         foreach (var visitor in _visitors)
         {
-            // Očistimo listu da ne bi duplirali podatke pri svakom pozivu
             visitor.ListOfPurchasedBooks.Clear();
 
             // Pronalazimo sve knjige koje je ovaj posetilac kupio

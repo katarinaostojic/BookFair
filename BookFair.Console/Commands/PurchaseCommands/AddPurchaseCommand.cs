@@ -51,11 +51,6 @@ namespace BookFair.Console.Commands.PurchaseCommands
                 return;
             }
 
-
-            //System.Console.Write("Purchase Date (yyyy-mm-dd) [Enter for today]: ");
-            //string dateInput = System.Console.ReadLine() ?? "";
-            //DateTime date = string.IsNullOrEmpty(dateInput) ? DateTime.Now : DateTime.Parse(dateInput);
-
             DateOnly dob;
             while (true)
             {
