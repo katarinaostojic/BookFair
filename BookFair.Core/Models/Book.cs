@@ -23,8 +23,8 @@ public class Book : ISerializable
     public Publisher Publisher { get; set; }
     public int PublisherId { get; set; }
 
-    public List<int> BuyerIds { get; set; }
-    public List<int> WishlistVisitorIds { get; set; }
+    public List<Visitor> BuyerIds { get; set; }
+    public List<Visitor> WishlistVisitorIds { get; set; }
 
     public Book()
     {
@@ -37,8 +37,8 @@ public class Book : ISerializable
         PageCount = 0;
         Authors = new List<Author>();
         PublisherId = -1;
-        BuyerIds = new List<int>();
-        WishlistVisitorIds = new List<int>();
+        BuyerIds = new List<Visitor>();
+        WishlistVisitorIds = new List<Visitor>();
     }
 
     public Book(int id, string isbn, string title, string genre, int releaseYear, double price, int pageCount, int publisherId)
@@ -52,8 +52,8 @@ public class Book : ISerializable
         PageCount = pageCount;
         Authors = new List<Author>();
         PublisherId = publisherId;
-        BuyerIds = new List<int>();
-        WishlistVisitorIds = new List<int>();
+        BuyerIds = new List<Visitor>();
+        WishlistVisitorIds = new List<Visitor>();
     }
 
     public Book(string isbn, string title, string genre, int releaseYear, double price, int pageCount, int publisherId)
@@ -67,8 +67,8 @@ public class Book : ISerializable
         PageCount = pageCount;
         Authors = new List<Author>();
         PublisherId = publisherId;
-        BuyerIds = new List<int>();
-        WishlistVisitorIds = new List<int>();
+        BuyerIds = new List<Visitor>();
+        WishlistVisitorIds = new List<Visitor>();
     }
 
     public string[] ToCSV()
