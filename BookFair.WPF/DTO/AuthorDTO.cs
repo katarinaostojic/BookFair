@@ -123,7 +123,7 @@ namespace BookFair.WPF.DTO
                 else if (columnName == nameof(Email))
                 {
                     if (string.IsNullOrWhiteSpace(Email)) return "E-mail je obavezan!";
-                    if (!_emailRegex.IsMatch(Email)) return "Format: primer@mail.com";
+                    if (!_emailRegex.IsMatch(Email)) return "Format: primer@gmail.com";
                 }
                 else if (columnName == nameof(PhoneNumber))
                 {

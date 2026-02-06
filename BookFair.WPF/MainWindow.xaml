@@ -117,6 +117,8 @@
 
             <TabItem Header="Autori">
                 <DataGrid x:Name="AuthorsGrid"
+                ItemsSource="{Binding Authors}"
+                SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
               AutoGenerateColumns="False"
               IsReadOnly="True"
               Margin="6">

@@ -1,21 +1,28 @@
 ﻿using BookFair.Core.Models;
+using BookFair.Core.Observer;
 using BookFair.WPF.Controllers;
 using BookFair.WPF.views;
 using System;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
 namespace BookFair.WPF
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IObserver
     {
         private readonly DispatcherTimer _timer = new DispatcherTimer();
         public AppData AppData { get; private set; }
+        public ObservableCollection<Author> Authors { get; set; }
+        public Author SelectedAuthor { get; set; }
+
+        private string _selectedTabHeader;
 
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
 
             // sat u status baru
             _timer.Interval = TimeSpan.FromSeconds(1);
@@ -27,25 +34,27 @@ namespace BookFair.WPF
 
             // inicijalno upiši koji je tab aktivan
             UpdateStatusForCurrentTab();
-
-            // updatuj kad se prebaci tab file open opciju
             UpdateOpenMenuState();
 
             AppData = new AppData();
 
-            // popuni tabelu autora
-            RefreshAuthorsTable();
+            Authors = new ObservableCollection<Author>();
+
+            // podrazumevani tab (ili uzmi iz selektovanog taba ako ti treba)
+            _selectedTabHeader = "Autori";
+
+            AppData.AuthorDAO.Subscribe(this);
+
+            // inicijalno punjenje
+            Update();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var work = SystemParameters.WorkArea;
 
-            double targetW = work.Width * 0.75;
-            double targetH = work.Height * 0.75;
-
-            Width = targetW;
-            Height = targetH;
+            Width = work.Width * 0.75;
+            Height = work.Height * 0.75;
 
             Left = work.Left + (work.Width - Width) / 2;
             Top = work.Top + (work.Height - Height) / 2;
@@ -55,6 +64,11 @@ namespace BookFair.WPF
         {
             UpdateStatusForCurrentTab();
             UpdateOpenMenuState();
+
+            if (MainTabs?.SelectedItem is TabItem tab)
+            {
+                _selectedTabHeader = tab.Header?.ToString();
+            }
         }
 
         private void UpdateStatusForCurrentTab()
@@ -65,7 +79,6 @@ namespace BookFair.WPF
 
         private void UpdateOpenMenuState()
         {
-            // reset
             OpenPosetioci.IsChecked = false;
             OpenKnjige.IsChecked = false;
             OpenAutori.IsChecked = false;
@@ -80,66 +93,59 @@ namespace BookFair.WPF
             else if (header == "Autori") OpenAutori.IsChecked = true;
             else if (header == "Izdavači") OpenIzdavaci.IsChecked = true;
         }
-        private void RefreshAuthorsTable()
-        {
-            // učitavam iz csv-a
-            var authors = AppData.LoadAuthors();
 
-            AuthorsGrid.ItemsSource = authors;
-            AuthorsGrid.Items.Refresh();
+        public void Update()
+        {
+            if (_selectedTabHeader != "Autori") return;
+
+            Authors.Clear();
+            foreach (var a in AppData.AuthorDAO.GetAllAuthors())
+            {
+                Authors.Add(a);
+            }
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabs?.SelectedItem is not TabItem tab) return;
+            if (_selectedTabHeader != "Autori") return;
 
-            if (tab.Header?.ToString() == "Autori")
-            {
-                var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
-                win.Owner = this;     
-                win.ShowDialog();     
-
-                // posle zatvaranja: ponovo učitaj iz fajla
-                RefreshAuthorsTable();
-                return;
-            }
+            var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
+            win.Owner = this;
+            win.ShowDialog();
         }
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabs?.SelectedItem is not TabItem tab) return;
+            if (_selectedTabHeader != "Autori") return;
 
-            if (tab.Header?.ToString() != "Autori")
-                return;
-
-            if (AuthorsGrid.SelectedItem is not Author selectedAuthor)
+            if (SelectedAuthor == null)
             {
                 MessageBox.Show("Morate selektovati autora za izmenu.");
                 return;
             }
 
-            var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, selectedAuthor);
+            var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, SelectedAuthor);
             win.Owner = this;
             win.ShowDialog();
-
-            RefreshAuthorsTable();
         }
-        private void DeleteButton_Click(object sender, RoutedEventArgs e) { }
+
         private void SearchButton_Click(object sender, RoutedEventArgs e) { }
+
         private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 0;
         private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 1;
         private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 2;
-        //private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
-        //{
-        //    MessageBox.Show("Tab Izdavači jos nije dodat.");
-        //}
-
         private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
         {
-            // tvoj kod ovde
+            MessageBox.Show("Tab Izdavači jos nije dodat.");
+        }
+
+        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
         private void Close_Click(object sender, RoutedEventArgs e)
         {
+            AppData.AuthorDAO.Unsubscribe(this);
             Close();
         }
     }
