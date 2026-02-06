@@ -7,9 +7,11 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using BookFair.Core.Observer;
+
 
 namespace BookFair.Core.DAO;
-public class AuthorDAO
+public class AuthorDAO : Subject
 {
     private readonly List<Author> _authors;
     private readonly Storage<Author> _storage;
@@ -40,6 +42,8 @@ public class AuthorDAO
         _authors.Add(author);
         _storage.Save(_authors);
         author.Address = _addressDAO.getAddressId(author.AddressId);
+
+        NotifyObservers();
         return author;
     }
 
@@ -50,6 +54,8 @@ public class AuthorDAO
 
         _authors.Remove(author);
         _storage.Save(_authors);
+
+        NotifyObservers();
         return author;
 
     }
@@ -75,6 +81,8 @@ public class AuthorDAO
         oldAuthor.YearsOfExperience = xp;
 
         _storage.Save(_authors);
+
+        NotifyObservers();
         return oldAuthor;
     }
     public Author? UpdateAuthor(Author a)
@@ -94,11 +102,13 @@ public class AuthorDAO
         oldAuthor.YearsOfExperience = a.YearsOfExperience;
 
         _storage.Save(_authors);
+
+        NotifyObservers();
         return oldAuthor;
     }
     public List<Author> GetAllAuthors()
     {
-        return _authors;
+        return new List<Author>(_authors);
     }
 
 }
