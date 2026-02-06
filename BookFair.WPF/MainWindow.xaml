@@ -27,11 +27,12 @@
                 </MenuItem>
 
                 <MenuItem Header="Open">
-                    <MenuItem Header="Posetioci"/>
-                    <MenuItem Header="Knjige"/>
-                    <MenuItem Header="Autori"/>
-                    <MenuItem Header="Izdavači"/>
+                    <MenuItem x:Name="OpenPosetioci" Header="Posetioci" Click="OpenPosetioci_Click" IsCheckable="True"/>
+                    <MenuItem x:Name="OpenKnjige" Header="Knjige" Click="OpenKnjige_Click" IsCheckable="True"/>
+                    <MenuItem x:Name="OpenAutori" Header="Autori" Click="OpenAutori_Click" IsCheckable="True"/>
+                    <MenuItem x:Name="OpenIzdavaci" Header="Izdavači" Click="OpenIzdavaci_Click" IsCheckable="True"/>
                 </MenuItem>
+
 
                 <Separator/>
 
@@ -43,8 +44,8 @@
             </MenuItem>
 
             <MenuItem Header="Edit">
-                <MenuItem Header="Edit"/>
-                <MenuItem Header="Delete"/>
+                <MenuItem Header="Edit" Click="EditButton_Click" InputGestureText="Ctrl+E"/>
+                <MenuItem Header="Delete" Click="DeleteButton_Click" InputGestureText="Ctrl+D"/>
             </MenuItem>
 
             <MenuItem Header="Help">
@@ -115,9 +116,10 @@
             </TabItem>
 
             <TabItem Header="Autori">
-                <DataGrid AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          Margin="6">
+                <DataGrid x:Name="AuthorsGrid"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              Margin="6">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
@@ -127,6 +129,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
+
 
             <TabItem Header="Knjige">
                 <DataGrid AutoGenerateColumns="False"
