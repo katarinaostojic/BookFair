@@ -5,8 +5,144 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookFair.WPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam knjiga"
+        WindowStartupLocation="Manual"
+        Loaded="Window_Loaded">
 
-    </Grid>
+    <DockPanel>
+
+        <!-- MENU -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="New" Click="AddButton_Click" InputGestureText="Ctrl+N">
+                    <MenuItem.Icon>
+                        <Image Source="/Icons/plus.png" Width="16" Height="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+                <MenuItem Header="Save" InputGestureText="Ctrl+S">
+                    <MenuItem.Icon>
+                        <Image Source="/Icons/save.png" Width="16" Height="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+                <MenuItem Header="Open">
+                    <MenuItem Header="Posetioci"/>
+                    <MenuItem Header="Knjige"/>
+                    <MenuItem Header="Autori"/>
+                    <MenuItem Header="Izdavači"/>
+                </MenuItem>
+
+                <Separator/>
+
+                <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl+C">
+                    <MenuItem.Icon>
+                        <Image Source="/Icons/close.png" Width="16" Height="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="Edit">
+                <MenuItem Header="Edit"/>
+                <MenuItem Header="Delete"/>
+            </MenuItem>
+
+            <MenuItem Header="Help">
+                <MenuItem Header="About"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- TOOLBAR -->
+        <Border DockPanel.Dock="Top"
+                Background="#EAF2FF"
+                Padding="4,2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="0">
+                    <Button Click="AddButton_Click" ToolTip="Dodaj (Ctrl+A)" Padding="4,2" Margin="0,0,2,0">
+                        <Image Source="/Icons/plus.png" Width="16" Height="16" />
+                    </Button>
+                    <Button Click="EditButton_Click" ToolTip="Izmeni (Ctrl+E)" Padding="4,2" Margin="0,0,2,0">
+                        <Image Source="/Icons/edit.png" Width="16" Height="16" />
+                    </Button>
+                    <Button Click="DeleteButton_Click" ToolTip="Obriši (Ctrl+D)" Padding="4,2">
+                        <Image Source="/Icons/kanta.png" Width="16" Height="16" />
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="2">
+                    <TextBox x:Name="SearchBox"
+                             Width="260"
+                             VerticalAlignment="Center"
+                             Margin="0,0,6,0"/>
+                    <Button VerticalAlignment="Center"
+                            ToolTip="Pretraga (Ctrl+L)"
+                            Click="SearchButton_Click"
+                            Padding="4,2">
+                        <Image Source="/Icons/search.png" Width="16" Height="16" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- STATUS BAR -->
+        <StatusBar DockPanel.Dock="Bottom" Height="28">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusLeftText" Text="Sajam knjiga - Posetioci" FontWeight="Bold"/>
+            </StatusBarItem>
+
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="DisplayDateTextBlock" Text="--:-- --.--.----" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- TABOVI -->
+        <TabControl x:Name="MainTabs"
+                    SelectionChanged="MainTabs_SelectionChanged"
+                    Margin="10">
+
+            <TabItem Header="Posetioci">
+                <Grid Margin="6">
+                    <TextBlock Text="Tab Posetioci (student 1)"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Autori">
+                <DataGrid AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          Margin="6">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding IdCardNumber}" Width="*"/>
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DateOfBirth}" Width="*"/>
+                        <DataGridTextColumn Header="E-pošta" Binding="{Binding Email}" Width="2*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Knjige">
+                <DataGrid AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          Margin="6">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Title}" Width="2*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Price}" Width="*"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding ReleaseYear}" Width="*"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Genre}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+        </TabControl>
+
+    </DockPanel>
 </Window>

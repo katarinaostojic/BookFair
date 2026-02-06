@@ -28,7 +28,7 @@ namespace BookFair.Core.Models
         public MembershipStatus VisitorStatus { get; set; }     
         public double AverageReviewScore { get; set; }
         public List<Book> ListOfPurchasedBooks { get; set; }
-        public List<int> WishList { get; set; }
+        public List<Book> WishList { get; set; }
 
         public Visitor()
         {
@@ -44,7 +44,7 @@ namespace BookFair.Core.Models
             VisitorStatus = MembershipStatus.R;
             AverageReviewScore = 0;
             ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<int>();
+            WishList = new List<Book>();
         }
 
         public Visitor(int id, string firstName, string lastName, DateOnly dob, int addressid, string phone, string email,
@@ -63,7 +63,7 @@ namespace BookFair.Core.Models
             VisitorStatus = ms;
             AverageReviewScore = ars;
             ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<int>();
+            WishList = new List<Book>();
         }
 
         public Visitor(string firstName, string lastName, DateOnly dob, int addressid, string phone, string email,
@@ -82,7 +82,7 @@ namespace BookFair.Core.Models
             VisitorStatus = ms;
             AverageReviewScore = ars;
             ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<int>();
+            WishList = new List<Book>();
         }
 
         public Visitor(string firstName, string lastName, DateOnly dob, Address ast, int addressid, string phone, string email,
@@ -101,7 +101,7 @@ namespace BookFair.Core.Models
             VisitorStatus = ms;
             AverageReviewScore = ars;
             ListOfPurchasedBooks = new List<Book>();
-            WishList = new List<int>();
+            WishList = new List<Book>();
         }
 
         public string[] ToCSV()
