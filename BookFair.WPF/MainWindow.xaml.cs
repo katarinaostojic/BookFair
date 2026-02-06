@@ -133,6 +133,11 @@ namespace BookFair.WPF
         //{
         //    MessageBox.Show("Tab Izdavači jos nije dodat.");
         //}
+
+        private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
+        {
+            // tvoj kod ovde
+        }
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
