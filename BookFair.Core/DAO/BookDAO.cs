@@ -1,18 +1,20 @@
 ﻿using BookFair.Core.Models;
 using BookFair.Core.Storage;
+using BookFair.Core.Observer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace BookFair.Core.DAO;
 
-public class BookDAO
+public class BookDAO : Subject
 {
     private readonly List<Book> _books;
     private readonly Storage<Book> _storage;
     private readonly AuthorDAO _authorDAO;
     private readonly AuthorBookDAO _authorBookDAO;
     private readonly PublisherDAO _publisherDAO;
+
     public BookDAO(AuthorDAO authorDAO, AuthorBookDAO authorBookDAO, PublisherDAO publisherDAO)
     {
         _authorDAO = authorDAO;
@@ -42,6 +44,7 @@ public class BookDAO
             }
         }
     }
+
     private void BindPublisher(Book book)
     {
         book.Publisher = _publisherDAO.GetAllPublishers().Find(p => p.Id == book.PublisherId);
@@ -58,6 +61,8 @@ public class BookDAO
         book.Id = GenerateId();
         _books.Add(book);
         _storage.Save(_books);
+
+        NotifyObservers();
         return book;
     }
 
@@ -70,6 +75,7 @@ public class BookDAO
         _storage.Save(_books);
         _authorBookDAO.RemoveByBookId(id);
 
+        NotifyObservers();
         return book;
     }
 
@@ -94,6 +100,8 @@ public class BookDAO
         BindAuthors(oldBook);
         BindPublisher(oldBook);
         _storage.Save(_books);
+
+        NotifyObservers();
         return oldBook;
     }
 
@@ -126,6 +134,8 @@ public class BookDAO
         BindAuthors(oldBook);
         BindPublisher(oldBook);
         _storage.Save(_books);
+
+        NotifyObservers();
         return oldBook;
     }
 

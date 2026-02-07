@@ -16,6 +16,9 @@ namespace BookFair.WPF
         public AppData AppData { get; private set; }
         public ObservableCollection<Author> Authors { get; set; }
         public Author SelectedAuthor { get; set; }
+        public ObservableCollection<Book> Books { get; set; }
+        public Book SelectedBook { get; set; }
+
 
         private string _selectedTabHeader;
 
@@ -40,10 +43,13 @@ namespace BookFair.WPF
 
             Authors = new ObservableCollection<Author>();
 
+            Books = new ObservableCollection<Book>();
+
             // podrazumevani tab (ili uzmi iz selektovanog taba ako ti treba)
             _selectedTabHeader = "Autori";
 
             AppData.AuthorDAO.Subscribe(this);
+            AppData.BookDAO.Subscribe(this);
 
             // inicijalno punjenje
             Update();
@@ -69,6 +75,7 @@ namespace BookFair.WPF
             {
                 _selectedTabHeader = tab.Header?.ToString();
             }
+
         }
 
         private void UpdateStatusForCurrentTab()
@@ -96,38 +103,73 @@ namespace BookFair.WPF
 
         public void Update()
         {
-            if (_selectedTabHeader != "Autori") return;
-
             Authors.Clear();
             foreach (var a in AppData.AuthorDAO.GetAllAuthors())
             {
                 Authors.Add(a);
             }
+
+            Books.Clear();
+            foreach (var b in AppData.BookDAO.GetAllBooks())
+            {
+                Books.Add(b);
+            }
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedTabHeader != "Autori") return;
+            if (_selectedTabHeader == "Autori")
+            {
+                var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
 
-            var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
-            win.Owner = this;
-            win.ShowDialog();
+            if (_selectedTabHeader == "Knjige")
+            {
+                var win = new AddBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
         }
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedTabHeader != "Autori") return;
-
-            if (SelectedAuthor == null)
+            if (_selectedTabHeader == "Autori")
             {
-                MessageBox.Show("Morate selektovati autora za izmenu.");
+                if (SelectedAuthor == null)
+                {
+                    MessageBox.Show("Morate selektovati autora za izmenu.");
+                    return;
+                }
+
+                var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, SelectedAuthor);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
                 return;
             }
 
-            var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, SelectedAuthor);
-            win.Owner = this;
-            win.ShowDialog();
+            if (_selectedTabHeader == "Knjige")
+            {
+                if (SelectedBook == null)
+                {
+                    MessageBox.Show("Morate selektovati knjigu za izmenu.");
+                    return;
+                }
+
+                var win = new EditBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO, SelectedBook);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
         }
+
 
         private void SearchButton_Click(object sender, RoutedEventArgs e) { }
 
@@ -146,6 +188,7 @@ namespace BookFair.WPF
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             AppData.AuthorDAO.Unsubscribe(this);
+            AppData.BookDAO.Unsubscribe(this);
             Close();
         }
     }
