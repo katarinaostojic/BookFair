@@ -16,6 +16,9 @@ namespace BookFair.WPF
         public AppData AppData { get; private set; }
         public ObservableCollection<Author> Authors { get; set; }
         public Author SelectedAuthor { get; set; }
+        public ObservableCollection<Book> Books { get; set; }
+        public Book SelectedBook { get; set; }
+
 
         private string _selectedTabHeader;
 
@@ -40,10 +43,13 @@ namespace BookFair.WPF
 
             Authors = new ObservableCollection<Author>();
 
+            Books = new ObservableCollection<Book>();
+
             // podrazumevani tab (ili uzmi iz selektovanog taba ako ti treba)
             _selectedTabHeader = "Autori";
 
             AppData.AuthorDAO.Subscribe(this);
+            AppData.BookDAO.Subscribe(this);
 
             // inicijalno punjenje
             Update();
@@ -69,6 +75,7 @@ namespace BookFair.WPF
             {
                 _selectedTabHeader = tab.Header?.ToString();
             }
+
         }
 
         private void UpdateStatusForCurrentTab()
@@ -96,38 +103,73 @@ namespace BookFair.WPF
 
         public void Update()
         {
-            if (_selectedTabHeader != "Autori") return;
-
             Authors.Clear();
             foreach (var a in AppData.AuthorDAO.GetAllAuthors())
             {
                 Authors.Add(a);
             }
+
+            Books.Clear();
+            foreach (var b in AppData.BookDAO.GetAllBooks())
+            {
+                Books.Add(b);
+            }
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedTabHeader != "Autori") return;
+            if (_selectedTabHeader == "Autori")
+            {
+                var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
 
-            var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
-            win.Owner = this;
-            win.ShowDialog();
+            if (_selectedTabHeader == "Knjige")
+            {
+                var win = new AddBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
         }
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedTabHeader != "Autori") return;
-
-            if (SelectedAuthor == null)
+            if (_selectedTabHeader == "Autori")
             {
-                MessageBox.Show("Morate selektovati autora za izmenu.");
+                if (SelectedAuthor == null)
+                {
+                    MessageBox.Show("Morate selektovati autora za izmenu.");
+                    return;
+                }
+
+                var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, SelectedAuthor);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
                 return;
             }
 
-            var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, SelectedAuthor);
-            win.Owner = this;
-            win.ShowDialog();
+            if (_selectedTabHeader == "Knjige")
+            {
+                if (SelectedBook == null)
+                {
+                    MessageBox.Show("Morate selektovati knjigu za izmenu.");
+                    return;
+                }
+
+                var win = new EditBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO, SelectedBook);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
         }
+
 
         private void SearchButton_Click(object sender, RoutedEventArgs e) { }
 
@@ -141,11 +183,80 @@ namespace BookFair.WPF
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
+            if (_selectedTabHeader == "Autori")
+            {
+                if (SelectedAuthor == null)
+                {
+                    MessageBox.Show("Morate selektovati autora za brisanje.");
+                    return;
+                }
 
+                // referencijalna provera: da li autor ima knjige, koristim authors_books.csv
+                var hasBooks = AppData.AuthorBookDAO.GetAll().Exists(ab => ab.AuthorId == SelectedAuthor.Id);
+                if (hasBooks)
+                {
+                    MessageBox.Show("Autor ne može biti obrisan jer je povezan sa knjigama.");
+                    return;
+                }
+
+                // referencijalna provera: da li je autor sef izdavača
+                var isHeadOfPublisher = AppData.PublisherDAO
+                    .GetAllPublishers()
+                    .Exists(p => p.AuthorId == SelectedAuthor.Id);
+
+                if (isHeadOfPublisher)
+                {
+                    MessageBox.Show("Autor ne može biti obrisan jer je postavljen kao šef izdavača.");
+                    return;
+                }
+
+                var result = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete autora {SelectedAuthor.FirstName} {SelectedAuthor.LastName}?",
+                    "Brisanje autora",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question
+                );
+
+                if (result != MessageBoxResult.Yes) return;
+
+                AppData.AuthorDAO.RemoveAuthor(SelectedAuthor.Id);
+
+                // očisti selekciju + osveži tabelu
+                SelectedAuthor = null;
+                Update();
+                return;
+            }
+
+            if (_selectedTabHeader == "Knjige")
+            {
+                if (SelectedBook == null)
+                {
+                    MessageBox.Show("Morate selektovati knjigu za brisanje.");
+                    return;
+                }
+
+                var result = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedBook.Title}\"?",
+                    "Brisanje knjige",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question
+                );
+
+                if (result != MessageBoxResult.Yes) return;
+
+                // BookDAO već interno briše
+                AppData.BookDAO.RemoveBook(SelectedBook.Id);
+
+                SelectedBook = null;
+                Update();
+                return;
+            }
         }
+
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             AppData.AuthorDAO.Unsubscribe(this);
+            AppData.BookDAO.Unsubscribe(this);
             Close();
         }
     }

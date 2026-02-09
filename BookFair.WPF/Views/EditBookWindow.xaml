@@ -1,0 +1,109 @@
+﻿<Window x:Class="BookFair.WPF.views.EditBookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Izmeni knjigu" Height="600" Width="550"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <DockPanel LastChildFill="True">
+                <AdornedElementPlaceholder x:Name="textBox" />
+                <TextBlock Text="{Binding ElementName=textBox, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}"
+                           Foreground="Red"
+                           Margin="5,0,0,0"
+                           Width="160"
+                           TextWrapping="Wrap"/>
+            </DockPanel>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Label Content="ISBN" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0"/>
+        <TextBox Text="{Binding Path=Book.ISBN, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="100,10,10,0" Width="260" Height="30"/>
+
+        <Label Content="Naziv" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0"/>
+        <TextBox Text="{Binding Path=Book.Title, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="100,50,10,0" Width="260" Height="30"/>
+
+        <Label Content="Zanr" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,90,0,0"/>
+        <TextBox Text="{Binding Path=Book.Genre, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="100,90,10,0" Width="260" Height="30"/>
+
+        <Label Content="Godina izdanja" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,130,0,0"/>
+        <TextBox Text="{Binding Path=Book.ReleaseYear, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="100,130,10,0" Width="260" Height="30"/>
+
+        <Label Content="Cena" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,170,0,0"/>
+        <TextBox Text="{Binding Path=Book.Price, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="100,170,10,0" Width="260" Height="30"/>
+
+        <Label Content="Broj strana" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,210,0,0"/>
+        <TextBox Text="{Binding Path=Book.PageCount, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="100,210,10,0" Width="260" Height="30"/>
+
+        <Label Content="Izdavač" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,250,0,0"/>
+        <ComboBox ItemsSource="{Binding Publishers}"
+                  DisplayMemberPath="PublisherName"
+                  SelectedValuePath="Id"
+                  SelectedValue="{Binding Path=Book.PublisherId, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                  VerticalAlignment="Top" HorizontalAlignment="Left"
+                  Margin="100,250,10,0" Width="260" Height="30"/>
+
+        <Label Content="Autori" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,290,0,0"/>
+        <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Left"
+                      Margin="100,290,10,0" Width="260" Height="170">
+            <ItemsControl ItemsSource="{Binding AuthorsSelect}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                            <CheckBox.Content>
+                                <TextBlock>
+                                    <Run Text="{Binding Author.FirstName}" />
+                                    <Run Text=" " />
+                                    <Run Text="{Binding Author.LastName}" />
+                                </TextBlock>
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Poruka kad nije izabran nijedan autor -->
+        <TextBlock Text="Morate odabrati bar jednog autora."
+                   Foreground="Red"
+                   Margin="100,465,10,0"
+                   VerticalAlignment="Top"
+                   Visibility="{Binding AuthorSelectionErrorVisibility}" />
+
+        <Button Content="Odustani"
+                HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                Width="150" Height="40"
+                Margin="10,0,0,10"
+                Click="OdustaniButton_Click"/>
+
+        <Button Content="Potvrdi"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Width="150" Height="40"
+                Margin="0,0,10,10"
+                IsEnabled="{Binding CanConfirm}"
+                Click="PotvrdiButton_Click"/>
+    </Grid>
+</Window>
