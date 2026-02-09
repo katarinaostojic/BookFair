@@ -2,6 +2,7 @@
 using BookFair.Core.Observer;
 using BookFair.WPF.Controllers;
 using BookFair.WPF.views;
+using BookFair.WPF.Views;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -119,6 +120,12 @@ namespace BookFair.WPF
             {
                 Books.Add(b);
             }
+
+            Visitors.Clear();
+            foreach (var v in AppData.VisitorDAO.getAllVisitors())
+            {
+                Visitors.Add(v);
+            }
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
@@ -138,6 +145,16 @@ namespace BookFair.WPF
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
+                return;
+            }
+
+            if (_selectedTabHeader == "Posetioci")
+            {
+                // Prosleđuješ DAO-ve iz AppData kao što ona radi za autore
+                var win = new AddVisitorWindow(AppData.VisitorDAO, AppData.AddressDAO);
+                win.Owner = this;
+                win.ShowDialog();
+                Update(); // Ovo osvežava tabelu čim zatvoriš prozor
                 return;
             }
         }
@@ -168,6 +185,21 @@ namespace BookFair.WPF
                 }
 
                 var win = new EditBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO, SelectedBook);
+                win.Owner = this;
+                win.ShowDialog();
+                Update();
+                return;
+            }
+
+            if (_selectedTabHeader == "Posetioci")
+            {
+                if (SelectedVisitor == null) // Proveri da li si definisao ovaj property u MainWindow-u
+                {
+                    MessageBox.Show("Morate selektovati posetioca za izmenu.");
+                    return;
+                }
+
+                var win = new EditVisitorWindow(AppData.VisitorDAO, AppData.AddressDAO, SelectedVisitor);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();

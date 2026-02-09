@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BookFair.WPF.views"
         mc:Ignorable="d"
         Title="Dodaj autora" Height="600" Width="550"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"> 
 
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">

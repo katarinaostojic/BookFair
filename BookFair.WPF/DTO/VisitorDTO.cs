@@ -10,7 +10,7 @@ using BookFair.Core.Models;
 
 namespace BookFair.WPF.DTO
 {
-    internal class VisitorDTO : INotifyPropertyChanged, IDataErrorInfo
+    public class VisitorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
 

@@ -1,0 +1,104 @@
+﻿<Window x:Class="BookFair.WPF.Views.AddVisitorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookFair.WPF.views"
+        mc:Ignorable="d"
+        Title="Dodaj posetioca" Height="600" Width="550"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <DockPanel LastChildFill="True">
+                <AdornedElementPlaceholder x:Name="textBox" />
+                <TextBlock Text="{Binding ElementName=textBox, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}"
+                           Foreground="Red"
+                           Margin="5,0,0,0"
+                           VerticalAlignment="Center"
+                           Width="160"
+                           TextWrapping="Wrap"/>
+            </DockPanel>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Label Content="Ime" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="ImeInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,10,10,0" Width="260" Height="30"/>
+
+        <Label Content="Prezime" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="PrezimeInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,50,10,0" Width="260" Height="30"/>
+
+        <Label Content="Datum rođenja" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,90,0,0"/>
+        <DatePicker SelectedDate="{Binding Path=Visitor.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    x:Name="DatumRodjenjaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                    Margin="120,90,10,0" Width="260"/>
+
+        <Label Content="Email" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,130,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="EmailInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,130,10,0" Width="260" Height="30"/>
+
+        <Label Content="Telefon" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,170,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="TelefonInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,170,10,0" Width="260" Height="30"/>
+
+        <Label Content="Broj članske karte" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,210,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.MembershipCardNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="KarticaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,210,10,0" Width="260" Height="30"/>
+
+        <Label Content="Godina članstva" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,250,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.CurrentYearOfMembership, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="GodinaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,250,10,0" Width="260" Height="30"/>
+
+        <Label Content="Ulica" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,290,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.Street, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="UlicaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,290,10,0" Width="260" Height="30"/>
+
+        <Label Content="Broj" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,330,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.Number, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="BrojInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,330,10,0" Width="260" Height="30"/>
+
+        <Label Content="Grad" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,370,0,0"/>
+        <TextBox Text="{Binding Path=Visitor.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 x:Name="GradInput" VerticalAlignment="Top" HorizontalAlignment="Left"
+                 Margin="120,370,10,0" Width="260" Height="30"/>
+
+        <Button Content="Odustani"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Width="150"
+                Height="40"
+                Margin="10,0,0,10"
+                Click="Cancel_Click"/>
+
+        <Button Content="Potvrdi"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Width="150"
+                Height="40"
+                Margin="0,0,10,10"
+                IsEnabled="{Binding Visitor.IsValid}"
+                Click="Confirm_Click"/>
+
+    </Grid>
+</Window>
