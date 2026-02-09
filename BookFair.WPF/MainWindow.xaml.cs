@@ -18,6 +18,8 @@ namespace BookFair.WPF
         public Author SelectedAuthor { get; set; }
         public ObservableCollection<Book> Books { get; set; }
         public Book SelectedBook { get; set; }
+        public ObservableCollection<Visitor> Visitors { get; set; }
+        public Visitor SelectedVisitor { get; set; }
 
 
         private string _selectedTabHeader;
@@ -45,11 +47,14 @@ namespace BookFair.WPF
 
             Books = new ObservableCollection<Book>();
 
+            Visitors = new ObservableCollection<Visitor>();
+
             // podrazumevani tab (ili uzmi iz selektovanog taba ako ti treba)
             _selectedTabHeader = "Autori";
 
             AppData.AuthorDAO.Subscribe(this);
             AppData.BookDAO.Subscribe(this);
+            AppData.VisitorDAO.Subscribe(this);
 
             // inicijalno punjenje
             Update();

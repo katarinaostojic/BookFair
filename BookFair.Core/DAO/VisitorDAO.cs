@@ -1,11 +1,17 @@
 ﻿using BookFair.Core.Models;
 using BookFair.Core.Storage;
-using System.Net;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using BookFair.Core.Observer;
 
 namespace BookFair.Core.DAO;
 
-public class VisitorDAO
+public class VisitorDAO : Subject
 {
     private readonly List<Visitor> _visitors;
     private readonly Storage<Visitor> _storage;
@@ -35,6 +41,8 @@ public class VisitorDAO
         _visitors.Add(visitor);
         _storage.Save(_visitors);
         visitor.Address = _addressDAO.getAddressId(visitor.AddressId);
+
+        NotifyObservers();
         return visitor;
     }
 
@@ -47,6 +55,8 @@ public class VisitorDAO
 
         _visitors.Remove(visitor);
         _storage.Save(_visitors);
+
+        NotifyObservers();
         return visitor;
     }
 
@@ -78,6 +88,8 @@ public class VisitorDAO
         existing.AverageReviewScore = ars;
 
         _storage.Save(_visitors);
+
+        NotifyObservers();
         return existing;
     }
 
@@ -99,12 +111,14 @@ public class VisitorDAO
         existing.AverageReviewScore = v.AverageReviewScore;
 
         _storage.Save(_visitors);
+
+        NotifyObservers();
         return existing;
     }
 
     public List<Visitor> getAllVisitors()
     {
-        return _visitors;
+        return new List<Visitor>(_visitors);
     }
 
     public void BindPurchasesAndCalculateScores(List<Purchase> allPurchases)

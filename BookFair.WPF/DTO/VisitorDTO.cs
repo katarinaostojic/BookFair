@@ -1,0 +1,179 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+using BookFair.Core.Models;
+
+namespace BookFair.WPF.DTO
+{
+    internal class VisitorDTO : INotifyPropertyChanged, IDataErrorInfo
+    {
+        public int Id { get; set; }
+
+        private string firstName;
+        public string FirstName
+        {
+            get => firstName;
+            set { if (value != firstName) { firstName = value; OnPropertyChanged(); } }
+        }
+
+        private string lastName;
+        public string LastName
+        {
+            get => lastName;
+            set { if (value != lastName) { lastName = value; OnPropertyChanged(); } }
+        }
+
+        public DateTime? DateOfBirth { get; set; } = DateTime.Now.AddYears(-20);
+        public string Email { get; set; } = string.Empty;
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        private string membershipCardNumber;
+        public string MembershipCardNumber
+        {
+            get => membershipCardNumber;
+            set { if (value != membershipCardNumber) { membershipCardNumber = value; OnPropertyChanged(); } }
+        }
+
+        public string CurrentYearOfMembership { get; set; } = DateTime.Now.Year.ToString();
+        public MembershipStatus VisitorStatus { get; set; } = MembershipStatus.R;
+
+
+        private string street;
+        public string Street { get => street; set { street = value; OnPropertyChanged(); } }
+
+        private string number;
+        public string Number { get => number; set { number = value; OnPropertyChanged(); } }
+
+        private string city;
+        public string City { get => city; set { city = value; OnPropertyChanged(); } }
+
+        public string Country { get; set; }
+
+        // Validacija
+
+        private readonly Regex _stringRegex = new Regex(@"^[A-ZŠĐČĆŽ][a-zšđčćž]*( [A-ZŠĐČĆŽ][a-zšđčćž]*)*$");
+        private readonly Regex _emailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+        private readonly Regex _phoneRegex = new Regex(@"^0\d{2}/\d{3}-\d{3,4}$");
+        private readonly Regex _cardNumberRegex = new Regex(@"^\d+$"); // Samo brojevi za člansku kartu
+        public string Error => null;
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == nameof(FirstName))
+                {
+                    if (string.IsNullOrWhiteSpace(FirstName)) return "Ime je obavezno!";
+                    if (!_stringRegex.IsMatch(FirstName)) return "Ime: prvo veliko slovo, samo slova.";
+                }
+                else if (columnName == nameof(LastName))
+                {
+                    if (string.IsNullOrWhiteSpace(LastName)) return "Prezime je obavezno!";
+                    if (!_stringRegex.IsMatch(LastName)) return "Prezime: prvo veliko slovo, samo slova.";
+                }
+                else if (columnName == nameof(DateOfBirth))
+                {
+                    if (DateOfBirth == null) return "Unesite datum rođenja!";
+                    if (DateOfBirth.Value.Date > DateTime.Today) return "Datum rođenja ne sme biti u budućnosti!";
+                }
+                else if (columnName == nameof(Email))
+                {
+                    if (string.IsNullOrWhiteSpace(Email)) return "E-mail je obavezan!";
+                    if (!_emailRegex.IsMatch(Email)) return "Format: primer@gmail.com";
+                }
+                else if (columnName == nameof(PhoneNumber))
+                {
+                    if (string.IsNullOrWhiteSpace(PhoneNumber)) return "Telefon je obavezan!";
+                    if (!_phoneRegex.IsMatch(PhoneNumber)) return "Format: 0xx/xxx-xxx";
+                }
+                else if (columnName == nameof(MembershipCardNumber))
+                {
+                    if (string.IsNullOrWhiteSpace(MembershipCardNumber)) return "Broj članske karte je obavezan!";
+                    if (!_cardNumberRegex.IsMatch(MembershipCardNumber)) return "Broj karte mora sadržati samo cifre!";
+                }
+                else if (columnName == nameof(CurrentYearOfMembership))
+                {
+                    if (string.IsNullOrWhiteSpace(CurrentYearOfMembership)) return "Unesite godinu članstva!";
+                    if (!int.TryParse(CurrentYearOfMembership, out int year)) return "Mora biti broj!";
+                    if (year < 1950 || year > DateTime.Today.Year) return "Nevalidna godina!";
+                }
+                else if (columnName == nameof(Street))
+                {
+                    if (string.IsNullOrWhiteSpace(Street)) return "Ulica je obavezna!";
+                }
+                else if (columnName == nameof(City))
+                {
+                    if (string.IsNullOrWhiteSpace(City)) return "Grad je obavezan!";
+                }
+                else if (columnName == nameof(Number))
+                {
+                    if (string.IsNullOrWhiteSpace(Number)) return "Broj je obavezan!";
+                }
+
+                return null;
+            }
+        }
+
+        private readonly string[] _validatedProperties = {
+            nameof(FirstName), nameof(LastName), nameof(DateOfBirth),
+            nameof(Email), nameof(PhoneNumber), nameof(MembershipCardNumber),
+            nameof(CurrentYearOfMembership), nameof(Street), nameof(City), nameof(Number)
+        };
+
+        public bool IsValid => _validatedProperties.All(p => this[p] == null);
+
+        public VisitorDTO() { }
+
+        public VisitorDTO(Visitor v)
+        {
+            Id = v.Id;
+            FirstName = v.FirstName;
+            LastName = v.LastName;
+            DateOfBirth = v.DateOfBirth.ToDateTime(TimeOnly.MinValue);
+            Email = v.Email;
+            PhoneNumber = v.PhoneNumber;
+            MembershipCardNumber = v.MembershipNumberCard.ToString(); // Konverzija
+            CurrentYearOfMembership = v.CurrentYearOfMembership.ToString();
+            VisitorStatus = v.VisitorStatus;
+
+            if (v.Address != null)
+            {
+                Street = v.Address.Street;
+                Number = v.Address.Number;
+                City = v.Address.City;
+                Country = v.Address.Country;
+            }
+        }
+
+        public Visitor ToVisitor(int addressId)
+        {
+            return new Visitor(
+                Id,
+                FirstName,
+                LastName,
+                DateOnly.FromDateTime(DateOfBirth ?? DateTime.Now),
+                addressId,
+                PhoneNumber,
+                Email,
+                int.Parse(MembershipCardNumber), // Pretvaramo nazad u int
+                int.Parse(CurrentYearOfMembership),
+                VisitorStatus,
+                0 // Bonus bodovi inicijalno 0
+            );
+        }
+
+        public Address ToAddress() => new Address(Street, Number, City, Country);
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
+        }
+    }
+}
+
