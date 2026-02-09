@@ -288,12 +288,39 @@ namespace BookFair.WPF
                 Update();
                 return;
             }
+
+            if (_selectedTabHeader == "Posetioci")
+            {
+                if (SelectedVisitor == null)
+                {
+                    MessageBox.Show("Morate selektovati posetioca za brisanje.");
+                    return;
+                }
+
+                var result = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete posetioca {SelectedVisitor.FirstName} {SelectedVisitor.LastName}?",
+                    "Brisanje posetioca",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question
+                );
+
+                if (result != MessageBoxResult.Yes) return;
+
+                // Brisanje iz baze preko DAO
+                AppData.VisitorDAO.DeleteVisitor(SelectedVisitor.Id);
+
+                // Resetovanje selekcije i osvežavanje tabele
+                SelectedVisitor = null;
+                Update();
+                return;
+            }
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             AppData.AuthorDAO.Unsubscribe(this);
             AppData.BookDAO.Unsubscribe(this);
+            AppData.VisitorDAO.Unsubscribe(this);
             Close();
         }
     }

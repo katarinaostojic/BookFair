@@ -108,11 +108,21 @@
                     Margin="10">
 
             <TabItem Header="Posetioci">
-                <Grid Margin="6">
-                    <TextBlock Text="Tab Posetioci (student 1)"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center"/>
-                </Grid>
+                <DataGrid x:Name="VisitorsGrid"
+              ItemsSource="{Binding Visitors}"
+              SelectedItem="{Binding SelectedVisitor, Mode=TwoWay}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              Margin="6">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding MembershipNumberCard}" Width="*"/>
+                        <DataGridTextColumn Header="Godina članstva" Binding="{Binding CurrentYearOfMembership}" Width="*"/>
+                        <DataGridTextColumn Header="E-pošta" Binding="{Binding Email}" Width="2*"/>
+                        <DataGridTextColumn Header="Telefon" Binding="{Binding PhoneNumber}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem Header="Autori">
@@ -149,8 +159,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-
-
+            
 
         </TabControl>
 
