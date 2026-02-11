@@ -90,11 +90,17 @@
                                 </TextBlock>
                             </CheckBox.Content>
                         </CheckBox>
-
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
+
+        <!-- Poruka kad nije izabran nijedan autor -->
+        <TextBlock Text="Morate odabrati bar jednog autora."
+                   Foreground="Red"
+                   Margin="100,465,10,0"
+                   VerticalAlignment="Top"
+                   Visibility="{Binding AuthorSelectionErrorVisibility}" />
 
         <!-- Odustani dugme (LEVO) -->
         <Button Content="Odustani"
@@ -112,7 +118,7 @@
                 Width="150"
                 Height="40"
                 Margin="0,0,10,10"
-                IsEnabled="{Binding Book.IsValid}"
+                IsEnabled="{Binding CanConfirm}"
                 Click="PotvrdiButton_Click"/>
     </Grid>
 </Window>
