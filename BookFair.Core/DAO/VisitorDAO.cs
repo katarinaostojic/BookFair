@@ -70,7 +70,7 @@ public class VisitorDAO : Subject
 
         
     public Visitor? EditVisitor(int id, string firstName, string lastName, DateOnly dob, int addressId, string phone, string email,
-                    int mnc, int cyom, MembershipStatus ms, double ars)
+                    string mnc, int cyom, MembershipStatus ms, double ars)
     {
         Visitor? existing = getVisitorId(id);
         if (existing == null) return null;

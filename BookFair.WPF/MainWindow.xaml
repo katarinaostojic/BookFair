@@ -115,12 +115,37 @@
               IsReadOnly="True"
               Margin="6">
                     <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding MembershipNumberCard}" Width="*"/>
                         <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
-                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding MembershipNumberCard}" Width="*"/>
-                        <DataGridTextColumn Header="Godina članstva" Binding="{Binding CurrentYearOfMembership}" Width="*"/>
-                        <DataGridTextColumn Header="E-pošta" Binding="{Binding Email}" Width="2*"/>
-                        <DataGridTextColumn Header="Telefon" Binding="{Binding PhoneNumber}" Width="*"/>
+                        <DataGridTemplateColumn Header="Adresa" Width="2*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock VerticalAlignment="Center" Margin="4,0">
+                            <Run Text="{Binding Address.Street}"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding Address.Number}"/>
+                            <Run Text=", "/>
+                            <Run Text="{Binding Address.City}"/>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Status" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock x:Name="StatusText" Text="Redovan" VerticalAlignment="Center"/>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding VisitorStatus}" Value="V">
+                                            <Setter TargetName="StatusText" Property="Text" Value="VIP"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding VisitorStatus}" Value="R">
+                                            <Setter TargetName="StatusText" Property="Text" Value="Redovan"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>

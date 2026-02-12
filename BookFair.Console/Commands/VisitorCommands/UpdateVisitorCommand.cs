@@ -69,7 +69,7 @@ namespace BookFair.Console.Commands.VisitorCommands
                 string email = System.Console.ReadLine() ?? "";
                 if (string.IsNullOrEmpty(email)) { email = oldVisitor.Email; }
 
-                int mnc = oldVisitor.MembershipNumberCard;
+                /*int mnc = oldVisitor.MembershipNumberCard;
                 while (true)
                 {
                     System.Console.Write($"New Membership Card [{oldVisitor.MembershipNumberCard}]: ");
@@ -82,7 +82,12 @@ namespace BookFair.Console.Commands.VisitorCommands
                         break;
                     }
                     System.Console.WriteLine("Error! Membership card number must be a positive integer.");
-                }
+                }*/
+
+                System.Console.Write($"New Membership Card [{oldVisitor.MembershipNumberCard}]: ");
+                string mnc = System.Console.ReadLine() ?? "";
+                if (string.IsNullOrEmpty(mnc)) { mnc = oldVisitor.MembershipNumberCard; }
+
 
                 int cyom = oldVisitor.CurrentYearOfMembership;
                 while (true)
