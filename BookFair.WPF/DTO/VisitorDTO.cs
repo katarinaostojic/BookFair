@@ -28,7 +28,7 @@ namespace BookFair.WPF.DTO
             set { if (value != lastName) { lastName = value; OnPropertyChanged(); } }
         }
 
-        private DateTime? dateOfBirth = DateTime.Now.AddYears(-20);
+        private DateTime? dateOfBirth = null;
         public DateTime? DateOfBirth
         {
             get => dateOfBirth;
@@ -60,7 +60,21 @@ namespace BookFair.WPF.DTO
             get => currentYearOfMembership;
             set { if (value != currentYearOfMembership) { currentYearOfMembership = value; OnPropertyChanged(); } }
         }
-        public MembershipStatus VisitorStatus { get; set; } = MembershipStatus.R;
+        //public MembershipStatus VisitorStatus { get; set; } = MembershipStatus.R;
+        private MembershipStatus _visitorStatus;
+
+        public MembershipStatus VisitorStatus
+        {
+            get => _visitorStatus;
+            set
+            {
+                if (_visitorStatus != value)
+                {
+                    _visitorStatus = value;
+                    OnPropertyChanged(nameof(VisitorStatus)); // Ključno da XAML Trigger odreaguje
+                }
+            }
+        }
 
 
         private string street;
@@ -79,7 +93,7 @@ namespace BookFair.WPF.DTO
         private readonly Regex _stringRegex = new Regex(@"^[A-ZŠĐČĆŽ][a-zšđčćž]*( [A-ZŠĐČĆŽ][a-zšđčćž]*)*$");
         private readonly Regex _emailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
         private readonly Regex _phoneRegex = new Regex(@"^0\d{2}/\d{3}-\d{3,4}$");
-        private readonly Regex _cardNumberRegex = new Regex(@"^\d+$"); // Samo brojevi za člansku kartu
+        private readonly Regex _cardNumberRegex = new Regex(@"^[A-Z]{2}-[0-9]+-[0-9]+$"); // Samo brojevi za člansku kartu
         public string Error => null;
         public string this[string columnName]
         {
@@ -113,7 +127,7 @@ namespace BookFair.WPF.DTO
                 else if (columnName == nameof(MembershipCardNumber))
                 {
                     if (string.IsNullOrWhiteSpace(MembershipCardNumber)) return "Broj članske karte je obavezan!";
-                    if (!_cardNumberRegex.IsMatch(MembershipCardNumber)) return "Broj karte mora sadržati samo cifre!";
+                    if (!_cardNumberRegex.IsMatch(MembershipCardNumber)) return "Trazeni format: CK-x-godina";
                 }
                 else if (columnName == nameof(CurrentYearOfMembership))
                 {
@@ -127,7 +141,7 @@ namespace BookFair.WPF.DTO
                         if (DateOfBirth.Value.Date > DateTime.Today.AddYears(-godineZivota)) godineZivota--;
 
                         if (staz > godineZivota)
-                            return $"Ne može biti član {staz} god, jer ima {godineZivota} god života!";
+                            return $"Ne može biti član {staz} god, nema toliko godina!";
                     }
                 }
                 else if (columnName == nameof(Street))
@@ -165,7 +179,7 @@ namespace BookFair.WPF.DTO
             DateOfBirth = v.DateOfBirth.ToDateTime(TimeOnly.MinValue);
             Email = v.Email;
             PhoneNumber = v.PhoneNumber;
-            MembershipCardNumber = v.MembershipNumberCard.ToString(); // Konverzija
+            MembershipCardNumber = v.MembershipNumberCard; // Konverzija
             CurrentYearOfMembership = v.CurrentYearOfMembership.ToString();
             VisitorStatus = v.VisitorStatus;
 
@@ -180,7 +194,7 @@ namespace BookFair.WPF.DTO
 
         public Visitor ToVisitor(int addressId)
         {
-            return new Visitor(
+                return new Visitor(
                 Id,
                 FirstName,
                 LastName,
@@ -188,7 +202,7 @@ namespace BookFair.WPF.DTO
                 addressId,
                 PhoneNumber,
                 Email,
-                int.Parse(MembershipCardNumber), // Pretvaramo nazad u int
+                MembershipCardNumber,
                 int.Parse(CurrentYearOfMembership),
                 VisitorStatus,
                 0 // Bonus bodovi inicijalno 0

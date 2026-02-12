@@ -21,6 +21,8 @@ namespace BookFair.WPF.views
 
             this.authorDAO = authorDAO;
             this.addressDAO = addressDAO;
+
+            //DatumRodjenjaInput.DisplayDateEnd = DateTime.Now;
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)

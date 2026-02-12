@@ -46,7 +46,7 @@ namespace BookFair.Console.Commands.VisitorCommands
             System.Console.Write("Email: ");
             string email = System.Console.ReadLine() ?? "";
 
-            int mncInt;
+            /*int mncInt;
             while (true)
             {
                 System.Console.Write("Membership Card Number: ");
@@ -55,7 +55,10 @@ namespace BookFair.Console.Commands.VisitorCommands
                     break;
                 }
                 System.Console.WriteLine("Error! Membership card number must be a positive integer.");
-            }
+            }*/
+
+            System.Console.Write("Membership Card Number: ");
+            string mnc = System.Console.ReadLine() ?? "";
 
             int cyom;
             while (true)
@@ -104,7 +107,7 @@ namespace BookFair.Console.Commands.VisitorCommands
             Address newAddr = new Address(-1, street, number, city, country);
             _addressDao.AddAddress(newAddr);
 
-            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mncInt, cyom, status, 0.0);
+            Visitor newVisitor = new Visitor(fn, ln, dob, newAddr.Id, phone, email, mnc, cyom, status, 0.0);
 
             _visitorDao.AddVisitor(newVisitor);
 

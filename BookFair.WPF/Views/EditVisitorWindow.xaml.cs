@@ -30,6 +30,11 @@ namespace BookFair.WPF.Views
 
             // Popunjavamo DTO koristeći konstruktor za edit
             Visitor = new VisitorDTO(selectedVisitor);
+
+            /*if (DatumRodjenjaInput != null)
+            {
+                DatumRodjenjaInput.DisplayDateEnd = DateTime.Now;
+            }*/
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
