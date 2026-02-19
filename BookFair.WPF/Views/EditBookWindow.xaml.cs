@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using BookFair.Core.DAO;
+using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 
@@ -17,11 +17,7 @@ namespace BookFair.WPF.views
         public List<Publisher> Publishers { get; set; }
         public ObservableCollection<AuthorSelectDTO> AuthorsSelect { get; set; }
 
-        private readonly BookDAO bookDAO;
-        private readonly AuthorDAO authorDAO;
-        private readonly PublisherDAO publisherDAO;
-        private readonly AuthorBookDAO authorBookDAO;
-
+        private readonly BookController _bookController;
         private readonly int _bookId;
 
         // kontrola potvrde i poruka za kad nema selectovanih autora
@@ -32,30 +28,27 @@ namespace BookFair.WPF.views
         public Visibility AuthorSelectionErrorVisibility =>
             HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
 
-        public EditBookWindow(BookDAO bookDAO, AuthorDAO authorDAO, PublisherDAO publisherDAO, AuthorBookDAO authorBookDAO, Book selectedBook)
+        public EditBookWindow(BookController bookController, Book selectedBook)
         {
             InitializeComponent();
             DataContext = this;
 
-            this.bookDAO = bookDAO;
-            this.authorDAO = authorDAO;
-            this.publisherDAO = publisherDAO;
-            this.authorBookDAO = authorBookDAO;
-
+            _bookController = bookController;
             _bookId = selectedBook.Id;
 
             Book = new BookDTO(selectedBook);
-            Publishers = publisherDAO.GetAllPublishers();
 
-            // preselektuj postojece autore knjige
-            var existingIds = selectedBook.Authors.Select(a => a.Id).ToHashSet();
+            Publishers = _bookController.GetAllPublishers();
 
-            var authors = authorDAO.GetAllAuthors();
+            var existingIds = (selectedBook.Authors ?? new List<Author>())
+                .Select(a => a.Id)
+                .ToHashSet();
+
+            var authors = _bookController.GetAllAuthors();
             AuthorsSelect = new ObservableCollection<AuthorSelectDTO>(
                 authors.Select(a => new AuthorSelectDTO(a, existingIds.Contains(a.Id)))
             );
 
-            // kad god se promeni validnost Book-a ili selekcija autora, osvezi CanConfirm i poruku
             if (Book is INotifyPropertyChanged npcBook)
             {
                 npcBook.PropertyChanged += (sender, e) =>
@@ -91,22 +84,12 @@ namespace BookFair.WPF.views
             if (!Book.IsValid || !HasSelectedAuthor)
                 return;
 
-            var selectedAuthors = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author).ToList();
+            var authorIds = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author.Id).ToList();
 
-            // 1) update knjige (isti ID)
             var updated = Book.ToBook();
             updated.Id = _bookId;
 
-            bookDAO.UpdateBook(updated);
-
-            // 2) update M:N veze: obrisi sve veze za knjigu pa upisi nove
-            authorBookDAO.RemoveByBookId(_bookId);
-            foreach (var a in selectedAuthors)
-                authorBookDAO.Add(new AuthorBook(a.Id, _bookId));
-
-            // 3) sync
-            bookDAO.SyncAuthors(updated);
-            bookDAO.SyncPublisher(updated);
+            _bookController.UpdateBookWithAuthors(updated, authorIds);
 
             Close();
         }
