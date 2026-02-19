@@ -1,12 +1,11 @@
-﻿using BookFair.Core.DAO;
-using BookFair.Core.Models;
-using BookFair.WPF.DTO;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using BookFair.Core.Controllers;
+using BookFair.Core.Models;
+using BookFair.WPF.DTO;
 
 namespace BookFair.WPF.views
 {
@@ -17,40 +16,45 @@ namespace BookFair.WPF.views
         public List<Publisher> Publishers { get; set; }
         public ObservableCollection<AuthorSelectDTO> AuthorsSelect { get; set; }
 
-        private readonly BookDAO bookDAO;
-        private readonly AuthorDAO authorDAO;
-        private readonly PublisherDAO publisherDAO;
-        private readonly AuthorBookDAO authorBookDAO;
+        private readonly BookController _bookController;
 
+        // kontrola potvrde i poruka za kad nema selectovanih autora
         public bool HasSelectedAuthor => AuthorsSelect != null && AuthorsSelect.Any(x => x.IsSelected);
-        public bool CanConfirm => Book != null && Book.IsValid && HasSelectedAuthor;
-        public Visibility AuthorSelectionErrorVisibility => HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
 
-        public AddBookWindow(BookDAO bookDAO, AuthorDAO authorDAO, PublisherDAO publisherDAO, AuthorBookDAO authorBookDAO)
+        public bool CanConfirm => Book != null && Book.IsValid && HasSelectedAuthor;
+
+        public Visibility AuthorSelectionErrorVisibility =>
+            HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
+
+        public AddBookWindow(BookController bookController)
         {
             InitializeComponent();
             DataContext = this;
 
+            _bookController = bookController;
+
             Book = new BookDTO();
 
-            this.bookDAO = bookDAO;
-            this.authorDAO = authorDAO;
-            this.publisherDAO = publisherDAO;
-            this.authorBookDAO = authorBookDAO;
+            Publishers = _bookController.GetAllPublishers();
 
-            Publishers = publisherDAO.GetAllPublishers();
-
-            var authors = authorDAO.GetAllAuthors();
+            var authors = _bookController.GetAllAuthors();
             AuthorsSelect = new ObservableCollection<AuthorSelectDTO>(
                 authors.Select(a => new AuthorSelectDTO(a, false))
             );
 
-            // NEW: osvezi CanConfirm kad se menjaju polja knjige (IsValid se menja)
-            Book.PropertyChanged += (_, __) => RefreshConfirmState();
+            if (Book is INotifyPropertyChanged npcBook)
+            {
+                npcBook.PropertyChanged += (sender, e) =>
+                {
+                    RefreshConfirmState();
+                };
+            }
 
-            // NEW: osvezi CanConfirm kad se cekiraju autori
             foreach (var item in AuthorsSelect)
-                item.PropertyChanged += AuthorsSelectItem_PropertyChanged;
+            {
+                if (item is INotifyPropertyChanged npcItem)
+                    npcItem.PropertyChanged += AuthorsSelectItem_PropertyChanged;
+            }
 
             RefreshConfirmState();
         }
@@ -70,22 +74,14 @@ namespace BookFair.WPF.views
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
         {
-            // Safety-net (UI vec ne dozvoljava klik kad nije validno)
             if (!Book.IsValid || !HasSelectedAuthor)
                 return;
 
-            var selectedAuthors = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author).ToList();
+            var authorIds = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author.Id).ToList();
 
-            // 1) dodaj knjigu
-            var b = bookDAO.AddBook(Book.ToBook());
+            var book = Book.ToBook();
 
-            // 2) dodaj M:N veze (SVI izabrani autori)
-            foreach (var a in selectedAuthors)
-                authorBookDAO.Add(new AuthorBook(a.Id, b.Id));
-
-            // 3) osvezi vezane objekte u knjizi (autori + izdavac)
-            bookDAO.SyncAuthors(b);
-            bookDAO.SyncPublisher(b);
+            _bookController.AddBookWithAuthors(book, authorIds);
 
             Close();
         }

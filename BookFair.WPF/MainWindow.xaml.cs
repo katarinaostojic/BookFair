@@ -50,12 +50,11 @@ namespace BookFair.WPF
 
             Visitors = new ObservableCollection<Visitor>();
 
-            // podrazumevani tab (ili uzmi iz selektovanog taba ako ti treba)
             _selectedTabHeader = "Autori";
 
-            AppData.AuthorDAO.Subscribe(this);
-            AppData.BookDAO.Subscribe(this);
-            AppData.VisitorDAO.Subscribe(this);
+            AppData.AuthorController.Subscribe(this);
+            AppData.BookController.Subscribe(this);
+            AppData.VisitorController.Subscribe(this);
 
             // inicijalno punjenje
             Update();
@@ -110,19 +109,19 @@ namespace BookFair.WPF
         public void Update()
         {
             Authors.Clear();
-            foreach (var a in AppData.AuthorDAO.GetAllAuthors())
+            foreach (var a in AppData.AuthorController.GetAllAuthors())
             {
                 Authors.Add(a);
             }
 
             Books.Clear();
-            foreach (var b in AppData.BookDAO.GetAllBooks())
+            foreach (var b in AppData.BookController.GetAllBooks())
             {
                 Books.Add(b);
             }
 
             Visitors.Clear();
-            foreach (var v in AppData.VisitorDAO.getAllVisitors())
+            foreach (var v in AppData.VisitorController.GetAllVisitors())
             {
                 Visitors.Add(v);
             }
@@ -132,7 +131,7 @@ namespace BookFair.WPF
         {
             if (_selectedTabHeader == "Autori")
             {
-                var win = new AddAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO);
+                var win = new AddAuthorWindow(AppData.AuthorController);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
@@ -141,7 +140,7 @@ namespace BookFair.WPF
 
             if (_selectedTabHeader == "Knjige")
             {
-                var win = new AddBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO);
+                var win = new AddBookWindow(AppData.BookController);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
@@ -150,8 +149,7 @@ namespace BookFair.WPF
 
             if (_selectedTabHeader == "Posetioci")
             {
-                // Prosleđuješ DAO-ve iz AppData kao što ona radi za autore
-                var win = new AddVisitorWindow(AppData.VisitorDAO, AppData.AddressDAO);
+                var win = new AddVisitorWindow(AppData.VisitorController);
                 win.Owner = this;
                 win.ShowDialog();
                 Update(); // Ovo osvežava tabelu čim zatvoriš prozor
@@ -169,7 +167,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditAuthorWindow(AppData.AuthorDAO, AppData.AddressDAO, SelectedAuthor);
+                var win = new EditAuthorWindow(AppData.AuthorController, SelectedAuthor);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
@@ -184,7 +182,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditBookWindow(AppData.BookDAO, AppData.AuthorDAO, AppData.PublisherDAO, AppData.AuthorBookDAO, SelectedBook);
+                var win = new EditBookWindow(AppData.BookController, SelectedBook);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
@@ -199,7 +197,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditVisitorWindow(AppData.VisitorDAO, AppData.AddressDAO, SelectedVisitor);
+                var win = new EditVisitorWindow(AppData.VisitorController, SelectedVisitor);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
@@ -220,107 +218,75 @@ namespace BookFair.WPF
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedTabHeader == "Autori")
+            switch (MainTabs.SelectedIndex)
             {
-                if (SelectedAuthor == null)
-                {
-                    MessageBox.Show("Morate selektovati autora za brisanje.");
-                    return;
-                }
+                case 0: // POSETIOCI
+                    if (SelectedVisitor == null)
+                    {
+                        MessageBox.Show("Niste izabrali posetioca.");
+                        return;
+                    }
 
-                // referencijalna provera: da li autor ima knjige, koristim authors_books.csv
-                var hasBooks = AppData.AuthorBookDAO.GetAll().Exists(ab => ab.AuthorId == SelectedAuthor.Id);
-                if (hasBooks)
-                {
-                    MessageBox.Show("Autor ne može biti obrisan jer je povezan sa knjigama.");
-                    return;
-                }
+                    try
+                    {
+                        AppData.VisitorController.DeleteVisitor(SelectedVisitor.Id);
+                        SelectedVisitor = null;
+                        Update();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                    break;
 
-                // referencijalna provera: da li je autor sef izdavača
-                var isHeadOfPublisher = AppData.PublisherDAO
-                    .GetAllPublishers()
-                    .Exists(p => p.AuthorId == SelectedAuthor.Id);
+                case 1: // AUTORI
+                    if (SelectedAuthor == null)
+                    {
+                        MessageBox.Show("Niste izabrali autora.");
+                        return;
+                    }
 
-                if (isHeadOfPublisher)
-                {
-                    MessageBox.Show("Autor ne može biti obrisan jer je postavljen kao šef izdavača.");
-                    return;
-                }
+                    try
+                    {
+                        AppData.AuthorController.DeleteAuthor(SelectedAuthor.Id);
+                        SelectedAuthor = null;
+                        Update();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                    break;
 
-                var result = MessageBox.Show(
-                    $"Da li ste sigurni da želite da obrišete autora {SelectedAuthor.FirstName} {SelectedAuthor.LastName}?",
-                    "Brisanje autora",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question
-                );
+                case 2: // KNJIGE
+                    if (SelectedBook == null)
+                    {
+                        MessageBox.Show("Niste izabrali knjigu.");
+                        return;
+                    }
 
-                if (result != MessageBoxResult.Yes) return;
-
-                AppData.AuthorDAO.RemoveAuthor(SelectedAuthor.Id);
-
-                // očisti selekciju + osveži tabelu
-                SelectedAuthor = null;
-                Update();
-                return;
-            }
-
-            if (_selectedTabHeader == "Knjige")
-            {
-                if (SelectedBook == null)
-                {
-                    MessageBox.Show("Morate selektovati knjigu za brisanje.");
-                    return;
-                }
-
-                var result = MessageBox.Show(
-                    $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedBook.Title}\"?",
-                    "Brisanje knjige",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question
-                );
-
-                if (result != MessageBoxResult.Yes) return;
-
-                // BookDAO već interno briše
-                AppData.BookDAO.RemoveBook(SelectedBook.Id);
-
-                SelectedBook = null;
-                Update();
-                return;
-            }
-
-            if (_selectedTabHeader == "Posetioci")
-            {
-                if (SelectedVisitor == null)
-                {
-                    MessageBox.Show("Morate selektovati posetioca za brisanje.");
-                    return;
-                }
-
-                var result = MessageBox.Show(
-                    $"Da li ste sigurni da želite da obrišete posetioca {SelectedVisitor.FirstName} {SelectedVisitor.LastName}?",
-                    "Brisanje posetioca",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question
-                );
-
-                if (result != MessageBoxResult.Yes) return;
-
-                // Brisanje iz baze preko DAO
-                AppData.VisitorDAO.DeleteVisitor(SelectedVisitor.Id);
-
-                // Resetovanje selekcije i osvežavanje tabele
-                SelectedVisitor = null;
-                Update();
-                return;
+                    try
+                    {
+                        AppData.BookController.DeleteBook(SelectedBook.Id);
+                        SelectedBook = null;
+                        Update();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                    break;
             }
         }
 
+
+
+
         private void Close_Click(object sender, RoutedEventArgs e)
         {
-            AppData.AuthorDAO.Unsubscribe(this);
-            AppData.BookDAO.Unsubscribe(this);
-            AppData.VisitorDAO.Unsubscribe(this);
+            AppData.AuthorController.Unsubscribe(this);
+            AppData.BookController.Unsubscribe(this);
+            AppData.VisitorController.Unsubscribe(this);
             Close();
         }
     }

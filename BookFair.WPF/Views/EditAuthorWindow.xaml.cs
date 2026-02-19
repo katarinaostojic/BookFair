@@ -1,5 +1,6 @@
-﻿using System.Windows;
-using BookFair.Core.DAO;
+﻿using System;
+using System.Windows;
+using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 
@@ -9,28 +10,21 @@ namespace BookFair.WPF.views
     {
         public AuthorDTO Author { get; set; }
 
-        private readonly AuthorDAO authorDAO;
-        private readonly AddressDAO addressDAO;
-
+        private readonly AuthorController _authorController;
         private readonly int _authorId;
         private readonly int _addressId;
 
-        public EditAuthorWindow(AuthorDAO authorDAO, AddressDAO addressDAO, Author selectedAuthor)
+        public EditAuthorWindow(AuthorController authorController, Author selectedAuthor)
         {
             InitializeComponent();
             DataContext = this;
 
-            this.authorDAO = authorDAO;
-            this.addressDAO = addressDAO;
+            _authorController = authorController;
 
-            // pamtimo ID-jeve (NE SMEJU da se menjaju kroz formu)
             _authorId = selectedAuthor.Id;
             _addressId = selectedAuthor.AddressId;
 
-            // popuni DTO iz selektovanog autora (i adrese)
             Author = new AuthorDTO(selectedAuthor);
-
-            // ako se u DTO ne mapira AddressId, ovde je najmanje bitno jer mi pamtimo _addressId
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
@@ -41,19 +35,22 @@ namespace BookFair.WPF.views
                 return;
             }
 
-            // 1) izmeni adresu (isti ID)
-            Address updatedAddress = Author.ToAddress();
-            updatedAddress.Id = _addressId;                 // bitno: ostaje ista adresa
+            try
+            {
+                var updatedAddress = Author.ToAddress();
+                updatedAddress.Id = _addressId;
 
-            addressDAO.UpdateAddress(updatedAddress);
+                var updatedAuthor = Author.ToAuthor(_addressId);
+                updatedAuthor.Id = _authorId;
+                updatedAuthor.AddressId = _addressId;
 
-            // 2) izmeni autora (isti ID, isti AddressId)
-            Author updatedAuthor = Author.ToAuthor(_addressId);
-            updatedAuthor.Id = _authorId;
-
-            authorDAO.UpdateAuthor(updatedAuthor);
-
-            Close();
+                _authorController.UpdateAuthor(updatedAuthor, updatedAddress);
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void OdustaniButton_Click(object sender, RoutedEventArgs e)

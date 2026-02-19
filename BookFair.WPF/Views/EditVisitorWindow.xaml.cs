@@ -1,5 +1,6 @@
-﻿using System.Windows;
-using BookFair.Core.DAO;
+﻿using System;
+using System.Windows;
+using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 
@@ -9,32 +10,22 @@ namespace BookFair.WPF.Views
     {
         public VisitorDTO Visitor { get; set; }
 
-        private readonly VisitorDAO visitorDAO;
-        private readonly AddressDAO addressDAO;
+        private readonly VisitorController _visitorController;
 
-        // Pamtimo ID-jeve kao i ona, jer oni ne smeju da se menjaju u formi
         private readonly int _visitorId;
         private readonly int _addressId;
 
-        public EditVisitorWindow(VisitorDAO visitorDAO, AddressDAO addressDAO, Visitor selectedVisitor)
+        public EditVisitorWindow(VisitorController visitorController, Visitor selectedVisitor)
         {
             InitializeComponent();
             DataContext = this;
 
-            this.visitorDAO = visitorDAO;
-            this.addressDAO = addressDAO;
+            _visitorController = visitorController;
 
-            // Pamtimo originalne ID-jeve iz selektovanog modela
             _visitorId = selectedVisitor.Id;
             _addressId = selectedVisitor.AddressId;
 
-            // Popunjavamo DTO koristeći konstruktor za edit
             Visitor = new VisitorDTO(selectedVisitor);
-
-            /*if (DatumRodjenjaInput != null)
-            {
-                DatumRodjenjaInput.DisplayDateEnd = DateTime.Now;
-            }*/
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
@@ -45,20 +36,23 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            // 1) Izmeni adresu (mora ostati isti ID adrese)
-            Address updatedAddress = Visitor.ToAddress();
-            updatedAddress.Id = _addressId;
+            try
+            {
+                var updatedAddress = Visitor.ToAddress();
+                updatedAddress.Id = _addressId;
 
-            addressDAO.UpdateAddress(updatedAddress);
+                var updatedVisitor = Visitor.ToVisitor(_addressId);
+                updatedVisitor.Id = _visitorId;
+                updatedVisitor.AddressId = _addressId;
 
-            // 2) Izmeni posetioca (isti ID posetioca, ista adresa)
-            // Koristimo ToVisitor metodu kojoj prosleđujemo zapamćeni ID adrese
-            Visitor updatedVisitor = Visitor.ToVisitor(_addressId);
-            updatedVisitor.Id = _visitorId;
+                _visitorController.UpdateVisitor(updatedVisitor, updatedAddress);
 
-            visitorDAO.EditVisitor(updatedVisitor);
-
-            Close();
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void OdustaniButton_Click(object sender, RoutedEventArgs e)

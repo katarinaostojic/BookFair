@@ -1,45 +1,36 @@
-﻿using BookFair.WPF.DTO;
-using BookFair.Core.Models;
-using BookFair.Core.DAO;
-using System.Windows;
+﻿using System.Windows;
+using BookFair.WPF.DTO;
+using BookFair.Core.Controllers;
 
 namespace BookFair.WPF.views
 {
     public partial class AddAuthorWindow : Window
     {
         public AuthorDTO Author { get; set; }
+        private readonly AuthorController _authorController;
 
-        private readonly AuthorDAO authorDAO;
-        private readonly AddressDAO addressDAO;
-
-        public AddAuthorWindow(AuthorDAO authorDAO, AddressDAO addressDAO)
+        public AddAuthorWindow(AuthorController authorController)
         {
             InitializeComponent();
             DataContext = this;
 
+            _authorController = authorController;
             Author = new AuthorDTO();
-
-            this.authorDAO = authorDAO;
-            this.addressDAO = addressDAO;
-
-            //DatumRodjenjaInput.DisplayDateEnd = DateTime.Now;
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
         {
-            if (Author.IsValid)
-            {
-                Address a = Author.ToAddress();
-                a = addressDAO.AddAddress(a);
-
-                authorDAO.AddAuthor(Author.ToAuthor(a.Id));
-
-                Close();
-            }
-            else
+            if (!Author.IsValid)
             {
                 MessageBox.Show("Autor ne moze biti dodat. Nisu sva polja validno popunjena.");
+                return;
             }
+
+            var address = Author.ToAddress();
+            var author = Author.ToAuthor(addressId: 0);
+
+            _authorController.AddAuthor(author, address);
+            Close();
         }
 
         private void OdustaniButton_Click(object sender, RoutedEventArgs e)

@@ -1,7 +1,7 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using BookFair.WPF.DTO;
-using BookFair.Core.Models;
-using BookFair.Core.DAO;
+using BookFair.Core.Controllers;
 
 namespace BookFair.WPF.Views
 {
@@ -12,37 +12,36 @@ namespace BookFair.WPF.Views
     {
         public VisitorDTO Visitor { get; set; }
 
-        private readonly VisitorDAO visitorDAO;
-        private readonly AddressDAO addressDAO;
+        private readonly VisitorController _visitorController;
 
-        // Prosleđujemo DAO-ve kroz konstruktor
-        public AddVisitorWindow(VisitorDAO visitorDAO, AddressDAO addressDAO)
+        public AddVisitorWindow(VisitorController visitorController)
         {
             InitializeComponent();
             DataContext = this;
 
             Visitor = new VisitorDTO();
-
-            this.visitorDAO = visitorDAO;
-            this.addressDAO = addressDAO;
+            _visitorController = visitorController;
         }
 
         private void Confirm_Click(object sender, RoutedEventArgs e)
         {
-            if (Visitor.IsValid)
+            if (!Visitor.IsValid)
             {
-                // Prvo čuvamo adresu u bazu (fajl)
-                Address a = Visitor.ToAddress();
-                a = addressDAO.AddAddress(a);
+                MessageBox.Show("Posetilac ne moze biti dodat. Nisu sva polja validno popunjena.");
+                return;
+            }
 
-                // Onda čuvamo posetioca koristeći ID te nove adrese
-                visitorDAO.AddVisitor(Visitor.ToVisitor(a.Id));
+            try
+            {
+                var address = Visitor.ToAddress();
+                var visitor = Visitor.ToVisitor(addressId: 0); // controller ce postaviti pravi AddressId
+                _visitorController.AddVisitor(visitor, address);
 
                 Close();
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Posetilac ne može biti dodat. Nisu sva polja validno popunjena.");
+                MessageBox.Show(ex.Message);
             }
         }
 
