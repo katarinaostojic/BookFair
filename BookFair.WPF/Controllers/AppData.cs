@@ -1,17 +1,22 @@
 ﻿using BookFair.Core.DAO;
+using BookFair.Core.Controllers;
 
 namespace BookFair.WPF.Controllers
 {
     public class AppData
     {
-        public AddressDAO AddressDAO { get; }
-        public AuthorDAO AuthorDAO { get; }
-        public AuthorBookDAO AuthorBookDAO { get; }
-        public PublisherDAO PublisherDAO { get; }
-        public BookDAO BookDAO { get; }
-        public VisitorDAO VisitorDAO { get; }
-        public VisitorBookDAO VisitorBookDAO { get; }
-        public PurchaseDAO PurchaseDAO { get; }
+        // Ne koristi view
+        private AddressDAO AddressDAO { get; }
+        private AuthorDAO AuthorDAO { get; }
+        private AuthorBookDAO AuthorBookDAO { get; }
+        private PublisherDAO PublisherDAO { get; }
+        private BookDAO BookDAO { get; }
+        private VisitorDAO VisitorDAO { get; }
+
+        // View koristi
+        public AuthorController AuthorController { get; }
+        public BookController BookController { get; }
+        public VisitorController VisitorController { get; }
 
         public AppData()
         {
@@ -19,7 +24,6 @@ namespace BookFair.WPF.Controllers
             AuthorDAO = new AuthorDAO(AddressDAO);
 
             VisitorDAO = new VisitorDAO(AddressDAO);
-            VisitorBookDAO = new VisitorBookDAO();
 
             AuthorBookDAO = new AuthorBookDAO();
             PublisherDAO = new PublisherDAO(AuthorDAO);
@@ -27,7 +31,9 @@ namespace BookFair.WPF.Controllers
             BookDAO = new BookDAO(AuthorDAO, AuthorBookDAO, PublisherDAO);
             PublisherDAO.SetBookDAO(BookDAO);
 
-            PurchaseDAO = new PurchaseDAO(VisitorDAO, BookDAO);
+            AuthorController = new AuthorController(AuthorDAO, AddressDAO, AuthorBookDAO, PublisherDAO);
+            BookController = new BookController(BookDAO, AuthorDAO, PublisherDAO, AuthorBookDAO);
+            VisitorController = new VisitorController(VisitorDAO, AddressDAO);
         }
     }
 }
