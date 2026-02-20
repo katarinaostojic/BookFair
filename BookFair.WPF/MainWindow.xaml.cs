@@ -7,6 +7,10 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows.Data;
 
 namespace BookFair.WPF
 {
@@ -21,8 +25,13 @@ namespace BookFair.WPF
         public ObservableCollection<Visitor> Visitors { get; set; }
         public Visitor SelectedVisitor { get; set; }
 
-
         private string _selectedTabHeader;
+
+        private ICollectionView _authorsView;
+        private ICollectionView _booksView;
+
+        private List<string> _authorQueryParts = new();
+        private string _bookQuery = string.Empty;
 
         public MainWindow()
         {
@@ -49,7 +58,13 @@ namespace BookFair.WPF
 
             Visitors = new ObservableCollection<Visitor>();
 
-            _selectedTabHeader = "Autori";
+            _authorsView = CollectionViewSource.GetDefaultView(Authors);
+            _authorsView.Filter = AuthorFilter;
+
+            _booksView = CollectionViewSource.GetDefaultView(Books);
+            _booksView.Filter = BookFilter;
+
+            _selectedTabHeader = (MainTabs.SelectedItem as TabItem)?.Header?.ToString() ?? "Posetioci";
 
             AppData.AuthorController.Subscribe(this);
             AppData.BookController.Subscribe(this);
@@ -205,7 +220,28 @@ namespace BookFair.WPF
         }
 
 
-        private void SearchButton_Click(object sender, RoutedEventArgs e) { }
+        private void SearchButton_Click(object sender, RoutedEventArgs e)
+        {
+            var q = (SearchBox.Text ?? string.Empty).Trim();
+
+            if (_selectedTabHeader == "Autori")
+            {
+                // 1 ili 2 reči, razdvojene zarezom
+                _authorQueryParts = ParseCommaQuery(q, maxParts: 2);
+                _authorsView.Refresh();
+                return;
+            }
+
+            if (_selectedTabHeader == "Knjige")
+            {
+                // deo naziva ili deo ISBN
+                _bookQuery = q;
+                _booksView.Refresh();
+                return;
+            }
+
+            //Nenade ovde radis posetioce
+        }
 
         private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 0;
         private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 1;
@@ -278,15 +314,58 @@ namespace BookFair.WPF
             }
         }
 
-
-
-
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             AppData.AuthorController.Unsubscribe(this);
             AppData.BookController.Unsubscribe(this);
             AppData.VisitorController.Unsubscribe(this);
             Close();
+        }
+
+
+        //search parsiranje
+        private bool AuthorFilter(object item)
+        {
+            if (item is not Author a) return false;
+
+            // nema upita => prikazi sve
+            if (_authorQueryParts.Count == 0) return true;
+
+            // Jedna reč => prezime sadrži reč
+            if (_authorQueryParts.Count == 1)
+                return ContainsCI(a.LastName, _authorQueryParts[0]);
+
+            // Dve reči => prezime sadrži prvu, ime sadrži drugu
+            return ContainsCI(a.LastName, _authorQueryParts[0]) &&
+                   ContainsCI(a.FirstName, _authorQueryParts[1]);
+        }
+
+        private bool BookFilter(object item)
+        {
+            if (item is not Book b) return false;
+
+            if (string.IsNullOrWhiteSpace(_bookQuery)) return true;
+
+            return ContainsCI(b.Title, _bookQuery) || ContainsCI(b.ISBN, _bookQuery);
+        }
+
+        private static List<string> ParseCommaQuery(string q, int maxParts)
+        {
+            if (string.IsNullOrWhiteSpace(q)) return new List<string>();
+
+            return q.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(s => s.Trim())
+                    .Where(s => s.Length > 0)
+                    .Take(maxParts)
+                    .ToList();
+        }
+
+        private static bool ContainsCI(string source, string value)
+        {
+            if (string.IsNullOrWhiteSpace(source) || string.IsNullOrWhiteSpace(value))
+                return false;
+
+            return source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
         }
     }
 }
