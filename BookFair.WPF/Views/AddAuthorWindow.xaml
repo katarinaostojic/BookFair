@@ -1,9 +1,9 @@
-﻿<Window x:Class="BookFair.WPF.views.AddAuthorWindow"
+﻿<Window x:Class="BookFair.WPF.Views.AddAuthorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookFair.WPF.views"
+        xmlns:local="clr-namespace:BookFair.WPF.Views"
         mc:Ignorable="d"
         Title="Dodaj autora" Height="600" Width="550"
         WindowStartupLocation="CenterOwner"> 

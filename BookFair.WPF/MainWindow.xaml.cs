@@ -1,7 +1,6 @@
 ﻿using BookFair.Core.Models;
 using BookFair.Core.Observer;
 using BookFair.WPF.Controllers;
-using BookFair.WPF.views;
 using BookFair.WPF.Views;
 using System;
 using System.Collections.ObjectModel;

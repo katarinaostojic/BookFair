@@ -8,7 +8,7 @@ using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 
-namespace BookFair.WPF.views
+namespace BookFair.WPF.Views
 {
     public partial class EditBookWindow : Window, INotifyPropertyChanged
     {

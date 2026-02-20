@@ -2,7 +2,7 @@
 using BookFair.WPF.DTO;
 using BookFair.Core.Controllers;
 
-namespace BookFair.WPF.views
+namespace BookFair.WPF.Views
 {
     public partial class AddAuthorWindow : Window
     {
