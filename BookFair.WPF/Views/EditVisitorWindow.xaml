@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Izmena posetioca" Height="520" Width="760"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
@@ -171,11 +172,39 @@
 
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                         <Button Content="Dodaj" Width="120" Height="32" Margin="0,0,10,0" IsEnabled="False"/>
-                        <Button Content="Obriši" Width="120" Height="32" Margin="0,0,10,0" Click="RemoveWishButton_Click"/>
-                        <Button Content="Kupovina" Width="120" Height="32" Click="PurchaseButton_Click"/>
+                        <Button Content="Obriši" Width="120" Height="32" Margin="0,0,10,0"
+        Click="RemoveWishButton_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <!-- default: može -->
+                                    <Setter Property="IsEnabled" Value="True"/>
+                                    <Style.Triggers>
+                                        <!-- ali ako nema selekcije: ne može -->
+                                        <DataTrigger Binding="{Binding SelectedItem, ElementName=WishlistDataGrid}" Value="{x:Null}">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button Content="Kupovina" Width="120" Height="32"
+        Click="PurchaseButton_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="IsEnabled" Value="True"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedItem, ElementName=WishlistDataGrid}" Value="{x:Null}">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                     </StackPanel>
 
                     <DataGrid Grid.Row="1"
+                              x:Name="WishlistDataGrid"
                               ItemsSource="{Binding WishlistRows}"
                               SelectedItem="{Binding SelectedWishlistRow, Mode=TwoWay}"
                               AutoGenerateColumns="False"
