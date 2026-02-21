@@ -355,7 +355,8 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditAuthorWindow(AppData.AuthorController, SelectedAuthor) { Owner = this };
+                var win = new EditAuthorWindow(AppData.AuthorController, AppData.BookController, SelectedAuthor);
+                win.Owner = this;
                 win.ShowDialog();
                 Update();
                 return;

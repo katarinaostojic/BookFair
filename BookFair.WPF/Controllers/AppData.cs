@@ -36,7 +36,7 @@ namespace BookFair.WPF.Controllers
             PurchaseDAO = new PurchaseDAO(VisitorDAO, BookDAO);
             VisitorBookDAO = new VisitorBookDAO();
 
-            AuthorController = new AuthorController(AuthorDAO, AddressDAO, AuthorBookDAO, PublisherDAO);
+            AuthorController = new AuthorController(AuthorDAO, AddressDAO, AuthorBookDAO, PublisherDAO, BookDAO);
             BookController = new BookController(BookDAO, AuthorDAO, PublisherDAO, AuthorBookDAO, VisitorBookDAO, PurchaseDAO);
             VisitorController = new VisitorController(VisitorDAO, AddressDAO, VisitorBookDAO, PurchaseDAO, BookDAO);
         }

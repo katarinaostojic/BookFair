@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Izmeni autora" Height="600" Width="550"
+        Title="Izmeni autora" Height="650" Width="600"
         WindowStartupLocation="CenterOwner">
 
     <Window.Resources>
@@ -21,84 +21,114 @@
     </Window.Resources>
 
     <Grid>
-        <Label Content="Prezime" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0"/>
-        <TextBox Text="{Binding Path=Author.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,10,10,0" Width="260" Height="30"/>
+        <TabControl Margin="10,10,10,60">
+            <TabItem Header="Informacije">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-        <Label Content="Ime" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0"/>
-        <TextBox Text="{Binding Path=Author.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,50,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="0" Content="Prezime" Margin="0,5"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Path=Author.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Datum rodjenja" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,90,0,0"/>
-        <DatePicker SelectedDate="{Binding Path=Author.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                    VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Margin="100,90,10,0" Width="260"/>
+                        <Label Grid.Row="1" Content="Ime" Margin="0,5"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Path=Author.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Ulica" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,130,0,0"/>
-        <TextBox Text="{Binding Path=Author.Street, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,130,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="2" Content="Datum rodjenja" Margin="0,5"/>
+                        <DatePicker Grid.Row="2" Grid.Column="1" SelectedDate="{Binding Path=Author.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,5"/>
 
-        <Label Content="Broj" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,170,0,0"/>
-        <TextBox Text="{Binding Path=Author.Number, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,170,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="3" Content="Ulica" Margin="0,5"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Path=Author.Street, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Grad" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,210,0,0"/>
-        <TextBox Text="{Binding Path=Author.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,210,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="4" Content="Broj" Margin="0,5"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Path=Author.Number, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Drzava" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,250,0,0"/>
-        <TextBox Text="{Binding Path=Author.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,250,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="5" Content="Grad" Margin="0,5"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Path=Author.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Kontakt telefon" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,290,0,0"/>
-        <TextBox Text="{Binding Path=Author.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,290,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="6" Content="Drzava" Margin="0,5"/>
+                        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Path=Author.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Email" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,330,0,0"/>
-        <TextBox Text="{Binding Path=Author.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,330,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="7" Content="Kontakt telefon" Margin="0,5"/>
+                        <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Path=Author.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Broj licne karte" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,370,0,0"/>
-        <TextBox Text="{Binding Path=Author.IdCardNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,370,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="8" Content="Email" Margin="0,5"/>
+                        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Path=Author.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <Label Content="Godine iskustva" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,410,0,0"/>
-        <TextBox Text="{Binding Path=Author.YearsOfExperience, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,410,10,0" Width="260" Height="30"/>
+                        <Label Grid.Row="9" Content="Broj licne karte" Margin="0,5"/>
+                        <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Path=Author.IdCardNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
 
-        <!-- Odustani LEVO -->
+                        <Label Grid.Row="10" Content="Godine iskustva" Margin="0,5"/>
+                        <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding Path=Author.YearsOfExperience, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Knjige">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                        <Button Content="Dodaj knjigu" Width="100" Height="30" Margin="0,0,10,0" Click="AddBookToAuthor_Click"/>
+                        <Button Content="Ukloni knjigu" Width="100" Height="30" Click="RemoveBookFromAuthor_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="AuthorBooksGrid" 
+                              Grid.Row="1"
+                              ItemsSource="{Binding AuthorBooks}"
+                              SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+                              AutoGenerateColumns="False" 
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Title}" Width="2*"/>
+                            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding ReleaseYear}" Width="*"/>
+                            <DataGridTextColumn Header="Žanr" Binding="{Binding Genre}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
         <Button Content="Odustani"
                 HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                Width="150" Height="40"
-                Margin="10,0,0,10"
+                Width="120" Height="35"
+                Margin="15,0,0,15"
                 Click="OdustaniButton_Click"/>
 
-        <!-- Potvrdi DESNO -->
         <Button Content="Potvrdi"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                Width="150" Height="40"
-                Margin="0,0,10,10"
+                Width="120" Height="35"
+                Margin="0,0,15,15"
                 IsEnabled="{Binding Author.IsValid}"
                 Click="PotvrdiButton_Click"/>
     </Grid>
