@@ -7,6 +7,7 @@ using System.Windows;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
+using BookFair.WPF.Views;
 
 namespace BookFair.WPF.Views
 {
@@ -91,8 +92,13 @@ namespace BookFair.WPF.Views
         private void ReloadWishlist()
         {
             WishlistRows.Clear();
-            foreach (var b in _visitorController.GetWishlistBooks(_visitorId))
-                WishlistRows.Add(new WishlistBookRowDTO(b));
+
+            var books = _visitorController.GetWishlistBooks(_visitorId);
+
+            foreach (var book in books)
+            {
+                WishlistRows.Add(new WishlistBookRowDTO(book));
+            }
         }
 
         private void ReloadPurchases()
@@ -142,6 +148,30 @@ namespace BookFair.WPF.Views
 
         private void PurchaseButton_Click(object sender, RoutedEventArgs e)
         {
+            if (SelectedWishlistRow == null)
+            {
+                MessageBox.Show("Izaberite knjigu sa liste želja.");
+                return;
+            }
+
+            var window = new AddPurchaseWindow(SelectedWishlistRow.ISBN, SelectedWishlistRow.Naziv)
+            {
+                Owner = this
+            };
+
+            if (window.ShowDialog() == true)
+            {
+                var dateOnly = DateOnly.FromDateTime(window.PurchaseDate!.Value);
+
+                _visitorController.AddPurchaseFromWishlist(
+                    _visitorId,
+                    SelectedWishlistRow.BookId,
+                    dateOnly,
+                    window.Rating!.Value);
+
+                ReloadWishlist();
+                ReloadPurchases();
+            }
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
