@@ -29,9 +29,18 @@ namespace BookFair.WPF
 
         private ICollectionView _authorsView;
         private ICollectionView _booksView;
+        private ICollectionView _visitorsView;
 
         private List<string> _authorQueryParts = new();
         private string _bookQuery = string.Empty;
+        private List<string> _visitorQueryParts = new();
+
+        private int _currentVisitorPage = 1;
+        private const int PageSize = 16;
+        private List<Visitor> _allFilteredVisitors = new();
+
+        private string _sortColumn = "LastName"; // Podrazumevana kolona za sortiranje
+        private ListSortDirection _sortDirection = ListSortDirection.Ascending;
 
         public MainWindow()
         {
@@ -63,6 +72,9 @@ namespace BookFair.WPF
 
             _booksView = CollectionViewSource.GetDefaultView(Books);
             _booksView.Filter = BookFilter;
+
+            _visitorsView = CollectionViewSource.GetDefaultView(Visitors);
+            //_visitorsView.Filter = VisitorFilter;
 
             _selectedTabHeader = (MainTabs.SelectedItem as TabItem)?.Header?.ToString() ?? "Posetioci";
 
@@ -134,8 +146,58 @@ namespace BookFair.WPF
                 Books.Add(b);
             }
 
+            // za posetioca
+            var visitorsFromDb = AppData.VisitorController.GetAllVisitors();
+
+            // 1. Filtriranje
+            var filtered = visitorsFromDb.Where(v => {
+                if (_visitorQueryParts.Count == 0) return true;
+                if (_visitorQueryParts.Count == 1)
+                    return ContainsCI(v.LastName, _visitorQueryParts[0]);
+                if (_visitorQueryParts.Count == 2)
+                    return ContainsCI(v.LastName, _visitorQueryParts[0]) &&
+                           ContainsCI(v.FirstName, _visitorQueryParts[1]);
+
+                return ContainsCI(v.MembershipNumberCard, _visitorQueryParts[0]) &&
+                       ContainsCI(v.FirstName, _visitorQueryParts[1]) &&
+                       ContainsCI(v.LastName, _visitorQueryParts[2]);
+            });
+
+            // 2. Sortiranje (na osnovu selektovane kolone u tabeli)
+            if (_sortDirection == ListSortDirection.Ascending)
+            {
+                filtered = _sortColumn switch
+                {
+                    "FirstName" => filtered.OrderBy(v => v.FirstName),
+                    "LastName" => filtered.OrderBy(v => v.LastName),
+                    "VisitorStatus" => filtered.OrderBy(v => v.VisitorStatus), // R pre V
+                    "Address" => filtered.OrderBy(v => $"{v.Address.City} {v.Address.Street} {v.Address.Number}"), // Leksikografski
+                    "MembershipNumberCard" => filtered.OrderBy(v => v.MembershipNumberCard).ThenBy(v => v.CurrentYearOfMembership), // Ako je broj isti, gleda godinu
+                    _ => filtered.OrderBy(v => v.LastName)
+                };
+            }
+            else
+            {
+                filtered = _sortColumn switch
+                {
+                    "FirstName" => filtered.OrderByDescending(v => v.FirstName),
+                    "LastName" => filtered.OrderByDescending(v => v.LastName),
+                    "VisitorStatus" => filtered.OrderByDescending(v => v.VisitorStatus),
+                    "Address" => filtered.OrderByDescending(v => $"{v.Address.City} {v.Address.Street} {v.Address.Number}"),
+                    "MembershipNumberCard" => filtered.OrderByDescending(v => v.MembershipNumberCard).ThenByDescending(v => v.CurrentYearOfMembership),
+                    _ => filtered.OrderByDescending(v => v.LastName)
+                };
+            }
+
+            _allFilteredVisitors = filtered.ToList();
+
+            // 3. Paginacija (Prikazivanje samo 16 entiteta za trenutnu stranu)
             Visitors.Clear();
-            foreach (var v in AppData.VisitorController.GetAllVisitors())
+            var pageItems = _allFilteredVisitors
+                            .Skip((_currentVisitorPage - 1) * PageSize)
+                            .Take(PageSize);
+
+            foreach (var v in pageItems)
             {
                 Visitors.Add(v);
             }
@@ -241,6 +303,56 @@ namespace BookFair.WPF
             }
 
             //Nenade ovde radis posetioce
+            if (_selectedTabHeader == "Posetioci")
+            {
+                _currentVisitorPage = 1;
+                _visitorQueryParts = ParseCommaQuery(q, maxParts: 3);
+                Update();
+                return;
+            }
+        }
+
+        private void PrevPage_Click(object sender, RoutedEventArgs e)
+        {
+            if (_currentVisitorPage > 1)
+            {
+                _currentVisitorPage--;
+                Update();
+                PageNumberText.Text = $"Strana {_currentVisitorPage}";
+            }
+        }
+
+        private void NextPage_Click(object sender, RoutedEventArgs e)
+        {
+            // Proveravamo da li postoji sledeća stranica
+            if (_currentVisitorPage * PageSize < _allFilteredVisitors.Count)
+            {
+                _currentVisitorPage++;
+                Update();
+                PageNumberText.Text = $"Strana {_currentVisitorPage}";
+            }
+        }
+
+        private void VisitorsGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            // 1. Isključujemo automatsko sortiranje jer mi to radimo ručno nad celom listom (zbog paginacije)
+            e.Handled = true;
+
+            // 2. Uzimamo ime kolone (SortMemberPath mora da se poklapa sa imenom property-ja u modelu)
+            _sortColumn = e.Column.SortMemberPath;
+
+            // 3. Menjamo smer (ako je bilo Asc, ide Desc i obrnuto)
+            _sortDirection = (e.Column.SortDirection == ListSortDirection.Ascending)
+                             ? ListSortDirection.Descending
+                             : ListSortDirection.Ascending;
+
+            // 4. Postavljamo vizuelnu strelicu u zaglavlju
+            e.Column.SortDirection = _sortDirection;
+
+            // 5. Resetujemo na prvu stranu i osvežavamo prikaz
+            _currentVisitorPage = 1;
+            PageNumberText.Text = "Strana 1";
+            Update();
         }
 
         private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 0;
@@ -347,6 +459,28 @@ namespace BookFair.WPF
             if (string.IsNullOrWhiteSpace(_bookQuery)) return true;
 
             return ContainsCI(b.Title, _bookQuery) || ContainsCI(b.ISBN, _bookQuery);
+        }
+
+        private bool VisitorFilter(object item)
+        {
+            if (item is not Visitor v) return false;
+
+            // Nema upita => prikaži sve
+            if (_visitorQueryParts.Count == 0) return true;
+
+            // Pravilo: Jedna reč -> samo prezime (prezime sadrži reč)
+            if (_visitorQueryParts.Count == 1)
+                return ContainsCI(v.LastName, _visitorQueryParts[0]);
+
+            // Pravilo: Dve reči -> prezime sadrži prvu, ime sadrži drugu
+            if (_visitorQueryParts.Count == 2)
+                return ContainsCI(v.LastName, _visitorQueryParts[0]) &&
+                       ContainsCI(v.FirstName, _visitorQueryParts[1]);
+
+            // Pravilo: Tri reči -> 1. broj karte, 2. ime, 3. prezime
+            return ContainsCI(v.MembershipNumberCard, _visitorQueryParts[0]) &&
+                   ContainsCI(v.FirstName, _visitorQueryParts[1]) &&
+                   ContainsCI(v.LastName, _visitorQueryParts[2]);
         }
 
         private static List<string> ParseCommaQuery(string q, int maxParts)

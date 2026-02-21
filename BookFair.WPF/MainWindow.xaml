@@ -108,46 +108,78 @@
                     Margin="10">
 
             <TabItem Header="Posetioci">
-                <DataGrid x:Name="VisitorsGrid"
-              ItemsSource="{Binding Visitors}"
-              SelectedItem="{Binding SelectedVisitor, Mode=TwoWay}"
-              AutoGenerateColumns="False"
-              IsReadOnly="True"
-              Margin="6">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding MembershipNumberCard}" Width="*"/>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
-                        <DataGridTemplateColumn Header="Adresa" Width="2*">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock VerticalAlignment="Center" Margin="4,0">
-                            <Run Text="{Binding Address.Street}"/>
-                            <Run Text=" "/>
-                            <Run Text="{Binding Address.Number}"/>
-                            <Run Text=", "/>
-                            <Run Text="{Binding Address.City}"/>
-                                    </TextBlock>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTemplateColumn Header="Status" Width="*">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock x:Name="StatusText" Text="Redovan" VerticalAlignment="Center"/>
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding VisitorStatus}" Value="V">
-                                            <Setter TargetName="StatusText" Property="Text" Value="VIP"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding VisitorStatus}" Value="R">
-                                            <Setter TargetName="StatusText" Property="Text" Value="Redovan"/>
-                                        </DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="VisitorsGrid"
+                  Grid.Row="0"               
+                  ItemsSource="{Binding Visitors}"
+                  SelectedItem="{Binding SelectedVisitor, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Margin="6" 
+                  Sorting="VisitorsGrid_Sorting">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Broj članske karte" 
+                                    Binding="{Binding MembershipNumberCard}" 
+                                    SortMemberPath="MembershipNumberCard" 
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Ime" 
+                                    Binding="{Binding FirstName}" 
+                                    SortMemberPath="FirstName" 
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Prezime" 
+                                    Binding="{Binding LastName}" 
+                                    SortMemberPath="LastName" 
+                                    Width="*"/>
+
+                            <DataGridTemplateColumn Header="Adresa" 
+                                        SortMemberPath="Address.City" 
+                                        Width="2*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock VerticalAlignment="Center" Margin="4,0">
+                                <Run Text="{Binding Address.Street}"/>
+                                <Run Text=" "/>
+                                <Run Text="{Binding Address.Number}"/>
+                                <Run Text=", "/>
+                                <Run Text="{Binding Address.City}"/>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Status" 
+                                        SortMemberPath="VisitorStatus" 
+                                        Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="StatusText" Text="Redovan" VerticalAlignment="Center"/>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding VisitorStatus}" Value="V">
+                                                <Setter TargetName="StatusText" Property="Text" Value="VIP"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding VisitorStatus}" Value="R">
+                                                <Setter TargetName="StatusText" Property="Text" Value="Redovan"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
+                        <Button Content="Prethodna" Click="PrevPage_Click" Width="100" Height="25" Margin="5"/>
+                        <TextBlock x:Name="PageNumberText" Text="Strana 1" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
+                        <Button Content="Sledeća" Click="NextPage_Click" Width="100" Height="25" Margin="5"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
 
             <TabItem Header="Autori">
