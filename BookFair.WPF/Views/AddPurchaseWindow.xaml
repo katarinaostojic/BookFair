@@ -5,7 +5,8 @@
         Height="270"
         Width="430"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <Grid Margin="18">
         <Grid.RowDefinitions>
@@ -24,14 +25,14 @@
         <!-- ISBN -->
         <TextBlock Grid.Row="0" Grid.Column="0" Text="ISBN *" VerticalAlignment="Center" Margin="0,0,10,10"/>
         <TextBox   Grid.Row="0" Grid.Column="1"
-                   Text="{Binding ISBN}"
+                   Text="{Binding ISBN, Mode=OneWay}"
                    IsReadOnly="True"
                    Margin="0,0,0,10"/>
 
         <!-- Naziv -->
         <TextBlock Grid.Row="1" Grid.Column="0" Text="Naziv *" VerticalAlignment="Center" Margin="0,0,10,10"/>
         <TextBox   Grid.Row="1" Grid.Column="1"
-                   Text="{Binding Naziv}"
+                   Text="{Binding Naziv, Mode=OneWay}"
                    IsReadOnly="True"
                    Margin="0,0,0,10"/>
 
@@ -39,16 +40,17 @@
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Ocena *" VerticalAlignment="Center" Margin="0,0,10,10"/>
         <ComboBox  Grid.Row="2" Grid.Column="1"
                    ItemsSource="{Binding Ratings}"
-                   SelectedItem="{Binding Rating}"
+                   SelectedItem="{Binding Rating, UpdateSourceTrigger=PropertyChanged}"
                    Margin="0,0,0,10"/>
 
-        <!-- Datum kupovine -->
+        <!-- Datum kupovine, default je danas -->
         <TextBlock Grid.Row="3" Grid.Column="0" Text="Datum kupovine *" VerticalAlignment="Center" Margin="0,0,10,10"/>
         <DatePicker Grid.Row="3" Grid.Column="1"
-                    SelectedDate="{Binding PurchaseDate}"
+                    SelectedDate="{Binding PurchaseDate, UpdateSourceTrigger=PropertyChanged}"
+                    DisplayDateEnd="{x:Static sys:DateTime.Today}"
                     Margin="0,0,0,10"/>
 
-        <!-- Dugmad -->
+        <!-- Dugmici -->
         <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
@@ -61,7 +63,8 @@
             <Button Content="Potvrdi"
                     Width="95"
                     IsDefault="True"
-                    Click="Confirm_Click"/>
+                    Click="Confirm_Click"
+                    IsEnabled="{Binding IsFormValid}"/>
         </StackPanel>
     </Grid>
 </Window>

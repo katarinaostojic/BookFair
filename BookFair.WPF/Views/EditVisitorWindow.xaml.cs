@@ -133,13 +133,12 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            var result = MessageBox.Show(
-                "Da li ste sigurni da želite da uklonite knjigu sa liste želja?",
-                "Potvrda",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Question);
+            var confirm = new ConfirmRemoveWishlistWindow
+            {
+                Owner = this
+            };
 
-            if (result == MessageBoxResult.Yes)
+            if (confirm.ShowDialog() == true)
             {
                 _visitorController.RemoveBookFromWishlist(_visitorId, SelectedWishlistRow.BookId);
                 ReloadWishlist();
