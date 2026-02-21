@@ -29,6 +29,9 @@ namespace BookFair.WPF
         public ObservableCollection<Visitor> Visitors { get; set; }
         public Visitor SelectedVisitor { get; set; }
 
+        public ObservableCollection<Publisher> Publishers { get; set; }
+        public Publisher SelectedPublisher { get; set; }
+
         private string _selectedTabHeader;
 
         private ICollectionView _authorsView;
@@ -74,6 +77,7 @@ namespace BookFair.WPF
             Authors = new ObservableCollection<Author>();
             Books = new ObservableCollection<Book>();
             Visitors = new ObservableCollection<Visitor>();
+            Publishers = new ObservableCollection<Publisher>();
 
             _authorsView = CollectionViewSource.GetDefaultView(Authors);
             _authorsView.Filter = AuthorFilter;
@@ -152,6 +156,11 @@ namespace BookFair.WPF
 
             // VISITORS
             var visitorsFromDb = AppData.VisitorController.GetAllVisitors();
+
+            // PUBLISHERS
+            Publishers.Clear();
+            foreach (var p in AppData.BookController.GetAllPublishers())
+                Publishers.Add(p);
 
             // 1) filtriranje
             var filtered = visitorsFromDb.Where(v =>
@@ -548,7 +557,7 @@ namespace BookFair.WPF
 
         private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Tab Izdavači jos nije dodat.");
+            MainTabs.SelectedIndex = 3;
         }
 
         // Autor knjiga filteri
@@ -608,6 +617,23 @@ namespace BookFair.WPF
                 Owner = this
             };
             win.ShowDialog();
+        }
+
+        private void OpenPublisherBooks_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedPublisher == null)
+            {
+                MessageBox.Show("Morate selektovati izdavača.");
+                return;
+            }
+
+            var win = new PublisherBooksWindow(AppData.BookController, SelectedPublisher) { Owner = this };
+            win.ShowDialog();
+        }
+
+        private void OpenPublisherAuthors_Click(object sender, RoutedEventArgs e)
+        {
+           
         }
     }
 }
