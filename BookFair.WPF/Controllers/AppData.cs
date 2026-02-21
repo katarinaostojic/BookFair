@@ -13,7 +13,7 @@ namespace BookFair.WPF.Controllers
         private BookDAO BookDAO { get; }
         private VisitorDAO VisitorDAO { get; }
         private PurchaseDAO PurchaseDAO { get; }
-        private VisitorBookDAO VisitorBookDAO { get; }
+        public VisitorBookDAO VisitorBookDAO { get; }
 
         // View koristi
         public AuthorController AuthorController { get; }
