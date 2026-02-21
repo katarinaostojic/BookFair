@@ -2,6 +2,9 @@
 using BookFair.Core.Models;
 using BookFair.Core.Observer;
 using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace BookFair.Core.Controllers
 {
@@ -110,6 +113,21 @@ namespace BookFair.Core.Controllers
             // 3. OBAVEZNO: Pozivamo ažuriranje ocene posetioca (kao što imaš u AddPurchase)
             // Bez ovoga, prosečna ocena u glavnoj tabeli se ne bi promenila nakon poništavanja
             _visitorDAO.UpdateSingleVisitorScore(visitorId, _purchaseDAO.getAllPurchases());
+        }
+
+        // posetilac autori
+        public List<Author> GetWishlistAuthors(int visitorId)
+        {
+            var wishlistBooks = GetWishlistBooks(visitorId);
+
+            // jedinstveni autori (isti autor može imati više knjiga u listi želja)
+            return wishlistBooks
+                .SelectMany(b => b.Authors ?? new List<Author>())
+                .GroupBy(a => a.Id)
+                .Select(g => g.First())
+                .OrderBy(a => a.LastName)
+                .ThenBy(a => a.FirstName)
+                .ToList();
         }
     }
 }
