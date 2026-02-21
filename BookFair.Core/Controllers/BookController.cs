@@ -13,13 +13,18 @@ namespace BookFair.Core.Controllers
         private readonly AuthorDAO _authorDAO;
         private readonly PublisherDAO _publisherDAO;
         private readonly AuthorBookDAO _authorBookDAO;
+        private readonly PurchaseDAO _purchaseDAO;
+        private readonly VisitorBookDAO _visitorBookDAO;
 
-        public BookController(BookDAO bookDAO, AuthorDAO authorDAO, PublisherDAO publisherDAO, AuthorBookDAO authorBookDAO)
+        public BookController(BookDAO bookDAO, AuthorDAO authorDAO, PublisherDAO publisherDAO, AuthorBookDAO authorBookDAO,
+                              VisitorBookDAO visitorBookDAO, PurchaseDAO purchaseDAO)
         {
             _bookDAO = bookDAO;
             _authorDAO = authorDAO;
             _publisherDAO = publisherDAO;
             _authorBookDAO = authorBookDAO;
+            _visitorBookDAO = visitorBookDAO;
+            _purchaseDAO = purchaseDAO;
         }
 
         public void Subscribe(IObserver observer) => _bookDAO.Subscribe(observer);
@@ -62,8 +67,22 @@ namespace BookFair.Core.Controllers
 
         public void DeleteBook(int bookId)
         {
+            // 1) Kupovine = istorija -> NE sme da se briše knjiga
+            if (_purchaseDAO.ExistsByBookId(bookId))
+                throw new InvalidOperationException(
+                    "Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu.");
+
+            // 2) Wishlist veza može kaskadno da se očisti (nije istorija)
+            if (_visitorBookDAO.ExistsByBookId(bookId))
+            {
+                _visitorBookDAO.RemoveByBookId(bookId);
+
+            }
+
+            // 3) Autor–knjiga relacija: kaskadno brisanje veze
             _authorBookDAO.RemoveByBookId(bookId);
 
+            // brisanje
             _bookDAO.RemoveBook(bookId);
         }
 

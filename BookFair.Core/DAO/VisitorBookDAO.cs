@@ -75,6 +75,11 @@ namespace BookFair.Core.DAO
             return _visitorBooks.Any(vb => vb.VisitorId == visitorId && vb.BookId == bookId);
         }
 
+        public bool ExistsByBookId(int bookId)
+        {
+            return _visitorBooks.Any(vb => vb.BookId == bookId);
+        }
+
         public List<VisitorBook> GetAll()
         {
             return _visitorBooks;
