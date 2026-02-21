@@ -14,6 +14,7 @@ namespace BookFair.WPF.Views
     {
         public VisitorDTO Visitor { get; set; }
 
+        //Kupljene
         public ObservableCollection<PurchaseRowDTO> PurchasedRows { get; } = new();
 
         private PurchaseRowDTO _selectedPurchaseRow;
@@ -58,6 +59,16 @@ namespace BookFair.WPF.Views
             }
         }
 
+        // Želje
+        public ObservableCollection<WishlistBookRowDTO> WishlistRows { get; } = new();
+
+        private WishlistBookRowDTO _selectedWishlistRow;
+        public WishlistBookRowDTO SelectedWishlistRow
+        {
+            get => _selectedWishlistRow;
+            set { if (_selectedWishlistRow != value) { _selectedWishlistRow = value; OnPropertyChanged(); } }
+        }
+
         private readonly VisitorController _visitorController;
         private readonly int _visitorId;
         private readonly int _addressId;
@@ -73,7 +84,15 @@ namespace BookFair.WPF.Views
 
             Visitor = new VisitorDTO(selectedVisitor);
 
+            ReloadWishlist();
             ReloadPurchases();
+        }
+
+        private void ReloadWishlist()
+        {
+            WishlistRows.Clear();
+            foreach (var b in _visitorController.GetWishlistBooks(_visitorId))
+                WishlistRows.Add(new WishlistBookRowDTO(b));
         }
 
         private void ReloadPurchases()
@@ -98,6 +117,14 @@ namespace BookFair.WPF.Views
 
             AverageRatingText = $"Prosečna ocena: {avg:0.0}";
             TotalSpentText = $"Potrošeno: {spent:0} RSD";
+        }
+
+        private void RemoveWishButton_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void PurchaseButton_Click(object sender, RoutedEventArgs e)
+        {
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)

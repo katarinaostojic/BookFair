@@ -160,6 +160,38 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
+
+            <!-- Želje -->
+            <TabItem Header="Želje">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Dodaj" Width="120" Height="32" Margin="0,0,10,0" IsEnabled="False"/>
+                        <Button Content="Obriši" Width="120" Height="32" Margin="0,0,10,0" Click="RemoveWishButton_Click"/>
+                        <Button Content="Kupovina" Width="120" Height="32" Click="PurchaseButton_Click"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding WishlistRows}"
+                              SelectedItem="{Binding SelectedWishlistRow, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="140"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
+                            <DataGridTextColumn Header="Autor" Binding="{Binding Autor}" Width="180"/>
+                            <DataGridTextColumn Header="Izdavač" Binding="{Binding Izdavac}" Width="160"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
         </TabControl>
     </Grid>
 </Window>
