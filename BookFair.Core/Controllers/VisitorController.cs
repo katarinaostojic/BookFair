@@ -9,11 +9,19 @@ namespace BookFair.Core.Controllers
     {
         private readonly VisitorDAO _visitorDAO;
         private readonly AddressDAO _addressDAO;
+        private readonly VisitorBookDAO _visitorBookDAO;
+        private readonly PurchaseDAO _purchaseDAO;
+        private readonly BookDAO _bookDAO;
 
-        public VisitorController(VisitorDAO visitorDAO, AddressDAO addressDAO)
+
+        public VisitorController(VisitorDAO visitorDAO, AddressDAO addressDAO, VisitorBookDAO visitorBookDAO,
+                                 PurchaseDAO purchaseDAO, BookDAO bookDAO)
         {
             _visitorDAO = visitorDAO;
             _addressDAO = addressDAO;
+            _visitorBookDAO = visitorBookDAO;
+            _purchaseDAO = purchaseDAO;
+            _bookDAO = bookDAO;
         }
 
         public void Subscribe(IObserver observer) => _visitorDAO.Subscribe(observer);

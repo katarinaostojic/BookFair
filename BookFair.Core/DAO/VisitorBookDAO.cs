@@ -63,6 +63,18 @@ namespace BookFair.Core.DAO
             _storage.Save(_visitorBooks);
         }
 
+        // Uklanja jednu konkretnu vezu posetilac-knjiga (za brisanje sa liste želja)
+        public void RemoveWishlist(int visitorId, int bookId)
+        {
+            _visitorBooks.RemoveAll(vb => vb.VisitorId == visitorId && vb.BookId == bookId);
+            _storage.Save(_visitorBooks);
+        }
+
+        public bool ExistsWishlist(int visitorId, int bookId)
+        {
+            return _visitorBooks.Any(vb => vb.VisitorId == visitorId && vb.BookId == bookId);
+        }
+
         public List<VisitorBook> GetAll()
         {
             return _visitorBooks;
