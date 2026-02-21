@@ -3,6 +3,10 @@ using System.Windows;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
+using System.Collections.ObjectModel; 
+using System.Collections.Generic;
+using System.Linq;
+using BookFair.WPF.Views;
 
 namespace BookFair.WPF.Views
 {
@@ -10,23 +14,77 @@ namespace BookFair.WPF.Views
     {
         public AuthorDTO Author { get; set; }
 
+        public ObservableCollection<Book> AuthorBooks { get; set; }
+        public Book SelectedBook { get; set; }
+
         private readonly AuthorController _authorController;
+        private readonly BookController _bookController;
         private readonly int _authorId;
         private readonly int _addressId;
 
-        public EditAuthorWindow(AuthorController authorController, Author selectedAuthor)
+        public EditAuthorWindow(AuthorController authorController, BookController bookController, Author selectedAuthor)
         {
             InitializeComponent();
             DataContext = this;
 
             _authorController = authorController;
+            _bookController = bookController;
 
             _authorId = selectedAuthor.Id;
             _addressId = selectedAuthor.AddressId;
 
             Author = new AuthorDTO(selectedAuthor);
+
+            var books = selectedAuthor.Books ?? new List<Book>();
+            AuthorBooks = new ObservableCollection<Book>(books);
         }
 
+        private void AddBookToAuthor_Click(object sender, RoutedEventArgs e)
+        {
+            var allBooks = _bookController.GetAllBooks(); 
+
+            // 2. Mapiramo ih u BookSelectDTO i filtriramo one koje autor već nema
+            var booksToSelect = allBooks
+                .Where(b => !AuthorBooks.Any(ab => ab.ISBN == b.ISBN))
+                .Select(b => new BookSelectDTO(b)) // Tvoj DTO koji si ranije napravio
+                .ToList();
+
+            // 3. Otvaramo generički prozor za selekciju (ako ga imaš) 
+            // ili prosleđujemo ovu listu u prozor koji smo ranije pominjali
+            var selectDialog = new BookSelectionWindow(booksToSelect); // Koristiš postojeći Selection prozor
+            selectDialog.Owner = this;
+
+            if (selectDialog.ShowDialog() == true)
+            {
+                // 4. Uzimamo samo one gde je referent štiklirao IsSelected
+                var selectedBooks = booksToSelect
+                    .Where(dto => dto.IsSelected)
+                    .Select(dto => dto.Book) // Pretpostavka da DTO čuva referencu na Book
+                    .ToList();
+
+                foreach (var book in selectedBooks)
+                {
+                    AuthorBooks.Add(book);
+                }
+            }
+        }
+
+        private void RemoveBookFromAuthor_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedBook == null)
+            {
+                MessageBox.Show("Morate selektovati knjigu iz tabele da biste je uklonili.");
+                return;
+            }
+
+            var result = MessageBox.Show($"Da li ste sigurni da želite da uklonite knjigu '{SelectedBook.Title}'?",
+                                         "Potvrda uklanjanja", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                AuthorBooks.Remove(SelectedBook);
+            }
+        }
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
         {
             if (!Author.IsValid)
@@ -44,7 +102,10 @@ namespace BookFair.WPF.Views
                 updatedAuthor.Id = _authorId;
                 updatedAuthor.AddressId = _addressId;
 
+                updatedAuthor.Books = new List<Book>(AuthorBooks);
+
                 _authorController.UpdateAuthor(updatedAuthor, updatedAddress);
+                DialogResult = true;
                 Close();
             }
             catch (Exception ex)
@@ -55,6 +116,7 @@ namespace BookFair.WPF.Views
 
         private void OdustaniButton_Click(object sender, RoutedEventArgs e)
         {
+            DialogResult = false;
             Close();
         }
     }
