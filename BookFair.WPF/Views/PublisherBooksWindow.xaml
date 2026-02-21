@@ -7,6 +7,7 @@
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -16,8 +17,35 @@
             <TextBlock x:Name="PublisherInfoText" FontSize="12" Opacity="0.8" Margin="0,2,0,0"/>
         </StackPanel>
 
-        <DataGrid Grid.Row="1"
-                  ItemsSource="{Binding Books}"
+        <!-- SEARCH BAR -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchBox"
+                     Grid.Column="0"
+                     Margin="0,0,8,0"
+                     VerticalAlignment="Center"
+                     ToolTip="Pretraga knjiga (deo naslova ili ISBN)"/>
+
+            <Button Grid.Column="1"
+                    Content="Pretraži"
+                    Width="100"
+                    Margin="0,0,8,0"
+                    Click="Search_Click"/>
+
+            <Button Grid.Column="2"
+                    Content="Reset"
+                    Width="80"
+                    HorizontalAlignment="Right"
+                    Click="Reset_Click"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding BooksView}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   Margin="0,0,0,10">
@@ -31,7 +59,7 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="Zatvori" Width="100" Click="Close_Click"/>
         </StackPanel>
     </Grid>

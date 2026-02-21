@@ -9,6 +9,33 @@
         WindowStartupLocation="Manual"
         Loaded="Window_Loaded">
 
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Ctrl" Command="{x:Static local:MainWindow.AddCmd}" />
+        <KeyBinding Key="E" Modifiers="Ctrl" Command="{x:Static local:MainWindow.EditCmd}" />
+        <KeyBinding Key="D" Modifiers="Ctrl" Command="{x:Static local:MainWindow.DeleteCmd}" />
+        <KeyBinding Key="L" Modifiers="Ctrl" Command="{x:Static local:MainWindow.FocusSearchCmd}" />
+        <KeyBinding Key="C" Modifiers="Ctrl" Command="{x:Static local:MainWindow.CloseCmd}" />
+    </Window.InputBindings>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static local:MainWindow.AddCmd}"
+                    Executed="AddCmd_Executed"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.EditCmd}"
+                    Executed="EditCmd_Executed"
+                    CanExecute="EditCmd_CanExecute"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.DeleteCmd}"
+                    Executed="DeleteCmd_Executed"
+                    CanExecute="DeleteCmd_CanExecute"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.FocusSearchCmd}"
+                    Executed="FocusSearchCmd_Executed"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.CloseCmd}"
+                    Executed="CloseCmd_Executed"/>
+    </Window.CommandBindings>
+
     <DockPanel>
 
         <!-- MENU -->
@@ -30,7 +57,7 @@
                     <MenuItem x:Name="OpenPosetioci" Header="Posetioci" Click="OpenPosetioci_Click" IsCheckable="True"/>
                     <MenuItem x:Name="OpenKnjige" Header="Knjige" Click="OpenKnjige_Click" IsCheckable="True"/>
                     <MenuItem x:Name="OpenAutori" Header="Autori" Click="OpenAutori_Click" IsCheckable="True"/>
-                    <MenuItem x:Name="OpenIzdavaci" Header="Izdavači" Click="OpenIzdavaci_Click" IsCheckable="True"/>
+                    <MenuItem x:Name="OpenIzdavaci" Header="Izdavači" Click="OpenIzdavaci_Click"/>
                 </MenuItem>
 
 
@@ -252,53 +279,6 @@
                         <TextBlock x:Name="BooksPageLbl" Text="1/1 stranica" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
                         <Button x:Name="BooksNextBtn" Content="Sledeća" Click="BooksNext_Click" Width="100" Height="25" Margin="5"/>
                     </StackPanel>
-                </Grid>
-            </TabItem>
-
-            <TabItem Header="Izdavači">
-                <Grid Margin="6">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <!-- Akcije nad izabranim izdavačem -->
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
-                        <Button Content="Knjige izdavača"
-                    Width="140"
-                    Height="25"
-                    Margin="0,0,8,0"
-                    Click="OpenPublisherBooks_Click"/>
-                        <Button Content="Autori izdavača"
-                    Width="140"
-                    Height="25"
-                    Click="OpenPublisherAuthors_Click"/>
-                    </StackPanel>
-
-                    <DataGrid x:Name="PublishersGrid"
-                  Grid.Row="1"
-                  ItemsSource="{Binding Publishers}"
-                  SelectedItem="{Binding SelectedPublisher, Mode=TwoWay}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  Margin="0">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Naziv" Binding="{Binding PublisherName}" Width="2*"/>
-                            <DataGridTemplateColumn Header="Šef izdavača" Width="2*">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock VerticalAlignment="Center" Margin="4,0">
-                                <Run Text="{Binding HeadOfPublisher.FirstName}"/>
-                                <Run Text=" "/>
-                                <Run Text="{Binding HeadOfPublisher.LastName}"/>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Broj knjiga" Binding="{Binding Books.Count}" Width="*"/>
-                            <DataGridTextColumn Header="Broj autora" Binding="{Binding Authors.Count}" Width="*"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
                 </Grid>
             </TabItem>
 

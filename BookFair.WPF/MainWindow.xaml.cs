@@ -10,6 +10,7 @@ using System.Windows.Threading;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows.Input;
 using System.Windows.Data;
 
 namespace BookFair.WPF
@@ -28,9 +29,6 @@ namespace BookFair.WPF
 
         public ObservableCollection<Visitor> Visitors { get; set; }
         public Visitor SelectedVisitor { get; set; }
-
-        public ObservableCollection<Publisher> Publishers { get; set; }
-        public Publisher SelectedPublisher { get; set; }
 
         private string _selectedTabHeader;
 
@@ -59,9 +57,54 @@ namespace BookFair.WPF
         private int _booksPageIndex = 0;
         private int _booksTotalPages = 1;
 
+        // Akceleratori (RoutedCommands)
+        public static readonly RoutedUICommand AddCmd =
+            new RoutedUICommand("Add", "AddCmd", typeof(MainWindow));
+
+        public static readonly RoutedUICommand EditCmd =
+            new RoutedUICommand("Edit", "EditCmd", typeof(MainWindow));
+
+        public static readonly RoutedUICommand DeleteCmd =
+            new RoutedUICommand("Delete", "DeleteCmd", typeof(MainWindow));
+
+        public static readonly RoutedUICommand FocusSearchCmd =
+            new RoutedUICommand("FocusSearch", "FocusSearchCmd", typeof(MainWindow));
+
+        public static readonly RoutedUICommand CloseCmd =
+            new RoutedUICommand("Close", "CloseCmd", typeof(MainWindow));
+
+        private void AddCmd_Executed(object sender, ExecutedRoutedEventArgs e) => AddButton_Click(null, null);
+        private void EditCmd_Executed(object sender, ExecutedRoutedEventArgs e) => EditButton_Click(null, null);
+        private void DeleteCmd_Executed(object sender, ExecutedRoutedEventArgs e) => DeleteButton_Click(null, null);
+
+        private void FocusSearchCmd_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+        }
+
+        private void CloseCmd_Executed(object sender, ExecutedRoutedEventArgs e) => Close_Click(null, null);
+
+        private void EditCmd_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute =
+                (_selectedTabHeader == "Posetioci" && SelectedVisitor != null) ||
+                (_selectedTabHeader == "Autori" && SelectedAuthor != null) ||
+                (_selectedTabHeader == "Knjige" && SelectedBook != null);
+        }
+
+        private void DeleteCmd_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute =
+                (_selectedTabHeader == "Posetioci" && SelectedVisitor != null) ||
+                (_selectedTabHeader == "Autori" && SelectedAuthor != null) ||
+                (_selectedTabHeader == "Knjige" && SelectedBook != null);
+        }
+
         public MainWindow()
         {
             InitializeComponent();
+
             DataContext = this;
 
             // sat u status baru
@@ -77,7 +120,6 @@ namespace BookFair.WPF
             Authors = new ObservableCollection<Author>();
             Books = new ObservableCollection<Book>();
             Visitors = new ObservableCollection<Visitor>();
-            Publishers = new ObservableCollection<Publisher>();
 
             _authorsView = CollectionViewSource.GetDefaultView(Authors);
             _authorsView.Filter = AuthorFilter;
@@ -127,10 +169,10 @@ namespace BookFair.WPF
 
         private void UpdateOpenMenuState()
         {
+            // Ovi su checkable
             OpenPosetioci.IsChecked = false;
             OpenKnjige.IsChecked = false;
             OpenAutori.IsChecked = false;
-            OpenIzdavaci.IsChecked = false;
 
             if (MainTabs?.SelectedItem is not TabItem tab) return;
 
@@ -139,7 +181,6 @@ namespace BookFair.WPF
             if (header == "Posetioci") OpenPosetioci.IsChecked = true;
             else if (header == "Knjige") OpenKnjige.IsChecked = true;
             else if (header == "Autori") OpenAutori.IsChecked = true;
-            else if (header == "Izdavači") OpenIzdavaci.IsChecked = true;
         }
 
         public void Update()
@@ -156,11 +197,6 @@ namespace BookFair.WPF
 
             // VISITORS
             var visitorsFromDb = AppData.VisitorController.GetAllVisitors();
-
-            // PUBLISHERS
-            Publishers.Clear();
-            foreach (var p in AppData.BookController.GetAllPublishers())
-                Publishers.Add(p);
 
             // 1) filtriranje
             var filtered = visitorsFromDb.Where(v =>
@@ -224,7 +260,7 @@ namespace BookFair.WPF
             UpdateVisitorsPageLabel();
         }
 
-        // AUTHORS
+        // AUTHORS paging
         private void RefreshAuthorsPaging(bool resetToFirstPage)
         {
             if (resetToFirstPage) _authorsPageIndex = 0;
@@ -248,7 +284,7 @@ namespace BookFair.WPF
             AuthorsNextBtn.IsEnabled = _authorsPageIndex < _authorsTotalPages - 1;
         }
 
-        // BOOKS
+        // BOOKS paging
         private void RefreshBooksPaging(bool resetToFirstPage)
         {
             if (resetToFirstPage) _booksPageIndex = 0;
@@ -272,7 +308,7 @@ namespace BookFair.WPF
             BooksNextBtn.IsEnabled = _booksPageIndex < _booksTotalPages - 1;
         }
 
-        //visitor
+        // VISITORS paging
         private void UpdateVisitorsPageLabel()
         {
             int totalPages = Math.Max(1, (int)Math.Ceiling(_allFilteredVisitors.Count / (double)PageSize));
@@ -456,7 +492,7 @@ namespace BookFair.WPF
             }
         }
 
-        // Visitor dugmici
+        // Visitor paginacija dugmici
         private void PrevPage_Click(object sender, RoutedEventArgs e)
         {
             if (_currentVisitorPage > 1)
@@ -476,7 +512,7 @@ namespace BookFair.WPF
             }
         }
 
-        // Autor i knjiga dugmici
+        // Author paginacija
         private void AuthorsPrev_Click(object sender, RoutedEventArgs e)
         {
             _authorsPageIndex--;
@@ -489,6 +525,7 @@ namespace BookFair.WPF
             RefreshAuthorsPaging(false);
         }
 
+        // Book ppaginacija
         private void BooksPrev_Click(object sender, RoutedEventArgs e)
         {
             _booksPageIndex--;
@@ -551,16 +588,21 @@ namespace BookFair.WPF
 
             RefreshBooksPaging(true);
         }
+
+        // Menu open tab
         private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 0;
         private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 1;
         private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 2;
-
         private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
         {
-            MainTabs.SelectedIndex = 3;
+            var win = new PublishersWindow(AppData.BookController)
+            {
+                Owner = this
+            };
+            win.ShowDialog();
         }
 
-        // Autor knjiga filteri
+        // Filteri
         private bool AuthorFilter(object item)
         {
             if (item is not Author a) return false;
@@ -602,8 +644,7 @@ namespace BookFair.WPF
             return source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-
-
+        // posetilac_autori
         private void OpenVisitorAuthors_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedVisitor == null)
@@ -616,30 +657,6 @@ namespace BookFair.WPF
             {
                 Owner = this
             };
-            win.ShowDialog();
-        }
-
-        private void OpenPublisherBooks_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedPublisher == null)
-            {
-                MessageBox.Show("Morate selektovati izdavača.");
-                return;
-            }
-
-            var win = new PublisherBooksWindow(AppData.BookController, SelectedPublisher) { Owner = this };
-            win.ShowDialog();
-        }
-
-        private void OpenPublisherAuthors_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedPublisher == null)
-            {
-                MessageBox.Show("Morate selektovati izdavača.");
-                return;
-            }
-
-            var win = new PublisherAuthorsWindow(AppData.BookController, SelectedPublisher) { Owner = this };
             win.ShowDialog();
         }
     }
