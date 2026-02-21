@@ -110,36 +110,45 @@
             <TabItem Header="Posetioci">
                 <Grid>
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="6,6,6,0">
+                        <Button Content="Autori sa liste želja"
+                    Width="170"
+                    Height="25"
+                    Click="OpenVisitorAuthors_Click"
+                    ToolTip="Prikaži autore čije knjige su na listi želja selektovanog posetioca"/>
+                    </StackPanel>
+
                     <DataGrid x:Name="VisitorsGrid"
-                  Grid.Row="0"               
+                  Grid.Row="1"
                   ItemsSource="{Binding Visitors}"
                   SelectedItem="{Binding SelectedVisitor, Mode=TwoWay}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
-                  Margin="6" 
+                  Margin="6"
                   Sorting="VisitorsGrid_Sorting">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Broj članske karte" 
-                                    Binding="{Binding MembershipNumberCard}" 
-                                    SortMemberPath="MembershipNumberCard" 
+                            <DataGridTextColumn Header="Broj članske karte"
+                                    Binding="{Binding MembershipNumberCard}"
+                                    SortMemberPath="MembershipNumberCard"
                                     Width="*"/>
 
-                            <DataGridTextColumn Header="Ime" 
-                                    Binding="{Binding FirstName}" 
-                                    SortMemberPath="FirstName" 
+                            <DataGridTextColumn Header="Ime"
+                                    Binding="{Binding FirstName}"
+                                    SortMemberPath="FirstName"
                                     Width="*"/>
 
-                            <DataGridTextColumn Header="Prezime" 
-                                    Binding="{Binding LastName}" 
-                                    SortMemberPath="LastName" 
+                            <DataGridTextColumn Header="Prezime"
+                                    Binding="{Binding LastName}"
+                                    SortMemberPath="LastName"
                                     Width="*"/>
 
-                            <DataGridTemplateColumn Header="Adresa" 
-                                        SortMemberPath="Address.City" 
+                            <DataGridTemplateColumn Header="Adresa"
+                                        SortMemberPath="Address.City"
                                         Width="2*">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -154,8 +163,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTemplateColumn Header="Status" 
-                                        SortMemberPath="VisitorStatus" 
+                            <DataGridTemplateColumn Header="Status"
+                                        SortMemberPath="VisitorStatus"
                                         Width="*">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -174,11 +183,12 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
                         <Button x:Name="VisitorsPrevBtn" Content="Prethodna" Click="PrevPage_Click" Width="100" Height="25" Margin="5"/>
                         <TextBlock x:Name="PageNumberText" Text="Strana 1" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
                         <Button x:Name="VisitorsNextBtn" Content="Sledeća" Click="NextPage_Click" Width="100" Height="25" Margin="5"/>
                     </StackPanel>
+
                 </Grid>
             </TabItem>
 

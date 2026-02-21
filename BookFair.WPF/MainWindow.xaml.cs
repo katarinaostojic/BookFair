@@ -37,7 +37,7 @@ namespace BookFair.WPF
         private List<string> _authorQueryParts = new();
         private string _bookQuery = string.Empty;
 
-        // Visitor search/sort/paging (Student 1 stil)
+        // Visitor search/sort/paging
         private List<string> _visitorQueryParts = new();
         private int _currentVisitorPage = 1;
         private const int PageSize = 16;
@@ -46,12 +46,12 @@ namespace BookFair.WPF
         private string _sortColumn = "LastName";
         private ListSortDirection _sortDirection = ListSortDirection.Ascending;
 
-        // AUTHORS paging (nas stil)
+        // AUTHORS paging
         public ObservableCollection<Author> PagedAuthors { get; } = new();
         private int _authorsPageIndex = 0;
         private int _authorsTotalPages = 1;
 
-        // BOOKS paging (nas stil)
+        // BOOKS paging
         public ObservableCollection<Book> PagedBooks { get; } = new();
         private int _booksPageIndex = 0;
         private int _booksTotalPages = 1;
@@ -150,7 +150,7 @@ namespace BookFair.WPF
             foreach (var b in AppData.BookController.GetAllBooks())
                 Books.Add(b);
 
-            // VISITORS (search + sort + paging nad celom listom)
+            // VISITORS
             var visitorsFromDb = AppData.VisitorController.GetAllVisitors();
 
             // 1) filtriranje
@@ -207,7 +207,6 @@ namespace BookFair.WPF
             foreach (var v in pageItems)
                 Visitors.Add(v);
 
-            // refresh view-ova + paging za Autore/Knjige
             _authorsView.Refresh();
             _booksView.Refresh();
             RefreshAuthorsPaging(resetToFirstPage: true);
@@ -216,7 +215,7 @@ namespace BookFair.WPF
             UpdateVisitorsPageLabel();
         }
 
-        // ===== AUTHORS paging =====
+        // AUTHORS
         private void RefreshAuthorsPaging(bool resetToFirstPage)
         {
             if (resetToFirstPage) _authorsPageIndex = 0;
@@ -240,7 +239,7 @@ namespace BookFair.WPF
             AuthorsNextBtn.IsEnabled = _authorsPageIndex < _authorsTotalPages - 1;
         }
 
-        // ===== BOOKS paging =====
+        // BOOKS
         private void RefreshBooksPaging(bool resetToFirstPage)
         {
             if (resetToFirstPage) _booksPageIndex = 0;
@@ -264,7 +263,7 @@ namespace BookFair.WPF
             BooksNextBtn.IsEnabled = _booksPageIndex < _booksTotalPages - 1;
         }
 
-        // ===== VISITORS label =====
+        //visitor
         private void UpdateVisitorsPageLabel()
         {
             int totalPages = Math.Max(1, (int)Math.Ceiling(_allFilteredVisitors.Count / (double)PageSize));
@@ -274,7 +273,6 @@ namespace BookFair.WPF
             if (VisitorsNextBtn != null) VisitorsNextBtn.IsEnabled = _currentVisitorPage < totalPages;
         }
 
-        // ===== Buttons: Add/Edit/Delete =====
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             if (_selectedTabHeader == "Autori")
@@ -419,7 +417,7 @@ namespace BookFair.WPF
             Close();
         }
 
-        // ===== Search =====
+        // Search
         private void SearchButton_Click(object sender, RoutedEventArgs e)
         {
             var q = (SearchBox.Text ?? string.Empty).Trim();
@@ -449,7 +447,7 @@ namespace BookFair.WPF
             }
         }
 
-        // ===== Visitors paging buttons =====
+        // Visitor dugmici
         private void PrevPage_Click(object sender, RoutedEventArgs e)
         {
             if (_currentVisitorPage > 1)
@@ -469,7 +467,7 @@ namespace BookFair.WPF
             }
         }
 
-        // ===== Authors/Books paging buttons =====
+        // Autor i knjiga dugmici
         private void AuthorsPrev_Click(object sender, RoutedEventArgs e)
         {
             _authorsPageIndex--;
@@ -494,7 +492,7 @@ namespace BookFair.WPF
             RefreshBooksPaging(false);
         }
 
-        // ===== Sorting =====
+        // Sortiranje
         private void VisitorsGrid_Sorting(object sender, DataGridSortingEventArgs e)
         {
             e.Handled = true;
@@ -544,8 +542,6 @@ namespace BookFair.WPF
 
             RefreshBooksPaging(true);
         }
-
-        // ===== Menu shortcuts =====
         private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 0;
         private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 1;
         private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 2;
@@ -555,7 +551,7 @@ namespace BookFair.WPF
             MessageBox.Show("Tab Izdavači jos nije dodat.");
         }
 
-        // ===== Filters =====
+        // Autor knjiga filteri
         private bool AuthorFilter(object item)
         {
             if (item is not Author a) return false;
@@ -578,7 +574,6 @@ namespace BookFair.WPF
             return ContainsCI(b.Title, _bookQuery) || ContainsCI(b.ISBN, _bookQuery);
         }
 
-        // ===== Helpers =====
         private static List<string> ParseCommaQuery(string q, int maxParts)
         {
             if (string.IsNullOrWhiteSpace(q)) return new List<string>();
@@ -596,6 +591,23 @@ namespace BookFair.WPF
                 return false;
 
             return source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+
+
+        private void OpenVisitorAuthors_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedVisitor == null)
+            {
+                MessageBox.Show("Morate selektovati posetioca.");
+                return;
+            }
+
+            var win = new VisitorAuthorsWindow(AppData.VisitorController, SelectedVisitor)
+            {
+                Owner = this
+            };
+            win.ShowDialog();
         }
     }
 }
