@@ -34,6 +34,28 @@ namespace BookFair.Core.Controllers
         public List<Author> GetAllAuthors() => _authorDAO.GetAllAuthors();
         public List<Publisher> GetAllPublishers() => _publisherDAO.GetAllPublishers();
 
+        // izdavac_knjige - knjige izdavaca
+        public List<Book> GetBooksByPublisher(int publisherId)
+        {
+            return _bookDAO.GetAllBooks()
+                .Where(b => b.PublisherId == publisherId)
+                .ToList();
+        }
+
+        // izdavac_autori - svi autori čije knjige su izdate kod izabranog izdavača
+        public List<Author> GetAuthorsByPublisher(int publisherId)
+        {
+            var books = GetBooksByPublisher(publisherId);
+
+            return books
+                .SelectMany(b => b.Authors ?? new List<Author>())
+                .GroupBy(a => a.Id)
+                .Select(g => g.First())
+                .OrderBy(a => a.LastName)
+                .ThenBy(a => a.FirstName)
+                .ToList();
+        }
+
         public Book AddBookWithAuthors(Book book, List<int> authorIds)
         {
             if (authorIds == null || authorIds.Count == 0)

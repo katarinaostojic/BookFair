@@ -9,6 +9,33 @@
         WindowStartupLocation="Manual"
         Loaded="Window_Loaded">
 
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Ctrl" Command="{x:Static local:MainWindow.AddCmd}" />
+        <KeyBinding Key="E" Modifiers="Ctrl" Command="{x:Static local:MainWindow.EditCmd}" />
+        <KeyBinding Key="D" Modifiers="Ctrl" Command="{x:Static local:MainWindow.DeleteCmd}" />
+        <KeyBinding Key="L" Modifiers="Ctrl" Command="{x:Static local:MainWindow.FocusSearchCmd}" />
+        <KeyBinding Key="C" Modifiers="Ctrl" Command="{x:Static local:MainWindow.CloseCmd}" />
+    </Window.InputBindings>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static local:MainWindow.AddCmd}"
+                    Executed="AddCmd_Executed"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.EditCmd}"
+                    Executed="EditCmd_Executed"
+                    CanExecute="EditCmd_CanExecute"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.DeleteCmd}"
+                    Executed="DeleteCmd_Executed"
+                    CanExecute="DeleteCmd_CanExecute"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.FocusSearchCmd}"
+                    Executed="FocusSearchCmd_Executed"/>
+
+        <CommandBinding Command="{x:Static local:MainWindow.CloseCmd}"
+                    Executed="CloseCmd_Executed"/>
+    </Window.CommandBindings>
+
     <DockPanel>
 
         <!-- MENU -->
@@ -30,7 +57,7 @@
                     <MenuItem x:Name="OpenPosetioci" Header="Posetioci" Click="OpenPosetioci_Click" IsCheckable="True"/>
                     <MenuItem x:Name="OpenKnjige" Header="Knjige" Click="OpenKnjige_Click" IsCheckable="True"/>
                     <MenuItem x:Name="OpenAutori" Header="Autori" Click="OpenAutori_Click" IsCheckable="True"/>
-                    <MenuItem x:Name="OpenIzdavaci" Header="Izdavači" Click="OpenIzdavaci_Click" IsCheckable="True"/>
+                    <MenuItem x:Name="OpenIzdavaci" Header="Izdavači" Click="OpenIzdavaci_Click"/>
                 </MenuItem>
 
 
@@ -254,7 +281,6 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-
 
         </TabControl>
 
