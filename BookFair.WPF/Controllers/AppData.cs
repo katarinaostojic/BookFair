@@ -12,6 +12,8 @@ namespace BookFair.WPF.Controllers
         private PublisherDAO PublisherDAO { get; }
         private BookDAO BookDAO { get; }
         private VisitorDAO VisitorDAO { get; }
+        private PurchaseDAO PurchaseDAO { get; }
+        private VisitorBookDAO VisitorBookDAO { get; }
 
         // View koristi
         public AuthorController AuthorController { get; }
@@ -31,9 +33,12 @@ namespace BookFair.WPF.Controllers
             BookDAO = new BookDAO(AuthorDAO, AuthorBookDAO, PublisherDAO);
             PublisherDAO.SetBookDAO(BookDAO);
 
+            PurchaseDAO = new PurchaseDAO(VisitorDAO, BookDAO);
+            VisitorBookDAO = new VisitorBookDAO();
+
             AuthorController = new AuthorController(AuthorDAO, AddressDAO, AuthorBookDAO, PublisherDAO);
             BookController = new BookController(BookDAO, AuthorDAO, PublisherDAO, AuthorBookDAO);
-            VisitorController = new VisitorController(VisitorDAO, AddressDAO);
+            VisitorController = new VisitorController(VisitorDAO, AddressDAO, VisitorBookDAO, PurchaseDAO, BookDAO);
         }
     }
 }

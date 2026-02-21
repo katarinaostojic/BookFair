@@ -9,11 +9,19 @@ namespace BookFair.Core.Controllers
     {
         private readonly VisitorDAO _visitorDAO;
         private readonly AddressDAO _addressDAO;
+        private readonly VisitorBookDAO _visitorBookDAO;
+        private readonly PurchaseDAO _purchaseDAO;
+        private readonly BookDAO _bookDAO;
 
-        public VisitorController(VisitorDAO visitorDAO, AddressDAO addressDAO)
+
+        public VisitorController(VisitorDAO visitorDAO, AddressDAO addressDAO, VisitorBookDAO visitorBookDAO,
+                                 PurchaseDAO purchaseDAO, BookDAO bookDAO)
         {
             _visitorDAO = visitorDAO;
             _addressDAO = addressDAO;
+            _visitorBookDAO = visitorBookDAO;
+            _purchaseDAO = purchaseDAO;
+            _bookDAO = bookDAO;
         }
 
         public void Subscribe(IObserver observer) => _visitorDAO.Subscribe(observer);
@@ -37,6 +45,48 @@ namespace BookFair.Core.Controllers
         public void DeleteVisitor(int visitorId)
         {
             _visitorDAO.DeleteVisitor(visitorId);
+            _purchaseDAO.DeleteByVisitorId(visitorId);
+            _visitorDAO.DeleteVisitor(visitorId);
+        }
+
+        //prikaz liste želja
+        public List<Book> GetWishlistBooks(int visitorId)
+        {
+            var bookIds = _visitorBookDAO.GetBookIdsByVisitorId(visitorId);
+            return bookIds
+                .Select(id => _bookDAO.GetBookId(id))
+                .Where(b => b != null)
+                .Select(b => b!)
+                .ToList();
+        }
+
+        //uklanjanje knjige sa liste želja
+        public void RemoveBookFromWishlist(int visitorId, int bookId)
+        {
+            _visitorBookDAO.RemoveWishlist(visitorId, bookId);
+        }
+
+        //lista kupovina posetioca
+        public List<Purchase> GetPurchasesForVisitor(int visitorId)
+        {
+            return _purchaseDAO.getAllPurchases()
+                .Where(p => p.VisitorId == visitorId)
+                .ToList();
+        }
+
+        //upis kupovine (ukloni iz želja i upiši u kupovine)
+        public Purchase AddPurchaseFromWishlist(int visitorId, int bookId, DateOnly purchaseDate, int rating)
+        {
+            if (rating < 1 || rating > 5)
+                throw new ArgumentOutOfRangeException(nameof(rating), "Ocena mora biti u opsegu 1-5.");
+
+            // ukloni iz liste želja
+            _visitorBookDAO.RemoveWishlist(visitorId, bookId);
+
+            // upiši kupovinu
+            var purchase = new Purchase(visitorId, bookId, purchaseDate, rating, string.Empty);
+            return _purchaseDAO.AddPurchase(purchase);
         }
     }
+}
 }

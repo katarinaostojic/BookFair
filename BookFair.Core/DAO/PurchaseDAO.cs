@@ -113,5 +113,11 @@ namespace BookFair.Core.DAO
         {
             return _purchases;
         }
+
+        public void DeleteByVisitorId(int visitorId)
+        {
+            _purchases.RemoveAll(p => p.VisitorId == visitorId);
+            _storage.Save(_purchases);
+        }
     }
 }
