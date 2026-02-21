@@ -9,9 +9,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using BookFair.Core.Controllers;
-using BookFair.Core.Models;
-using BookFair.WPF.DTO;
 
 namespace BookFair.WPF.Views
 {
@@ -19,7 +16,7 @@ namespace BookFair.WPF.Views
     {
         public VisitorDTO Visitor { get; set; }
 
-        //Kupljene
+        // Kupljene
         public ObservableCollection<PurchaseRowDTO> PurchasedRows { get; } = new();
 
         private PurchaseRowDTO _selectedPurchaseRow;
@@ -71,7 +68,14 @@ namespace BookFair.WPF.Views
         public WishlistBookRowDTO SelectedWishlistRow
         {
             get => _selectedWishlistRow;
-            set { if (_selectedWishlistRow != value) { _selectedWishlistRow = value; OnPropertyChanged(); } }
+            set
+            {
+                if (_selectedWishlistRow != value)
+                {
+                    _selectedWishlistRow = value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         private readonly VisitorController _visitorController;
@@ -80,14 +84,19 @@ namespace BookFair.WPF.Views
         private readonly int _visitorId;
         private readonly int _addressId;
 
-        public EditVisitorWindow(VisitorController visitorController, BookController bookController, VisitorBookDAO visitorBookDAO, Visitor selectedVisitor)
+        public EditVisitorWindow(
+            VisitorController visitorController,
+            BookController bookController,
+            VisitorBookDAO visitorBookDAO,
+            Visitor selectedVisitor)
         {
             InitializeComponent();
             DataContext = this;
 
             _visitorController = visitorController;
-            _bookController = bookController; 
-            _visitorBookDAO = visitorBookDAO; 
+            _bookController = bookController;
+            _visitorBookDAO = visitorBookDAO;
+
             _visitorId = selectedVisitor.Id;
             _addressId = selectedVisitor.AddressId;
 
@@ -102,11 +111,8 @@ namespace BookFair.WPF.Views
             WishlistRows.Clear();
 
             var books = _visitorController.GetWishlistBooks(_visitorId);
-
             foreach (var book in books)
-            {
                 WishlistRows.Add(new WishlistBookRowDTO(book));
-            }
         }
 
         private void ReloadPurchases()
@@ -115,9 +121,7 @@ namespace BookFair.WPF.Views
 
             var purchases = _visitorController.GetPurchasesForVisitor(_visitorId);
             foreach (var p in purchases)
-            {
                 PurchasedRows.Add(new PurchaseRowDTO(p));
-            }
 
             if (purchases.Count == 0)
             {
@@ -141,11 +145,7 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            var confirm = new ConfirmRemoveWishlistWindow
-            {
-                Owner = this
-            };
-
+            var confirm = new ConfirmRemoveWishlistWindow { Owner = this };
             if (confirm.ShowDialog() == true)
             {
                 _visitorController.RemoveBookFromWishlist(_visitorId, SelectedWishlistRow.BookId);
@@ -181,7 +181,6 @@ namespace BookFair.WPF.Views
             }
         }
 
-
         private void UndoPurchaseButton_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedPurchaseRow == null)
@@ -189,17 +188,12 @@ namespace BookFair.WPF.Views
                 MessageBox.Show("Molimo selektujte kupovinu koju želite da poništite.");
                 return;
             }
-            ;
 
             try
             {
-                // brišemo kupovinu
                 _visitorController.DeletePurchase(SelectedPurchaseRow.PurchaseId);
-
-                // vraćamo na listu želja koristeći metodu koju smo upravo sredili
                 _visitorController.AddBookToWishlist(_visitorId, SelectedPurchaseRow.BookId);
 
-                // osvežavamo
                 ReloadPurchases();
                 ReloadWishlist();
 
@@ -213,59 +207,58 @@ namespace BookFair.WPF.Views
 
         private void AddWishButton_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Uzmi ID-jeve svih kupljenih knjiga tog posetioca
+            // 1) kupljene knjige
             var purchasedIds = _visitorController.GetPurchasesForVisitor(_visitorId)
-                                                 .Select(p => p.BookId).ToList();
+                                                 .Select(p => p.BookId)
+                                                 .ToList();
 
-            // 2. Uzmi ID-jeve svih knjiga koje su mu već u listi želja
+            // 2) već u listi želja
             var wishlistIds = _visitorBookDAO.GetBookIdsByVisitorId(_visitorId);
 
-            // 3. Uzmi sve knjige iz baze
+            // 3) sve knjige
             var allBooks = _bookController.GetAllBooks();
 
-            // 4. FILTRIRANJE (Specifikacija): Prikaži samo one koje ne ispunjavaju gore navedene uslove
+            // 4) filtriranje: pokaži samo one koje nisu ni kupljene ni već u wishlist
             var filteredBooks = allBooks
                 .Where(b => !purchasedIds.Contains(b.Id) && !wishlistIds.Contains(b.Id))
-                .Select(b => new BookSelectDTO(b)) // Pakujemo u tvoj novi DTO
+                .Select(b => new BookSelectDTO(b))
                 .ToList();
 
-            // 5. Ostatak tvoje logike (prikazivanje u tabeli za izbor)
             AvailableBooksDataGrid.ItemsSource = filteredBooks;
             BookSelectionPanel.Visibility = Visibility.Visible;
         }
 
-        // OVO SMO DODALI - Za zeleno dugme "Dodaj izabrane" u panelu
         private void ConfirmSelection_Click(object sender, RoutedEventArgs e)
         {
-            var dtos = AvailableBooksDataGrid.ItemsSource as List<BookSelectDTO>;
-            if (dtos == null) return;
+            if (AvailableBooksDataGrid.ItemsSource is not List<BookSelectDTO> dtos)
+                return;
 
-            var selectedBooks = dtos.Where(x => x.IsSelected).Select(x => x.Book).ToList();
+            var selectedBooks = dtos.Where(x => x.IsSelected)
+                                    .Select(x => x.Book)
+                                    .ToList();
 
-            if (selectedBooks.Count > 0)
-            {
-                foreach (var book in selectedBooks)
-                {
-                    // Upisujemo u bazu preko kontrolera
-                    _visitorController.AddBookToWishlist(_visitorId, book.Id);
-                }
-
-                // Sakrij panel i OSVEŽI TABELU (da se pojave knjige)
-                BookSelectionPanel.Visibility = Visibility.Collapsed;
-                ReloadWishlist();
-                MessageBox.Show("Knjige su uspešno dodate u listu želja!");
-            }
-            else
+            if (selectedBooks.Count == 0)
             {
                 MessageBox.Show("Niste izabrali nijednu knjigu.");
+                return;
             }
+
+            foreach (var book in selectedBooks)
+            {
+                _visitorController.AddBookToWishlist(_visitorId, book.Id);
+            }
+
+            BookSelectionPanel.Visibility = Visibility.Collapsed;
+            ReloadWishlist();
+
+            MessageBox.Show("Knjige su uspešno dodate u listu želja!");
         }
 
-        // OVO SMO DODALI - Za sivo dugme "Odustani" u panelu
         private void CancelSelection_Click(object sender, RoutedEventArgs e)
         {
             BookSelectionPanel.Visibility = Visibility.Collapsed;
         }
+
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
         {
             if (!Visitor.IsValid)
@@ -298,6 +291,7 @@ namespace BookFair.WPF.Views
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
         private void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }

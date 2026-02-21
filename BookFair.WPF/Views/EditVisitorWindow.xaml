@@ -5,8 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Izmena posetioca" Height="520" Width="760"
-        WindowStartupLocation="CenterOwner"
-        xmlns:sys="clr-namespace:System;assembly=mscorlib">
+        WindowStartupLocation="CenterOwner">
 
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
@@ -138,10 +137,10 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <Button Grid.Row="0" 
-                            Content="Poništi kupovinu" 
-                            Width="160" Height="32" 
-                            Margin="0,0,0,10" 
+                    <Button Grid.Row="0"
+                            Content="Poništi kupovinu"
+                            Width="160" Height="32"
+                            Margin="0,0,0,10"
                             Click="UndoPurchaseButton_Click">
                         <Button.Style>
                             <Style TargetType="Button">
@@ -154,7 +153,6 @@
                             </Style>
                         </Button.Style>
                     </Button>
-
 
                     <DataGrid Grid.Row="1"
                               ItemsSource="{Binding PurchasedRows}"
@@ -187,15 +185,15 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-                        <Button Content="Dodaj" Width="120" Height="32" Margin="0,0,10,0" IsEnabled="False"/>
+                        <Button Content="Dodaj" Width="120" Height="32" Margin="0,0,10,0"
+                                Click="AddWishButton_Click"/>
+
                         <Button Content="Obriši" Width="120" Height="32" Margin="0,0,10,0"
-        Click="RemoveWishButton_Click">
+                                Click="RemoveWishButton_Click">
                             <Button.Style>
                                 <Style TargetType="Button">
-                                    <!-- default: može -->
                                     <Setter Property="IsEnabled" Value="True"/>
                                     <Style.Triggers>
-                                        <!-- ali ako nema selekcije: ne može -->
                                         <DataTrigger Binding="{Binding SelectedItem, ElementName=WishlistDataGrid}" Value="{x:Null}">
                                             <Setter Property="IsEnabled" Value="False"/>
                                         </DataTrigger>
@@ -205,7 +203,7 @@
                         </Button>
 
                         <Button Content="Kupovina" Width="120" Height="32"
-        Click="PurchaseButton_Click">
+                                Click="PurchaseButton_Click">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="IsEnabled" Value="True"/>
@@ -235,12 +233,12 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <Border x:Name="BookSelectionPanel" 
-                            Grid.Row="1" 
-                            Background="White" 
-                            BorderBrush="Black" 
-                            BorderThickness="1" 
-                            Visibility="Collapsed" 
+                    <Border x:Name="BookSelectionPanel"
+                            Grid.Row="1"
+                            Background="White"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Visibility="Collapsed"
                             Margin="5">
                         <Grid Margin="10">
                             <Grid.RowDefinitions>
@@ -248,13 +246,13 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <DataGrid x:Name="AvailableBooksDataGrid" 
-                                  AutoGenerateColumns="False" 
-                                  CanUserAddRows="False" 
-                                  SelectionMode="Single">
+                            <DataGrid x:Name="AvailableBooksDataGrid"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      SelectionMode="Single">
                                 <DataGrid.Columns>
-                                    <DataGridCheckBoxColumn Header="Izaberi" 
-                                                            Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
+                                    <DataGridCheckBoxColumn Header="Izaberi"
+                                                            Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
                                                             Width="60"/>
                                     <DataGridTextColumn Header="Naziv" Binding="{Binding Book.Title}" Width="*"/>
                                     <DataGridTextColumn Header="ISBN" Binding="{Binding Book.ISBN}" Width="120"/>
@@ -262,8 +260,10 @@
                             </DataGrid>
 
                             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-                                <Button Content="Odustani" Width="100" Height="30" Margin="0,0,10,0" Click="CancelSelection_Click"/>
-                                <Button Content="Dodaj izabrane" Width="120" Height="30" Click="ConfirmSelection_Click" Background="LightGreen"/>
+                                <Button Content="Odustani" Width="100" Height="30" Margin="0,0,10,0"
+                                        Click="CancelSelection_Click"/>
+                                <Button Content="Dodaj izabrane" Width="120" Height="30"
+                                        Click="ConfirmSelection_Click" Background="LightGreen"/>
                             </StackPanel>
                         </Grid>
                     </Border>
