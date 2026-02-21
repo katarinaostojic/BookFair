@@ -1,4 +1,8 @@
 ﻿using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
@@ -6,12 +10,55 @@ using BookFair.WPF.DTO;
 
 namespace BookFair.WPF.Views
 {
-    public partial class EditVisitorWindow : Window
+    public partial class EditVisitorWindow : Window, INotifyPropertyChanged
     {
         public VisitorDTO Visitor { get; set; }
 
-        private readonly VisitorController _visitorController;
+        public ObservableCollection<PurchaseRowDTO> PurchasedRows { get; } = new();
 
+        private PurchaseRowDTO _selectedPurchaseRow;
+        public PurchaseRowDTO SelectedPurchaseRow
+        {
+            get => _selectedPurchaseRow;
+            set
+            {
+                if (_selectedPurchaseRow != value)
+                {
+                    _selectedPurchaseRow = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private string _averageRatingText = "Prosečna ocena: 0";
+        public string AverageRatingText
+        {
+            get => _averageRatingText;
+            set
+            {
+                if (_averageRatingText != value)
+                {
+                    _averageRatingText = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private string _totalSpentText = "Potrošeno: 0 RSD";
+        public string TotalSpentText
+        {
+            get => _totalSpentText;
+            set
+            {
+                if (_totalSpentText != value)
+                {
+                    _totalSpentText = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private readonly VisitorController _visitorController;
         private readonly int _visitorId;
         private readonly int _addressId;
 
@@ -21,11 +68,36 @@ namespace BookFair.WPF.Views
             DataContext = this;
 
             _visitorController = visitorController;
-
             _visitorId = selectedVisitor.Id;
             _addressId = selectedVisitor.AddressId;
 
             Visitor = new VisitorDTO(selectedVisitor);
+
+            ReloadPurchases();
+        }
+
+        private void ReloadPurchases()
+        {
+            PurchasedRows.Clear();
+
+            var purchases = _visitorController.GetPurchasesForVisitor(_visitorId);
+            foreach (var p in purchases)
+            {
+                PurchasedRows.Add(new PurchaseRowDTO(p));
+            }
+
+            if (purchases.Count == 0)
+            {
+                AverageRatingText = "Prosečna ocena: 0";
+                TotalSpentText = "Potrošeno: 0 RSD";
+                return;
+            }
+
+            var avg = purchases.Average(p => p.Rating);
+            var spent = purchases.Sum(p => p.PurchasedBook?.Price ?? 0);
+
+            AverageRatingText = $"Prosečna ocena: {avg:0.0}";
+            TotalSpentText = $"Potrošeno: {spent:0} RSD";
         }
 
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
@@ -46,7 +118,6 @@ namespace BookFair.WPF.Views
                 updatedVisitor.AddressId = _addressId;
 
                 _visitorController.UpdateVisitor(updatedVisitor, updatedAddress);
-
                 Close();
             }
             catch (Exception ex)
@@ -59,5 +130,9 @@ namespace BookFair.WPF.Views
         {
             Close();
         }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged([CallerMemberName] string name = null)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }
