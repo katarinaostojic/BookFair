@@ -180,7 +180,6 @@ namespace BookFair.WPF.Views
                 ReloadPurchases();
             }
         }
-        }
 
 
         private void UndoPurchaseButton_Click(object sender, RoutedEventArgs e)
