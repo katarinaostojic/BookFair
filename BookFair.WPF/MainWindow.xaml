@@ -65,7 +65,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" Grid.Column="0">
-                    <Button Click="AddButton_Click" ToolTip="Dodaj (Ctrl+A)" Padding="4,2" Margin="0,0,2,0">
+                    <Button Click="AddButton_Click" ToolTip="Dodaj (Ctrl+N)" Padding="4,2" Margin="0,0,2,0">
                         <Image Source="/Icons/plus.png" Width="16" Height="16" />
                     </Button>
                     <Button Click="EditButton_Click" ToolTip="Izmeni (Ctrl+E)" Padding="4,2" Margin="0,0,2,0">
@@ -175,48 +175,76 @@
                     </DataGrid>
 
                     <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
-                        <Button Content="Prethodna" Click="PrevPage_Click" Width="100" Height="25" Margin="5"/>
+                        <Button x:Name="VisitorsPrevBtn" Content="Prethodna" Click="PrevPage_Click" Width="100" Height="25" Margin="5"/>
                         <TextBlock x:Name="PageNumberText" Text="Strana 1" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
-                        <Button Content="Sledeća" Click="NextPage_Click" Width="100" Height="25" Margin="5"/>
+                        <Button x:Name="VisitorsNextBtn" Content="Sledeća" Click="NextPage_Click" Width="100" Height="25" Margin="5"/>
                     </StackPanel>
                 </Grid>
             </TabItem>
 
             <TabItem Header="Autori">
-                <DataGrid x:Name="AuthorsGrid"
-                ItemsSource="{Binding Authors}"
-                SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
-              AutoGenerateColumns="False"
-              IsReadOnly="True"
-              Margin="6">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding IdCardNumber}" Width="*"/>
-                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DateOfBirth}" Width="*"/>
-                        <DataGridTextColumn Header="E-pošta" Binding="{Binding Email}" Width="2*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="AuthorsGrid"
+                  Grid.Row="0"
+                  ItemsSource="{Binding PagedAuthors}"
+                  SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Sorting="AuthorsGrid_Sorting">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" SortMemberPath="FirstName" Width="*"/>
+                            <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" SortMemberPath="LastName" Width="*"/>
+                            <DataGridTextColumn Header="Broj lične karte" Binding="{Binding IdCardNumber}" SortMemberPath="IdCardNumber" Width="*"/>
+                            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DateOfBirth}" SortMemberPath="DateOfBirth" Width="*"/>
+                            <DataGridTextColumn Header="E-pošta" Binding="{Binding Email}" SortMemberPath="Email" Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
+                        <Button x:Name="AuthorsPrevBtn" Content="Prethodna" Click="AuthorsPrev_Click" Width="100" Height="25" Margin="5"/>
+                        <TextBlock x:Name="AuthorsPageLbl" Text="1/1 stranica" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
+                        <Button x:Name="AuthorsNextBtn" Content="Sledeća" Click="AuthorsNext_Click" Width="100" Height="25" Margin="5"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
 
 
             <TabItem Header="Knjige">
-                <DataGrid x:Name="BooksGrid"
-              ItemsSource="{Binding Books}"
-              SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
-              AutoGenerateColumns="False"
-              IsReadOnly="True"
-              Margin="6">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Title}" Width="2*"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Price}" Width="*"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding ReleaseYear}" Width="*"/>
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Genre}" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="BooksGrid"
+                  Grid.Row="0"
+                  ItemsSource="{Binding PagedBooks}"
+                  SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Sorting="BooksGrid_Sorting">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" SortMemberPath="ISBN" Width="*"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Title}" SortMemberPath="Title" Width="2*"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Price}" SortMemberPath="Price" Width="*"/>
+                            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding ReleaseYear}" SortMemberPath="ReleaseYear" Width="*"/>
+                            <DataGridTextColumn Header="Žanr" Binding="{Binding Genre}" SortMemberPath="Genre" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
+                        <Button x:Name="BooksPrevBtn" Content="Prethodna" Click="BooksPrev_Click" Width="100" Height="25" Margin="5"/>
+                        <TextBlock x:Name="BooksPageLbl" Text="1/1 stranica" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
+                        <Button x:Name="BooksNextBtn" Content="Sledeća" Click="BooksNext_Click" Width="100" Height="25" Margin="5"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
-            
+
 
         </TabControl>
 
