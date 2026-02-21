@@ -114,6 +114,11 @@ namespace BookFair.Core.DAO
             return _purchases;
         }
 
+        public bool ExistsByBookId(int bookId)
+        {
+            return _purchases.Any(p => p.BookId == bookId);
+        }
+
         public void DeleteByVisitorId(int visitorId)
         {
             _purchases.RemoveAll(p => p.VisitorId == visitorId);
