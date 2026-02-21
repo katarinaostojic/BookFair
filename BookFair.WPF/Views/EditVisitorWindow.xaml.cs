@@ -121,6 +121,23 @@ namespace BookFair.WPF.Views
 
         private void RemoveWishButton_Click(object sender, RoutedEventArgs e)
         {
+            if (SelectedWishlistRow == null)
+            {
+                MessageBox.Show("Izaberite knjigu sa liste želja.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Da li ste sigurni da želite da uklonite knjigu sa liste želja?",
+                "Potvrda",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                _visitorController.RemoveBookFromWishlist(_visitorId, SelectedWishlistRow.BookId);
+                ReloadWishlist();
+            }
         }
 
         private void PurchaseButton_Click(object sender, RoutedEventArgs e)
