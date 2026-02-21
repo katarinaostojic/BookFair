@@ -87,6 +87,30 @@ namespace BookFair.Core.Controllers
             var purchase = new Purchase(visitorId, bookId, purchaseDate, rating, string.Empty);
             return _purchaseDAO.AddPurchase(purchase);
         }
+        public void AddBookToWishlist(int visitorId, int bookId)
+        {
+            if (!_visitorBookDAO.ExistsWishlist(visitorId, bookId))
+            {
+                var visitorBook = new VisitorBook(visitorId, bookId);
+                _visitorBookDAO.Add(visitorBook); // Koristimo Add jer se tako zove u tvom DAO
+            }
+        }
+
+        public void DeletePurchase(int purchaseId)
+        {
+            // 1. Prvo nađemo kupovinu da bismo znali čija je (zbog ID-a posetioca)
+            var purchase = _purchaseDAO.getPurchaseId(purchaseId);
+            if (purchase == null) return;
+
+            int visitorId = purchase.VisitorId;
+
+            // 2. Brišemo je iz baze
+            _purchaseDAO.DeletePurchase(purchaseId);
+
+            // 3. OBAVEZNO: Pozivamo ažuriranje ocene posetioca (kao što imaš u AddPurchase)
+            // Bez ovoga, prosečna ocena u glavnoj tabeli se ne bi promenila nakon poništavanja
+            _visitorDAO.UpdateSingleVisitorScore(visitorId, _purchaseDAO.getAllPurchases());
+        }
     }
 }
 

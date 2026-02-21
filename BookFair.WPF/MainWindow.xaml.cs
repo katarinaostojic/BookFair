@@ -211,7 +211,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditVisitorWindow(AppData.VisitorController, SelectedVisitor);
+                var win = new EditVisitorWindow(AppData.VisitorController, AppData.BookController, AppData.VisitorBookDAO, SelectedVisitor);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
