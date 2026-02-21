@@ -633,7 +633,14 @@ namespace BookFair.WPF
 
         private void OpenPublisherAuthors_Click(object sender, RoutedEventArgs e)
         {
-           
+            if (SelectedPublisher == null)
+            {
+                MessageBox.Show("Morate selektovati izdavača.");
+                return;
+            }
+
+            var win = new PublisherAuthorsWindow(AppData.BookController, SelectedPublisher) { Owner = this };
+            win.ShowDialog();
         }
     }
 }

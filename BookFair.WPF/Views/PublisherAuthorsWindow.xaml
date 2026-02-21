@@ -1,0 +1,79 @@
+﻿<Window x:Class="BookFair.WPF.Views.PublisherAuthorsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Autori izdavača" Height="560" Width="900"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,10">
+            <TextBlock Text="Autori čije knjige su izdate kod izabranog izdavača" FontSize="16" FontWeight="Bold"/>
+            <TextBlock x:Name="PublisherInfoText" FontSize="12" Opacity="0.8" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchBox"
+                     Grid.Column="0"
+                     Margin="0,0,8,0"
+                     VerticalAlignment="Center"
+                     ToolTip="Pretraga autora (prezime[, ime])"/>
+
+            <Button Grid.Column="1"
+                    Content="Pretraži"
+                    Width="100"
+                    Margin="0,0,8,0"
+                    Click="Search_Click"/>
+
+            <Button Grid.Column="2"
+                    Content="Reset"
+                    Width="80"
+                    HorizontalAlignment="Right"
+                    Click="Reset_Click"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding AuthorsView}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ime" Binding="{Binding FirstName}" Width="*"/>
+                <DataGridTextColumn Header="Prezime" Binding="{Binding LastName}" Width="*"/>
+                <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DateOfBirth}" Width="*"/>
+
+                <DataGridTemplateColumn Header="Adresa" Width="2*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Margin="4,0">
+                                <Run Text="{Binding Address.Street}"/>
+                                <Run Text=" "/>
+                                <Run Text="{Binding Address.Number}"/>
+                                <Run Text=", "/>
+                                <Run Text="{Binding Address.City}"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Telefon" Binding="{Binding PhoneNumber}" Width="*"/>
+                <DataGridTextColumn Header="E-pošta" Binding="{Binding Email}" Width="2*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Zatvori" Width="100" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

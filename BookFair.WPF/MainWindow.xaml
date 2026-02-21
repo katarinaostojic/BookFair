@@ -295,8 +295,8 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="# knjiga" Binding="{Binding Books.Count}" Width="*"/>
-                            <DataGridTextColumn Header="# autora" Binding="{Binding Authors.Count}" Width="*"/>
+                            <DataGridTextColumn Header="Broj knjiga" Binding="{Binding Books.Count}" Width="*"/>
+                            <DataGridTextColumn Header="Broj autora" Binding="{Binding Authors.Count}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
