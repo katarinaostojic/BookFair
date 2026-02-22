@@ -149,5 +149,23 @@ namespace BookFair.Core.Controllers
                 .ThenBy(a => a.FirstName)
                 .ToList();
         }
+
+        public List<Visitor> GetVisitorsByAuthorWishlist(int authorId)
+        {
+            var allVisitors = _visitorDAO.getAllVisitors();
+
+            return allVisitors
+                .Where(v =>
+                {
+                    var wishlistBooks = GetWishlistBooks(v.Id);
+                    return wishlistBooks.Any(b =>
+                        b.Authors != null && b.Authors.Any(a => a.Id == authorId));
+                })
+                .GroupBy(v => v.Id)
+                .Select(g => g.First())
+                .OrderBy(v => v.LastName)
+                .ThenBy(v => v.FirstName)
+                .ToList();
+        }
     }
 }

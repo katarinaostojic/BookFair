@@ -222,12 +222,21 @@
             <TabItem Header="Autori">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Posetioci autora"
+                    Width="170"
+                    Height="25"
+                    Click="OpenAuthorVisitors_Click"
+                    ToolTip="Prikaži posetioce koji imaju knjige ovog autora na listi želja"/>
+                    </StackPanel>
+
                     <DataGrid x:Name="AuthorsGrid"
-                  Grid.Row="0"
+                  Grid.Row="1"
                   ItemsSource="{Binding PagedAuthors}"
                   SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
                   AutoGenerateColumns="False"
@@ -242,7 +251,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
                         <Button x:Name="AuthorsPrevBtn" Content="Prethodna" Click="AuthorsPrev_Click" Width="100" Height="25" Margin="5"/>
                         <TextBlock x:Name="AuthorsPageLbl" Text="1/1 stranica" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
                         <Button x:Name="AuthorsNextBtn" Content="Sledeća" Click="AuthorsNext_Click" Width="100" Height="25" Margin="5"/>

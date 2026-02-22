@@ -633,6 +633,22 @@ namespace BookFair.WPF
             win.ShowDialog();
         }
 
+        // autor_posetioci
+        private void OpenAuthorVisitors_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedAuthor == null)
+            {
+                MessageBox.Show("Morate selektovati autora.");
+                return;
+            }
+
+            var win = new AuthorVisitorsWindow(AppData.VisitorController, SelectedAuthor)
+            {
+                Owner = this
+            };
+            win.ShowDialog();
+        }
+
         private void About_Click(object sender, RoutedEventArgs e)
         {
             var w = new AboutWindow { Owner = this };
