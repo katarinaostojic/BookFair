@@ -77,10 +77,11 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            var result = MessageBox.Show($"Da li ste sigurni da želite da uklonite knjigu '{SelectedBook.Title}'?",
-                                         "Potvrda uklanjanja", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var confirmWindow = new ConfirmRemoveBookWindow();
+            confirmWindow.Owner = this;
 
-            if (result == MessageBoxResult.Yes)
+            // Ako korisnik klikne "Potvrdi", prozor vraća true
+            if (confirmWindow.ShowDialog() == true)
             {
                 AuthorBooks.Remove(SelectedBook);
             }

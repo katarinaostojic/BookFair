@@ -189,19 +189,24 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            try
-            {
-                _visitorController.DeletePurchase(SelectedPurchaseRow.PurchaseId);
-                _visitorController.AddBookToWishlist(_visitorId, SelectedPurchaseRow.BookId);
+            var confirm = new ConfirmRemovePurchaseWindow { Owner = this };
 
-                ReloadPurchases();
-                ReloadWishlist();
-
-                MessageBox.Show("Uspešno poništeno!");
-            }
-            catch (Exception ex)
+            if (confirm.ShowDialog() == true)
             {
-                MessageBox.Show($"Greška: {ex.Message}");
+                try
+                {
+                    _visitorController.DeletePurchase(SelectedPurchaseRow.PurchaseId);
+                    _visitorController.AddBookToWishlist(_visitorId, SelectedPurchaseRow.BookId);
+
+                    ReloadPurchases();
+                    ReloadWishlist();
+
+                    //MessageBox.Show("Uspešno poništeno!");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Greška: {ex.Message}");
+                }
             }
         }
 
