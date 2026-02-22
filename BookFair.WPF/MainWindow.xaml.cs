@@ -686,5 +686,11 @@ namespace BookFair.WPF
             };
             win.ShowDialog();
         }
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            var w = new AboutWindow { Owner = this };
+            w.ShowDialog();
+        }
     }
 }
