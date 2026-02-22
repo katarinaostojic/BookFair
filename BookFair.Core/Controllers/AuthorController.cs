@@ -53,29 +53,9 @@ namespace BookFair.Core.Controllers
             author.AddressId = savedAddress.Id;
             _authorDAO.AddAuthor(author);
 
-            _authorBookDAO.RemoveByAuthorId(author.Id);
+            // izdavaci autor
+            var affectedBookIds = new HashSet<int>();
 
-            // Zatim dodajemo nove veze za svaku knjigu iz liste
-            if (author.Books != null)
-            {
-                foreach (var book in author.Books)
-                {
-                    // Kreiramo novi model veze (pretpostavljam da se zove AuthorBook)
-                    var relation = new AuthorBook
-                    {
-                        AuthorId = author.Id,
-                        BookId = book.Id
-                    };
-                    _authorBookDAO.Add(relation);
-                }
-            }
-        }
-
-        public void UpdateAuthor(Author author, Address address)
-        {
-            // address.Id i author.AddressId moraju vec biti postavljeni
-            _addressDAO.UpdateAddress(address);
-            _authorDAO.UpdateAuthor(author);
             _authorBookDAO.RemoveByAuthorId(author.Id);
 
             if (author.Books != null)
@@ -87,10 +67,52 @@ namespace BookFair.Core.Controllers
                         AuthorId = author.Id,
                         BookId = book.Id
                     });
+
+                    affectedBookIds.Add(book.Id); // izdavaci autor
                 }
             }
-            _bookDAO.RefreshAllAuthors();
-            _authorDAO.NotifyObservers();
+
+            // izdavaci autor
+            foreach (var b in _bookDAO.GetAllBooks().Where(b => affectedBookIds.Contains(b.Id)))
+                _bookDAO.SyncAuthors(b);
+
+            // izdavaci autor
+            _bookDAO.NotifyObservers();
+        }
+
+        public void UpdateAuthor(Author author, Address address)
+        {
+            // address.Id i author.AddressId moraju vec biti postavljeni
+            _addressDAO.UpdateAddress(address);
+            _authorDAO.UpdateAuthor(author);
+
+            // zapamti koje su knjige bile vezane PRE brisanja da bi znala sta sve treba osveziti za izdavaci_autor
+            var affectedBookIds = _authorBookDAO.GetAll()
+                .Where(ab => ab.AuthorId == author.Id)
+                .Select(ab => ab.BookId)
+                .ToHashSet();
+
+
+            _authorBookDAO.RemoveByAuthorId(author.Id);
+
+            if (author.Books != null)
+            {
+                foreach (var book in author.Books)
+                {
+                    _authorBookDAO.Add(new AuthorBook
+                    {
+                        AuthorId = author.Id,
+                        BookId = book.Id
+                    });
+
+                    affectedBookIds.Add(book.Id); //izdavaci autor
+                }
+            }
+
+            //izdavaci autor
+            foreach (var b in _bookDAO.GetAllBooks().Where(b => affectedBookIds.Contains(b.Id)))
+                _bookDAO.SyncAuthors(b);
+
             _bookDAO.NotifyObservers();
         }
 

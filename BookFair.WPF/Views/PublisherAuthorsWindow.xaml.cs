@@ -1,5 +1,6 @@
 ﻿using BookFair.Core.Controllers;
 using BookFair.Core.Models;
+using BookFair.Core.Observer;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -10,14 +11,14 @@ using System.Windows.Data;
 
 namespace BookFair.WPF.Views
 {
-    public partial class PublisherAuthorsWindow : Window
+    public partial class PublisherAuthorsWindow : Window, IObserver
     {
         private readonly BookController _bookController;
         private readonly Publisher _publisher;
 
         public ObservableCollection<Author> Authors { get; } = new();
         public ICollectionView AuthorsView { get; }
-        public Author SelectedAuthor { get; set; }
+        public Author? SelectedAuthor { get; set; }
 
         private List<string> _queryParts = new();
 
@@ -37,7 +38,28 @@ namespace BookFair.WPF.Views
             AuthorsView.Filter = FilterAuthor;
 
             DataContext = this;
+
+            RefreshAuthors();
+
+            _bookController.Subscribe(this);
+            Closed += (_, __) => _bookController.Unsubscribe(this);
         }
+
+        public void Update()
+        {
+            RefreshAuthors();
+        }
+
+        private void RefreshAuthors()
+        {
+            Authors.Clear();
+
+            foreach (var a in _bookController.GetAuthorsByPublisher(_publisher.Id))
+                Authors.Add(a);
+
+            AuthorsView?.Refresh();
+        }
+
 
         private bool FilterAuthor(object obj)
         {

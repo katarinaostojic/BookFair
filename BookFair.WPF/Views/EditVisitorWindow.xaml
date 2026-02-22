@@ -188,7 +188,7 @@
                         <Button Content="Dodaj" Width="120" Height="32" Margin="0,0,10,0"
                                 Click="AddWishButton_Click"/>
 
-                        <Button Content="Obriši" Width="120" Height="32" Margin="0,0,10,0"
+                        <Button Content="Ukloni" Width="120" Height="32" Margin="0,0,10,0"
                                 Click="RemoveWishButton_Click">
                             <Button.Style>
                                 <Style TargetType="Button">
