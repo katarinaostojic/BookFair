@@ -17,6 +17,7 @@ namespace BookFair.WPF.Views
 
         public ObservableCollection<Author> Authors { get; } = new();
         public ICollectionView AuthorsView { get; }
+        public Author SelectedAuthor { get; set; }
 
         private List<string> _queryParts = new();
 
@@ -64,6 +65,35 @@ namespace BookFair.WPF.Views
             AuthorsView.Refresh();
         }
 
+        private void SetHeadOfPublisher_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedAuthor == null)
+            {
+                MessageBox.Show("Morate selektovati autora iz tabele.");
+                return;
+            }
+
+            // Specifikacija kaže: Najmanje 5 godina iskustva
+            if (SelectedAuthor.YearsOfExperience < 5)
+            {
+                MessageBox.Show($"Autor {SelectedAuthor.FirstName} {SelectedAuthor.LastName} ne ispunjava uslove. " +
+                                $"Potrebno je 5 godina iskustva, a autor ima {SelectedAuthor.YearsOfExperience}.",
+                                "Greška pri postavljanju", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // Ako ispunjava uslov, postavljamo ga za šefa
+            _publisher.HeadOfPublisher = SelectedAuthor;
+            _publisher.AuthorId = SelectedAuthor.Id;
+
+            // Snimamo promene preko kontrolera (pretpostavka da kontroler ima Update metodu)
+            _bookController.UpdatePublisher(_publisher);
+
+            MessageBox.Show($"Autor {SelectedAuthor.FirstName} {SelectedAuthor.LastName} je uspešno postavljen za novog šefa izdavača!");
+
+            // Opciono: Možeš zatvoriti prozor da bi se osvežio prikaz u glavnom prozoru izdavača
+            this.Close();
+        }
         private void Reset_Click(object sender, RoutedEventArgs e)
         {
             SearchBox.Text = string.Empty;

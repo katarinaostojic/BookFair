@@ -89,6 +89,9 @@ namespace BookFair.Core.Controllers
                     });
                 }
             }
+            _bookDAO.RefreshAllAuthors();
+            _authorDAO.NotifyObservers();
+            _bookDAO.NotifyObservers();
         }
 
         public void DeleteAuthor(int authorId)

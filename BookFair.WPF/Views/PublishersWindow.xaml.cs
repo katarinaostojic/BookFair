@@ -45,6 +45,8 @@ namespace BookFair.WPF.Views
 
             var win = new PublisherAuthorsWindow(_bookController, SelectedPublisher) { Owner = this };
             win.ShowDialog();
+
+            PublishersGrid.Items.Refresh();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();

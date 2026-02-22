@@ -86,6 +86,28 @@ namespace BookFair.Core.Controllers
                 throw new InvalidOperationException("Knjiga nije pronađena.");
         }
 
+        public void UpdatePublisher(Publisher publisher)
+        {
+            // Nađi izdavača u listi i zameni ga
+            var updated = _publisherDAO.EditPublisher(publisher);
+
+            if (updated == null)
+                throw new InvalidOperationException("Izdavač nije pronađen.");
+        }
+
+        public void SyncAuthors(Book book)
+        {
+            _bookDAO.SyncAuthors(book);
+        }
+
+        public void RefreshAllAuthors()
+        {
+            _bookDAO.RefreshAllAuthors();
+        }
+        public void Notify()
+        {
+            _bookDAO.NotifyObservers();
+        }
 
         public void DeleteBook(int bookId)
         {

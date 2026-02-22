@@ -81,6 +81,20 @@ namespace BookFair.WPF.Views
                 return;
             }
 
+            foreach (var dto in booksToRemove)
+            {
+                var book = dto.Book;
+                bool isOnlyAuthor = book.Authors != null
+                    && book.Authors.Count == 1
+                    && book.Authors[0].Id == _authorId;
+
+                if (isOnlyAuthor)
+                {
+                    MessageBox.Show($"Knjiga \"{book.Title}\" mora imati barem jednog autora. Ne možete je ukloniti.");
+                    return;
+                }
+            }
+
             // 3. Otvaramo tvoj novi prozor za potvrdu (onaj bez parametara u zagradi)
             var confirmWindow = new ConfirmRemoveBookWindow();
             confirmWindow.Owner = this;
@@ -122,6 +136,9 @@ namespace BookFair.WPF.Views
                 updatedAuthor.Books = AuthorBooks.Select(dto => dto.Book).ToList();
 
                 _authorController.UpdateAuthor(updatedAuthor, updatedAddress);
+
+                _bookController.Notify();
+
                 DialogResult = true;
                 Close();
             }

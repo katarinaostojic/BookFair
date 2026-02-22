@@ -7,10 +7,11 @@ using System.Windows;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
+using BookFair.Core.Observer;
 
 namespace BookFair.WPF.Views
 {
-    public partial class EditBookWindow : Window, INotifyPropertyChanged
+    public partial class EditBookWindow : Window, INotifyPropertyChanged, IObserver
     {
         public BookDTO Book { get; set; }
 
@@ -35,6 +36,9 @@ namespace BookFair.WPF.Views
 
             _bookController = bookController;
             _bookId = selectedBook.Id;
+
+            _bookController.Subscribe(this); // Prijavi se
+            this.Closed += (s, e) => _bookController.Unsubscribe(this);
 
             Book = new BookDTO(selectedBook);
 
@@ -92,6 +96,38 @@ namespace BookFair.WPF.Views
             _bookController.UpdateBookWithAuthors(updated, authorIds);
 
             Close();
+        }
+
+        public void Update()
+        {
+            // Uzimamo SVEŽU verziju knjige iz kontrolera da vidimo nove autore
+            var freshBook = _bookController.GetAllBooks().FirstOrDefault(b => b.Id == _bookId);
+            if (freshBook != null)
+            {
+                // Ponovo izvuci ID-eve autora (ovaj put su tu i novi)
+                _bookController.SyncAuthors(freshBook);
+
+                var existingIds = (freshBook.Authors ?? new List<Author>())
+                    .Select(a => a.Id)
+                    .ToHashSet();
+
+                var authors = _bookController.GetAllAuthors();
+
+                // Osveži kolekciju koju DataGrid prikazuje
+                AuthorsSelect = new ObservableCollection<AuthorSelectDTO>(
+                    authors.Select(a => new AuthorSelectDTO(a, existingIds.Contains(a.Id)))
+                );
+
+                foreach (var item in AuthorsSelect)
+                {
+                    item.PropertyChanged += AuthorsSelectItem_PropertyChanged;
+                }
+
+                // Javi WPF-u da se lista promenila da bi ponovo nacrtao tabelu
+                OnPropertyChanged(nameof(AuthorsSelect));
+
+                RefreshConfirmState();
+            }
         }
 
         private void OdustaniButton_Click(object sender, RoutedEventArgs e)

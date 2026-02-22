@@ -45,6 +45,7 @@
 
         <DataGrid Grid.Row="2"
                   ItemsSource="{Binding AuthorsView}"
+                  SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   Margin="0,0,0,10">
@@ -73,7 +74,11 @@
         </DataGrid>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="Zatvori" Width="100" Click="Close_Click"/>
+            <Button Content="Postavi za šefa izdavača" 
+                    Width="160" 
+                    Margin="0,0,10,0" 
+                    Click="SetHeadOfPublisher_Click"/>
+                    <Button Content="Zatvori" Width="100" Click="Close_Click"/>
         </StackPanel>
     </Grid>
 </Window>

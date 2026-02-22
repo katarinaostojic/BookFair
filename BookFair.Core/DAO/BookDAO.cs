@@ -110,6 +110,14 @@ public class BookDAO : Subject
         BindAuthors(book);
     }
 
+    public void RefreshAllAuthors()
+    {
+        foreach (var book in _books)
+        {
+            BindAuthors(book);
+        }
+    }
+
     public void SyncPublisher(Book book)
     {
         if (_publisherDAO != null)
