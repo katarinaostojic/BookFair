@@ -263,17 +263,26 @@
             <TabItem Header="Knjige">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Poređenje posetilaca"
+                                Width="170"
+                                Height="25"
+                                Click="OpenVisitorBookCompare_Click"
+                                ToolTip="Poredi posetioce po dve izabrane knjige"/>
+                    </StackPanel>
+
                     <DataGrid x:Name="BooksGrid"
-                  Grid.Row="0"
-                  ItemsSource="{Binding PagedBooks}"
-                  SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  Sorting="BooksGrid_Sorting">
+                              Grid.Row="1"
+                              ItemsSource="{Binding PagedBooks}"
+                              SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              Sorting="BooksGrid_Sorting">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" SortMemberPath="ISBN" Width="*"/>
                             <DataGridTextColumn Header="Naziv" Binding="{Binding Title}" SortMemberPath="Title" Width="2*"/>
@@ -283,7 +292,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,5">
                         <Button x:Name="BooksPrevBtn" Content="Prethodna" Click="BooksPrev_Click" Width="100" Height="25" Margin="5"/>
                         <TextBlock x:Name="BooksPageLbl" Text="1/1 stranica" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
                         <Button x:Name="BooksNextBtn" Content="Sledeća" Click="BooksNext_Click" Width="100" Height="25" Margin="5"/>

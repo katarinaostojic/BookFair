@@ -649,6 +649,17 @@ namespace BookFair.WPF
             win.ShowDialog();
         }
 
+        // posetilac_uslov_knjiga
+        private void OpenVisitorBookCompare_Click(object sender, RoutedEventArgs e)
+        {
+            var allBooks = AppData.BookController.GetAllBooks();
+            var win = new VisitorBookCompareWindow(AppData.VisitorController, allBooks)
+            {
+                Owner = this
+            };
+            win.ShowDialog();
+        }
+
         private void About_Click(object sender, RoutedEventArgs e)
         {
             var w = new AboutWindow { Owner = this };

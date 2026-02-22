@@ -167,5 +167,27 @@ namespace BookFair.Core.Controllers
                 .ThenBy(v => v.FirstName)
                 .ToList();
         }
+
+        public List<Visitor> GetVisitorsWithBothOnWishlist(int bookId1, int bookId2)
+        {
+            return _visitorDAO.getAllVisitors()
+                .Where(v =>
+                {
+                    var wishlist = GetWishlistBooks(v.Id).Select(b => b.Id).ToList();
+                    return wishlist.Contains(bookId1) && wishlist.Contains(bookId2);
+                })
+                .ToList();
+        }
+
+        public List<Visitor> GetVisitorsBoughtFirstNotSecond(int bookId1, int bookId2)
+        {
+            return _visitorDAO.getAllVisitors()
+                .Where(v =>
+                {
+                    var purchases = GetPurchasesForVisitor(v.Id).Select(p => p.BookId).ToList();
+                    return purchases.Contains(bookId1) && !purchases.Contains(bookId2);
+                })
+                .ToList();
+        }
     }
 }
