@@ -14,7 +14,7 @@ namespace BookFair.WPF.Views
     {
         public AuthorDTO Author { get; set; }
 
-        public ObservableCollection<Book> AuthorBooks { get; set; }
+        public ObservableCollection<BookSelectDTO> AuthorBooks { get; set; }
         public Book SelectedBook { get; set; }
 
         private readonly AuthorController _authorController;
@@ -36,7 +36,7 @@ namespace BookFair.WPF.Views
             Author = new AuthorDTO(selectedAuthor);
 
             var books = selectedAuthor.Books ?? new List<Book>();
-            AuthorBooks = new ObservableCollection<Book>(books);
+            AuthorBooks = new ObservableCollection<BookSelectDTO>(books.Select(b => new BookSelectDTO(b)));
         }
 
         private void AddBookToAuthor_Click(object sender, RoutedEventArgs e)
@@ -45,7 +45,7 @@ namespace BookFair.WPF.Views
 
             // 2. Mapiramo ih u BookSelectDTO i filtriramo one koje autor već nema
             var booksToSelect = allBooks
-                .Where(b => !AuthorBooks.Any(ab => ab.ISBN == b.ISBN))
+                .Where(b => !AuthorBooks.Any(ab => ab.Book.ISBN == b.ISBN))
                 .Select(b => new BookSelectDTO(b)) // Tvoj DTO koji si ranije napravio
                 .ToList();
 
@@ -64,26 +64,42 @@ namespace BookFair.WPF.Views
 
                 foreach (var book in selectedBooks)
                 {
-                    AuthorBooks.Add(book);
+                    AuthorBooks.Add(new BookSelectDTO(book));
                 }
             }
         }
 
         private void RemoveBookFromAuthor_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedBook == null)
+            // 1. Nalazimo sve knjige koje je korisnik štiklirao u tabeli
+            var booksToRemove = AuthorBooks.Where(dto => dto.IsSelected).ToList();
+
+            // 2. Provera: Ako niko nije štikliran, obavesti korisnika
+            if (booksToRemove.Count == 0)
             {
-                MessageBox.Show("Morate selektovati knjigu iz tabele da biste je uklonili.");
+                MessageBox.Show("Morate štiklirati barem jednu knjigu koju želite da uklonite.");
                 return;
             }
 
+            // 3. Otvaramo tvoj novi prozor za potvrdu (onaj bez parametara u zagradi)
             var confirmWindow = new ConfirmRemoveBookWindow();
             confirmWindow.Owner = this;
 
-            // Ako korisnik klikne "Potvrdi", prozor vraća true
             if (confirmWindow.ShowDialog() == true)
             {
-                AuthorBooks.Remove(SelectedBook);
+                // 4. Brišemo sve štiklirane knjige iz kolekcije
+                foreach (var dto in booksToRemove)
+                {
+                    AuthorBooks.Remove(dto);
+                }
+            }
+        }
+
+        private void SelectAll_Click(object sender, RoutedEventArgs e)
+        {
+            foreach (var book in AuthorBooks)
+            {
+                book.IsSelected = true;
             }
         }
         private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
@@ -103,7 +119,7 @@ namespace BookFair.WPF.Views
                 updatedAuthor.Id = _authorId;
                 updatedAuthor.AddressId = _addressId;
 
-                updatedAuthor.Books = new List<Book>(AuthorBooks);
+                updatedAuthor.Books = AuthorBooks.Select(dto => dto.Book).ToList();
 
                 _authorController.UpdateAuthor(updatedAuthor, updatedAddress);
                 DialogResult = true;
