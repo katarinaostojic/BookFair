@@ -403,6 +403,15 @@ namespace BookFair.WPF
                         return;
                     }
 
+                    var resultVisitor = MessageBox.Show(
+                        $"Da li ste sigurni da želite da obrišete posetioca:\n{SelectedVisitor.FirstName} {SelectedVisitor.LastName}?",
+                        "Potvrda brisanja",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    if (resultVisitor != MessageBoxResult.Yes)
+                        break;
+
                     try
                     {
                         AppData.VisitorController.DeleteVisitor(SelectedVisitor.Id);
@@ -414,13 +423,21 @@ namespace BookFair.WPF
                         MessageBox.Show(ex.Message);
                     }
                     break;
-
                 case 1: // AUTORI
                     if (SelectedAuthor == null)
                     {
                         MessageBox.Show("Niste izabrali autora.");
                         return;
                     }
+
+                    var resultAuthor = MessageBox.Show(
+                        $"Da li ste sigurni da želite da obrišete autora:\n{SelectedAuthor.FirstName} {SelectedAuthor.LastName}?",
+                        "Potvrda brisanja",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    if (resultAuthor != MessageBoxResult.Yes)
+                        break;
 
                     try
                     {
@@ -440,6 +457,15 @@ namespace BookFair.WPF
                         MessageBox.Show("Niste izabrali knjigu.");
                         return;
                     }
+
+                    var resultBook = MessageBox.Show(
+                        $"Da li ste sigurni da želite da obrišete knjigu:\n{SelectedBook.Title} (ISBN: {SelectedBook.ISBN})?",
+                        "Potvrda brisanja",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    if (resultBook != MessageBoxResult.Yes)
+                        break;
 
                     try
                     {
