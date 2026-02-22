@@ -2,6 +2,7 @@
 using BookFair.Core.Observer;
 using BookFair.WPF.Controllers;
 using BookFair.WPF.Views;
+using BookFair.WPF.Services;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -40,7 +41,7 @@ namespace BookFair.WPF
 
         // Visitor search/sort/paging
         private List<string> _visitorQueryParts = new();
-        private int _currentVisitorPage = 1;
+        private int _visitorsPageIndex = 0;
         private const int PageSize = 16;
         private List<Visitor> _allFilteredVisitors = new();
 
@@ -57,7 +58,7 @@ namespace BookFair.WPF
         private int _booksPageIndex = 0;
         private int _booksTotalPages = 1;
 
-        // Akceleratori (RoutedCommands)
+        // Akceleratori
         public static readonly RoutedUICommand AddCmd =
             new RoutedUICommand("Add", "AddCmd", typeof(MainWindow));
 
@@ -138,7 +139,7 @@ namespace BookFair.WPF
 
             RefreshAuthorsPaging(resetToFirstPage: true);
             RefreshBooksPaging(resetToFirstPage: true);
-            UpdateVisitorsPageLabel();
+            RefreshVisitorsPaging(resetToFirstPage: true);
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -215,49 +216,34 @@ namespace BookFair.WPF
                        ContainsCI(v.LastName, _visitorQueryParts[2]);
             });
 
-            // 2) sortiranje
-            if (_sortDirection == ListSortDirection.Ascending)
-            {
-                filtered = _sortColumn switch
-                {
-                    "FirstName" => filtered.OrderBy(v => v.FirstName),
-                    "LastName" => filtered.OrderBy(v => v.LastName),
-                    "VisitorStatus" => filtered.OrderBy(v => v.VisitorStatus),
-                    "Address" => filtered.OrderBy(v => $"{v.Address.City} {v.Address.Street} {v.Address.Number}"),
-                    "MembershipNumberCard" => filtered.OrderBy(v => v.MembershipNumberCard).ThenBy(v => v.CurrentYearOfMembership),
-                    _ => filtered.OrderBy(v => v.LastName)
-                };
-            }
-            else
-            {
-                filtered = _sortColumn switch
-                {
-                    "FirstName" => filtered.OrderByDescending(v => v.FirstName),
-                    "LastName" => filtered.OrderByDescending(v => v.LastName),
-                    "VisitorStatus" => filtered.OrderByDescending(v => v.VisitorStatus),
-                    "Address" => filtered.OrderByDescending(v => $"{v.Address.City} {v.Address.Street} {v.Address.Number}"),
-                    "MembershipNumberCard" => filtered.OrderByDescending(v => v.MembershipNumberCard).ThenByDescending(v => v.CurrentYearOfMembership),
-                    _ => filtered.OrderByDescending(v => v.LastName)
-                };
-            }
+            // 2) sortiranje (pre paginacije)
+            filtered = SortService.SortVisitors(filtered, _sortColumn, _sortDirection);
 
             _allFilteredVisitors = filtered.ToList();
 
             // 3) paginacija posetilaca
-            Visitors.Clear();
-            var pageItems = _allFilteredVisitors
-                .Skip((_currentVisitorPage - 1) * PageSize)
-                .Take(PageSize);
-
-            foreach (var v in pageItems)
-                Visitors.Add(v);
+            RefreshVisitorsPaging(resetToFirstPage: false);
 
             _authorsView.Refresh();
             _booksView.Refresh();
             RefreshAuthorsPaging(resetToFirstPage: true);
             RefreshBooksPaging(resetToFirstPage: true);
+        }
 
-            UpdateVisitorsPageLabel();
+        // VISITORS paging (isto kao Authors/Books)
+        private void RefreshVisitorsPaging(bool resetToFirstPage)
+        {
+            if (resetToFirstPage) _visitorsPageIndex = 0;
+
+            Visitors.Clear();
+            var pageItems = PagingService.Page(_allFilteredVisitors, ref _visitorsPageIndex, PageSize, out int totalPages);
+
+            foreach (var v in pageItems)
+                Visitors.Add(v);
+
+            PageNumberText.Text = $"{_visitorsPageIndex + 1}/{totalPages} stranica";
+            if (VisitorsPrevBtn != null) VisitorsPrevBtn.IsEnabled = _visitorsPageIndex > 0;
+            if (VisitorsNextBtn != null) VisitorsNextBtn.IsEnabled = _visitorsPageIndex < totalPages - 1;
         }
 
         // AUTHORS paging
@@ -265,16 +251,7 @@ namespace BookFair.WPF
         {
             if (resetToFirstPage) _authorsPageIndex = 0;
 
-            int totalItems = _authorsView.Cast<Author>().Count();
-            _authorsTotalPages = Math.Max(1, (int)Math.Ceiling(totalItems / (double)PageSize));
-
-            if (_authorsPageIndex >= _authorsTotalPages) _authorsPageIndex = _authorsTotalPages - 1;
-            if (_authorsPageIndex < 0) _authorsPageIndex = 0;
-
-            var pageItems = _authorsView.Cast<Author>()
-                .Skip(_authorsPageIndex * PageSize)
-                .Take(PageSize)
-                .ToList();
+            var pageItems = PagingService.Page(_authorsView.Cast<Author>(), ref _authorsPageIndex, PageSize, out _authorsTotalPages);
 
             PagedAuthors.Clear();
             foreach (var a in pageItems) PagedAuthors.Add(a);
@@ -289,16 +266,7 @@ namespace BookFair.WPF
         {
             if (resetToFirstPage) _booksPageIndex = 0;
 
-            int totalItems = _booksView.Cast<Book>().Count();
-            _booksTotalPages = Math.Max(1, (int)Math.Ceiling(totalItems / (double)PageSize));
-
-            if (_booksPageIndex >= _booksTotalPages) _booksPageIndex = _booksTotalPages - 1;
-            if (_booksPageIndex < 0) _booksPageIndex = 0;
-
-            var pageItems = _booksView.Cast<Book>()
-                .Skip(_booksPageIndex * PageSize)
-                .Take(PageSize)
-                .ToList();
+            var pageItems = PagingService.Page(_booksView.Cast<Book>(), ref _booksPageIndex, PageSize, out _booksTotalPages);
 
             PagedBooks.Clear();
             foreach (var b in pageItems) PagedBooks.Add(b);
@@ -306,16 +274,6 @@ namespace BookFair.WPF
             BooksPageLbl.Text = $"{_booksPageIndex + 1}/{_booksTotalPages} stranica";
             BooksPrevBtn.IsEnabled = _booksPageIndex > 0;
             BooksNextBtn.IsEnabled = _booksPageIndex < _booksTotalPages - 1;
-        }
-
-        // VISITORS paging
-        private void UpdateVisitorsPageLabel()
-        {
-            int totalPages = Math.Max(1, (int)Math.Ceiling(_allFilteredVisitors.Count / (double)PageSize));
-            PageNumberText.Text = $"{_currentVisitorPage}/{totalPages} stranica";
-
-            if (VisitorsPrevBtn != null) VisitorsPrevBtn.IsEnabled = _currentVisitorPage > 1;
-            if (VisitorsNextBtn != null) VisitorsNextBtn.IsEnabled = _currentVisitorPage < totalPages;
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
@@ -423,6 +381,7 @@ namespace BookFair.WPF
                         MessageBox.Show(ex.Message);
                     }
                     break;
+
                 case 1: // AUTORI
                     if (SelectedAuthor == null)
                     {
@@ -512,7 +471,7 @@ namespace BookFair.WPF
 
             if (_selectedTabHeader == "Posetioci")
             {
-                _currentVisitorPage = 1;
+                _visitorsPageIndex = 0;
                 _visitorQueryParts = ParseCommaQuery(q, maxParts: 3);
                 Update();
                 return;
@@ -522,20 +481,20 @@ namespace BookFair.WPF
         // Visitor paginacija dugmici
         private void PrevPage_Click(object sender, RoutedEventArgs e)
         {
-            if (_currentVisitorPage > 1)
+            if (_visitorsPageIndex > 0)
             {
-                _currentVisitorPage--;
-                Update();
+                _visitorsPageIndex--;
+                RefreshVisitorsPaging(false);
             }
         }
 
         private void NextPage_Click(object sender, RoutedEventArgs e)
         {
-            int totalPages = Math.Max(1, (int)Math.Ceiling(_allFilteredVisitors.Count / (double)PageSize));
-            if (_currentVisitorPage < totalPages)
+            int totalPages = PagingService.GetTotalPages(_allFilteredVisitors.Count, PageSize);
+            if (_visitorsPageIndex < totalPages - 1)
             {
-                _currentVisitorPage++;
-                Update();
+                _visitorsPageIndex++;
+                RefreshVisitorsPaging(false);
             }
         }
 
@@ -552,7 +511,7 @@ namespace BookFair.WPF
             RefreshAuthorsPaging(false);
         }
 
-        // Book ppaginacija
+        // Book paginacija
         private void BooksPrev_Click(object sender, RoutedEventArgs e)
         {
             _booksPageIndex--;
@@ -571,14 +530,10 @@ namespace BookFair.WPF
             e.Handled = true;
 
             _sortColumn = e.Column.SortMemberPath;
-
-            _sortDirection = (e.Column.SortDirection == ListSortDirection.Ascending)
-                ? ListSortDirection.Descending
-                : ListSortDirection.Ascending;
-
+            _sortDirection = SortService.Toggle(e.Column.SortDirection);
             e.Column.SortDirection = _sortDirection;
 
-            _currentVisitorPage = 1;
+            _visitorsPageIndex = 0;
             Update();
         }
 
@@ -586,16 +541,11 @@ namespace BookFair.WPF
         {
             e.Handled = true;
 
-            var direction = (e.Column.SortDirection != ListSortDirection.Ascending)
-                ? ListSortDirection.Ascending
-                : ListSortDirection.Descending;
-
-            _authorsView.SortDescriptions.Clear();
-            _authorsView.SortDescriptions.Add(new SortDescription(e.Column.SortMemberPath, direction));
+            var direction = SortService.Toggle(e.Column.SortDirection);
+            SortService.ApplySort(_authorsView, e.Column.SortMemberPath, direction);
             _authorsView.Refresh();
 
             e.Column.SortDirection = direction;
-
             RefreshAuthorsPaging(true);
         }
 
@@ -603,16 +553,11 @@ namespace BookFair.WPF
         {
             e.Handled = true;
 
-            var direction = (e.Column.SortDirection != ListSortDirection.Ascending)
-                ? ListSortDirection.Ascending
-                : ListSortDirection.Descending;
-
-            _booksView.SortDescriptions.Clear();
-            _booksView.SortDescriptions.Add(new SortDescription(e.Column.SortMemberPath, direction));
+            var direction = SortService.Toggle(e.Column.SortDirection);
+            SortService.ApplySort(_booksView, e.Column.SortMemberPath, direction);
             _booksView.Refresh();
 
             e.Column.SortDirection = direction;
-
             RefreshBooksPaging(true);
         }
 
@@ -620,6 +565,7 @@ namespace BookFair.WPF
         private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 0;
         private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 1;
         private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = 2;
+
         private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
         {
             var win = new PublishersWindow(AppData.BookController)
@@ -629,7 +575,7 @@ namespace BookFair.WPF
             win.ShowDialog();
         }
 
-        // Filteri
+        // Filteri - autor knjiga
         private bool AuthorFilter(object item)
         {
             if (item is not Author a) return false;

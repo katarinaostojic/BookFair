@@ -1,5 +1,6 @@
 # Predmetni projekat iz pretmeta OISISI
 
 Članovi tima:
-* RA212/2023 Katarina Ostojic
-* RA155/2023 Nenad Veselinovic
+
+* Student 1: Nenad Veselinović RA155/2023
+* Student 2: Katarina Ostojić RA212/2023
