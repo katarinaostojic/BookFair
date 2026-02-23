@@ -1,5 +1,6 @@
 ﻿using BookFair.Core.Controllers;
 using BookFair.Core.Models;
+using BookFair.WPF.Localization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -22,6 +23,8 @@ namespace BookFair.WPF.Views
         public ICollectionView Group2View { get; }
 
         private List<string> _queryParts = new();
+
+        private string T(string key) => TranslationSource.Instance[key];
 
         public VisitorBookCompareWindow(VisitorController visitorController, List<Book> allBooks)
         {
@@ -46,13 +49,13 @@ namespace BookFair.WPF.Views
 
             if (book1 == null || book2 == null)
             {
-                MessageBox.Show("Morate izabrati obe knjige.");
+                MessageBox.Show(T("Msg_SelectBothBooks"));
                 return;
             }
 
             if (book1.Id == book2.Id)
             {
-                MessageBox.Show("Morate izabrati dve različite knjige.");
+                MessageBox.Show(T("Msg_SelectDifferentBooks"));
                 return;
             }
 
