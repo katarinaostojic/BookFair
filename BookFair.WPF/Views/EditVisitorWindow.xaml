@@ -263,7 +263,7 @@
                                 <Button Content="Odustani" Width="100" Height="30" Margin="0,0,10,0"
                                         Click="CancelSelection_Click"/>
                                 <Button Content="Dodaj izabrane" Width="120" Height="30"
-                                        Click="ConfirmSelection_Click" Background="LightGreen"/>
+                                        Click="ConfirmSelection_Click"/>
                             </StackPanel>
                         </Grid>
                     </Border>

@@ -26,7 +26,7 @@ namespace BookFair.WPF.Views
             _bookController = bookController;
             _publisher = publisher;
 
-            PublisherInfoText.Text = $"Izdavač: {_publisher.PublisherName}";
+            PublisherInfoText.Text = string.Format(Properties.Resources.Publisher_InfoFormat, _publisher.PublisherName);
 
             foreach (var b in _bookController.GetBooksByPublisher(_publisher.Id))
                 Books.Add(b);

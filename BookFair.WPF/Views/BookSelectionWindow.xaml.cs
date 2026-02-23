@@ -37,7 +37,7 @@ namespace BookFair.WPF.Views
             // Provera da li je barem jedna knjiga selektovana
             if (!BookOptions.Any(b => b.IsSelected))
             {
-                MessageBox.Show("Molimo selektujte barem jednu knjigu za dodavanje.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(Properties.Resources.Msg_SelectAtLeastOneBook, Properties.Resources.Msg_ErrorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             DialogResult = true;

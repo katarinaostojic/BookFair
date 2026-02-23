@@ -29,7 +29,7 @@ namespace BookFair.WPF.Views
             _bookController = bookController;
             _publisher = publisher;
 
-            PublisherInfoText.Text = $"Izdavač: {_publisher.PublisherName}";
+            PublisherInfoText.Text = string.Format(Properties.Resources.Publisher_InfoFormat, _publisher.PublisherName);
 
             foreach (var a in _bookController.GetAuthorsByPublisher(_publisher.Id))
                 Authors.Add(a);
@@ -91,16 +91,22 @@ namespace BookFair.WPF.Views
         {
             if (SelectedAuthor == null)
             {
-                MessageBox.Show("Morate selektovati autora iz tabele.");
+                MessageBox.Show(Properties.Resources.Msg_SelectAuthor);
                 return;
             }
 
             // Specifikacija kaže: Najmanje 5 godina iskustva
             if (SelectedAuthor.YearsOfExperience < 5)
             {
-                MessageBox.Show($"Autor {SelectedAuthor.FirstName} {SelectedAuthor.LastName} ne ispunjava uslove. " +
-                                $"Potrebno je 5 godina iskustva, a autor ima {SelectedAuthor.YearsOfExperience}.",
-                                "Greška pri postavljanju", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    string.Format(Properties.Resources.Msg_SetHead_InvalidExperience,
+                        SelectedAuthor.FirstName,
+                        SelectedAuthor.LastName,
+                        5,
+                        SelectedAuthor.YearsOfExperience),
+                    Properties.Resources.Msg_SetHead_ErrorTitle,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
                 return;
             }
 
@@ -111,7 +117,7 @@ namespace BookFair.WPF.Views
             // Snimamo promene preko kontrolera (pretpostavka da kontroler ima Update metodu)
             _bookController.UpdatePublisher(_publisher);
 
-            MessageBox.Show($"Autor {SelectedAuthor.FirstName} {SelectedAuthor.LastName} je uspešno postavljen za novog šefa izdavača!");
+            MessageBox.Show(string.Format(Properties.Resources.Msg_SetHead_Success, SelectedAuthor.FirstName, SelectedAuthor.LastName));
 
             // Opciono: Možeš zatvoriti prozor da bi se osvežio prikaz u glavnom prozoru izdavača
             this.Close();

@@ -36,7 +36,7 @@ namespace BookFair.WPF.Views
         {
             if (SelectedPublisher == null)
             {
-                MessageBox.Show("Morate selektovati izdavača.");
+                MessageBox.Show(Properties.Resources.Msg_SelectPublisher);
                 return;
             }
 
@@ -48,7 +48,7 @@ namespace BookFair.WPF.Views
         {
             if (SelectedPublisher == null)
             {
-                MessageBox.Show("Morate selektovati izdavača.");
+                MessageBox.Show(Properties.Resources.Msg_SelectPublisher);
                 return;
             }
 
