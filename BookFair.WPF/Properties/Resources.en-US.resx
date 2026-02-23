@@ -516,4 +516,39 @@
   <data name="EditBook_Title" xml:space="preserve">
     <value>Edit book</value>
   </data>
+	<data name="Btn_Search" xml:space="preserve"><value>Search</value></data>
+	<data name="Btn_Reset" xml:space="preserve"><value>Reset</value></data>
+	<data name="Btn_Confirm" xml:space="preserve"><value>Confirm</value></data>
+
+	<data name="Msg_ErrorTitle" xml:space="preserve"><value>Error</value></data>
+	<data name="Publisher_InfoFormat" xml:space="preserve"><value>Publisher: {0}</value></data>
+
+	<data name="Col_Book_PageCount" xml:space="preserve"><value>Page count</value></data>
+	<data name="Col_Author_Phone" xml:space="preserve"><value>Phone</value></data>
+	<data name="Msg_SelectPublisher" xml:space="preserve"><value>You must select a publisher.</value></data>
+
+	<data name="Publishers_Btn_PublisherBooks" xml:space="preserve"><value>Publisher books</value></data>
+	<data name="Publishers_Btn_PublisherAuthors" xml:space="preserve"><value>Publisher authors</value></data>
+
+	<data name="Publishers_Col_Name" xml:space="preserve"><value>Name</value></data>
+	<data name="Publishers_Col_Head" xml:space="preserve"><value>Head of publisher</value></data>
+	<data name="Publishers_Col_BooksCount" xml:space="preserve"><value>Books count</value></data>
+	<data name="Publishers_Col_AuthorsCount" xml:space="preserve"><value>Authors count</value></data>
+	<data name="PublisherBooks_Title" xml:space="preserve"><value>Publisher books</value></data>
+	<data name="PublisherBooks_Header" xml:space="preserve"><value>Books of the selected publisher</value></data>
+	<data name="PublisherBooks_Tooltip_Search" xml:space="preserve"><value>Search books (part of title or ISBN)</value></data>
+	<data name="PublisherAuthors_Title" xml:space="preserve"><value>Publisher authors</value></data>
+	<data name="PublisherAuthors_Header" xml:space="preserve"><value>Authors whose books are published by the selected publisher</value></data>
+	<data name="PublisherAuthors_Tooltip_Search" xml:space="preserve"><value>Search authors (last name[, first name])</value></data>
+	<data name="PublisherAuthors_Btn_SetHeadOfPublisher" xml:space="preserve"><value>Set as head of publisher</value></data>
+
+	<data name="Msg_SetHead_InvalidExperience" xml:space="preserve"><value>Author {0} {1} does not meet the requirements. {2} years of experience are required, but the author has {3}.</value></data>
+	<data name="Msg_SetHead_ErrorTitle" xml:space="preserve"><value>Assignment error</value></data>
+	<data name="Msg_SetHead_Success" xml:space="preserve"><value>Author {0} {1} has been successfully set as the new head of the publisher!</value></data>
+	<data name="BookSelection_Title" xml:space="preserve"><value>Select books</value></data>
+	<data name="BookSelection_Header" xml:space="preserve"><value>Select the books you want to add:</value></data>
+	<data name="BookSelection_SelectAll" xml:space="preserve"><value>All</value></data>
+	<data name="BookSelection_SelectAll_Tooltip" xml:space="preserve"><value>Select/Deselect all books</value></data>
+
+	<data name="Msg_SelectAtLeastOneBook" xml:space="preserve"><value>Please select at least one book to add.</value></data>
 </root>

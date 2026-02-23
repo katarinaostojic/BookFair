@@ -516,4 +516,39 @@
   <data name="EditBook_Title" xml:space="preserve">
     <value>Izmeni knjigu</value>
   </data>
+	<data name="Btn_Search" xml:space="preserve"><value>Pretraži</value></data>
+	<data name="Btn_Reset" xml:space="preserve"><value>Reset</value></data>
+	<data name="Btn_Confirm" xml:space="preserve"><value>Potvrdi</value></data>
+
+	<data name="Msg_ErrorTitle" xml:space="preserve"><value>Greška</value></data>
+	<data name="Publisher_InfoFormat" xml:space="preserve"><value>Izdavač: {0}</value></data>
+
+	<data name="Col_Book_PageCount" xml:space="preserve"><value>Broj strana</value></data>
+	<data name="Col_Author_Phone" xml:space="preserve"><value>Telefon</value></data>
+	<data name="Msg_SelectPublisher" xml:space="preserve"><value>Morate selektovati izdavača.</value></data>
+
+	<data name="Publishers_Btn_PublisherBooks" xml:space="preserve"><value>Knjige izdavača</value></data>
+	<data name="Publishers_Btn_PublisherAuthors" xml:space="preserve"><value>Autori izdavača</value></data>
+
+	<data name="Publishers_Col_Name" xml:space="preserve"><value>Naziv</value></data>
+	<data name="Publishers_Col_Head" xml:space="preserve"><value>Šef izdavača</value></data>
+	<data name="Publishers_Col_BooksCount" xml:space="preserve"><value>Broj knjiga</value></data>
+	<data name="Publishers_Col_AuthorsCount" xml:space="preserve"><value>Broj autora</value></data>
+	<data name="PublisherBooks_Title" xml:space="preserve"><value>Knjige izdavača</value></data>
+	<data name="PublisherBooks_Header" xml:space="preserve"><value>Knjige izabranog izdavača</value></data>
+	<data name="PublisherBooks_Tooltip_Search" xml:space="preserve"><value>Pretraga knjiga (deo naslova ili ISBN)</value></data>
+	<data name="PublisherAuthors_Title" xml:space="preserve"><value>Autori izdavača</value></data>
+	<data name="PublisherAuthors_Header" xml:space="preserve"><value>Autori čije knjige su izdate kod izabranog izdavača</value></data>
+	<data name="PublisherAuthors_Tooltip_Search" xml:space="preserve"><value>Pretraga autora (prezime[, ime])</value></data>
+	<data name="PublisherAuthors_Btn_SetHeadOfPublisher" xml:space="preserve"><value>Postavi za šefa izdavača</value></data>
+
+	<data name="Msg_SetHead_InvalidExperience" xml:space="preserve"><value>Autor {0} {1} ne ispunjava uslove. Potrebno je {2} godina iskustva, a autor ima {3}.</value></data>
+	<data name="Msg_SetHead_ErrorTitle" xml:space="preserve"><value>Greška pri postavljanju</value></data>
+	<data name="Msg_SetHead_Success" xml:space="preserve"><value>Autor {0} {1} je uspešno postavljen za novog šefa izdavača!</value></data>
+	<data name="BookSelection_Title" xml:space="preserve"><value>Izaberite knjige</value></data>
+	<data name="BookSelection_Header" xml:space="preserve"><value>Izaberite knjige koje želite da dodate:</value></data>
+	<data name="BookSelection_SelectAll" xml:space="preserve"><value>Sve</value></data>
+	<data name="BookSelection_SelectAll_Tooltip" xml:space="preserve"><value>Selektuj/Deslektuj sve knjige</value></data>
+
+	<data name="Msg_SelectAtLeastOneBook" xml:space="preserve"><value>Molimo selektujte barem jednu knjigu za dodavanje.</value></data>
 </root>

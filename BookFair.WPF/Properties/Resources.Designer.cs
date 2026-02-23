@@ -277,6 +277,42 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izaberite knjige koje želite da dodate:.
+        /// </summary>
+        public static string BookSelection_Header {
+            get {
+                return ResourceManager.GetString("BookSelection_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sve.
+        /// </summary>
+        public static string BookSelection_SelectAll {
+            get {
+                return ResourceManager.GetString("BookSelection_SelectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selektuj/Deslektuj sve knjige.
+        /// </summary>
+        public static string BookSelection_SelectAll_Tooltip {
+            get {
+                return ResourceManager.GetString("BookSelection_SelectAll_Tooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izaberite knjige.
+        /// </summary>
+        public static string BookSelection_Title {
+            get {
+                return ResourceManager.GetString("BookSelection_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Posetioci autora.
         /// </summary>
         public static string Btn_AuthorVisitors {
@@ -291,6 +327,15 @@ namespace BookFair.WPF.Properties {
         public static string Btn_Cancel {
             get {
                 return ResourceManager.GetString("Btn_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potvrdi.
+        /// </summary>
+        public static string Btn_Confirm {
+            get {
+                return ResourceManager.GetString("Btn_Confirm", resourceCulture);
             }
         }
         
@@ -313,11 +358,29 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset.
+        /// </summary>
+        public static string Btn_Reset {
+            get {
+                return ResourceManager.GetString("Btn_Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sačuvaj.
         /// </summary>
         public static string Btn_Save {
             get {
                 return ResourceManager.GetString("Btn_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretraži.
+        /// </summary>
+        public static string Btn_Search {
+            get {
+                return ResourceManager.GetString("Btn_Search", resourceCulture);
             }
         }
         
@@ -385,6 +448,15 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Telefon.
+        /// </summary>
+        public static string Col_Author_Phone {
+            get {
+                return ResourceManager.GetString("Col_Author_Phone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Žanr.
         /// </summary>
         public static string Col_Book_Genre {
@@ -399,6 +471,15 @@ namespace BookFair.WPF.Properties {
         public static string Col_Book_ISBN {
             get {
                 return ResourceManager.GetString("Col_Book_ISBN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj strana.
+        /// </summary>
+        public static string Col_Book_PageCount {
+            get {
+                return ResourceManager.GetString("Col_Book_PageCount", resourceCulture);
             }
         }
         
@@ -754,6 +835,15 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Greška.
+        /// </summary>
+        public static string Msg_ErrorTitle {
+            get {
+                return ResourceManager.GetString("Msg_ErrorTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Niste izabrali autora..
         /// </summary>
         public static string Msg_NotSelectedAuthor {
@@ -777,6 +867,15 @@ namespace BookFair.WPF.Properties {
         public static string Msg_NotSelectedVisitor {
             get {
                 return ResourceManager.GetString("Msg_NotSelectedVisitor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Molimo selektujte barem jednu knjigu za dodavanje..
+        /// </summary>
+        public static string Msg_SelectAtLeastOneBook {
+            get {
+                return ResourceManager.GetString("Msg_SelectAtLeastOneBook", resourceCulture);
             }
         }
         
@@ -808,6 +907,15 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Morate selektovati izdavača..
+        /// </summary>
+        public static string Msg_SelectPublisher {
+            get {
+                return ResourceManager.GetString("Msg_SelectPublisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Morate selektovati posetioca..
         /// </summary>
         public static string Msg_SelectVisitor {
@@ -826,11 +934,164 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Greška pri postavljanju.
+        /// </summary>
+        public static string Msg_SetHead_ErrorTitle {
+            get {
+                return ResourceManager.GetString("Msg_SetHead_ErrorTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autor {0} {1} ne ispunjava uslove. Potrebno je {2} godina iskustva, a autor ima {3}..
+        /// </summary>
+        public static string Msg_SetHead_InvalidExperience {
+            get {
+                return ResourceManager.GetString("Msg_SetHead_InvalidExperience", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autor {0} {1} je uspešno postavljen za novog šefa izdavača!.
+        /// </summary>
+        public static string Msg_SetHead_Success {
+            get {
+                return ResourceManager.GetString("Msg_SetHead_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0}/{1} stranica.
         /// </summary>
         public static string Paging_PageFormat {
             get {
                 return ResourceManager.GetString("Paging_PageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izdavač: {0}.
+        /// </summary>
+        public static string Publisher_InfoFormat {
+            get {
+                return ResourceManager.GetString("Publisher_InfoFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Postavi za šefa izdavača.
+        /// </summary>
+        public static string PublisherAuthors_Btn_SetHeadOfPublisher {
+            get {
+                return ResourceManager.GetString("PublisherAuthors_Btn_SetHeadOfPublisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori čije knjige su izdate kod izabranog izdavača.
+        /// </summary>
+        public static string PublisherAuthors_Header {
+            get {
+                return ResourceManager.GetString("PublisherAuthors_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori izdavača.
+        /// </summary>
+        public static string PublisherAuthors_Title {
+            get {
+                return ResourceManager.GetString("PublisherAuthors_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretraga autora (prezime[, ime]).
+        /// </summary>
+        public static string PublisherAuthors_Tooltip_Search {
+            get {
+                return ResourceManager.GetString("PublisherAuthors_Tooltip_Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjige izabranog izdavača.
+        /// </summary>
+        public static string PublisherBooks_Header {
+            get {
+                return ResourceManager.GetString("PublisherBooks_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjige izdavača.
+        /// </summary>
+        public static string PublisherBooks_Title {
+            get {
+                return ResourceManager.GetString("PublisherBooks_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretraga knjiga (deo naslova ili ISBN).
+        /// </summary>
+        public static string PublisherBooks_Tooltip_Search {
+            get {
+                return ResourceManager.GetString("PublisherBooks_Tooltip_Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori izdavača.
+        /// </summary>
+        public static string Publishers_Btn_PublisherAuthors {
+            get {
+                return ResourceManager.GetString("Publishers_Btn_PublisherAuthors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjige izdavača.
+        /// </summary>
+        public static string Publishers_Btn_PublisherBooks {
+            get {
+                return ResourceManager.GetString("Publishers_Btn_PublisherBooks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj autora.
+        /// </summary>
+        public static string Publishers_Col_AuthorsCount {
+            get {
+                return ResourceManager.GetString("Publishers_Col_AuthorsCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj knjiga.
+        /// </summary>
+        public static string Publishers_Col_BooksCount {
+            get {
+                return ResourceManager.GetString("Publishers_Col_BooksCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Šef izdavača.
+        /// </summary>
+        public static string Publishers_Col_Head {
+            get {
+                return ResourceManager.GetString("Publishers_Col_Head", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naziv.
+        /// </summary>
+        public static string Publishers_Col_Name {
+            get {
+                return ResourceManager.GetString("Publishers_Col_Name", resourceCulture);
             }
         }
         
