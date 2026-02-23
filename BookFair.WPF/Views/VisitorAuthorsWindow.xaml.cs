@@ -1,5 +1,6 @@
 ﻿using BookFair.Core.Controllers;
 using BookFair.Core.Models;
+using BookFair.WPF.Localization;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -27,7 +28,11 @@ namespace BookFair.WPF.Views
             _visitorController = visitorController;
             _visitor = visitor;
 
-            VisitorInfoText.Text = $"Posetilac: {_visitor.MembershipNumberCard} — {_visitor.FirstName} {_visitor.LastName}";
+            VisitorInfoText.Text = string.Format(
+                TranslationSource.Instance["VisitorAuthors_InfoFormat"],
+                _visitor.MembershipNumberCard,
+                _visitor.FirstName,
+                _visitor.LastName);
 
             foreach (var a in _visitorController.GetWishlistAuthors(_visitor.Id))
                 Authors.Add(a);
