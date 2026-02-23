@@ -353,4 +353,33 @@
 	<data name="EditAuthor_Msg_SelectBookToRemove" xml:space="preserve"><value>Morate štiklirati barem jednu knjigu koju želite da uklonite.</value></data>
 	<data name="EditAuthor_Msg_CannotRemoveOnlyAuthor" xml:space="preserve"><value>Knjiga &quot;{0}&quot; mora imati barem jednog autora. Ne možete je ukloniti.</value></data>
 	<data name="EditAuthor_Msg_Invalid" xml:space="preserve"><value>Autor ne moze biti izmenjen. Nisu sva polja validno popunjena.</value></data>
+	<data name="AddBook_Title" xml:space="preserve"><value>Dodaj knjigu</value></data>
+	<data name="AddBook_Label_ISBN" xml:space="preserve"><value>ISBN</value></data>
+	<data name="AddBook_Label_Title" xml:space="preserve"><value>Naziv</value></data>
+	<data name="AddBook_Label_Genre" xml:space="preserve"><value>Žanr</value></data>
+	<data name="AddBook_Label_ReleaseYear" xml:space="preserve"><value>Godina izdanja</value></data>
+	<data name="AddBook_Label_Price" xml:space="preserve"><value>Cena</value></data>
+	<data name="AddBook_Label_PageCount" xml:space="preserve"><value>Broj strana</value></data>
+	<data name="AddBook_Label_Publisher" xml:space="preserve"><value>Izdavač</value></data>
+	<data name="AddBook_Label_Authors" xml:space="preserve"><value>Autori</value></data>
+	<data name="AddBook_Msg_SelectAuthor" xml:space="preserve"><value>Morate odabrati bar jednog autora.</value></data>
+
+	<data name="Val_Book_ISBN_Required" xml:space="preserve"><value>ISBN je obavezan!</value></data>
+	<data name="Val_Book_ISBN_Format" xml:space="preserve"><value>ISBN nije u ispravnom formatu!</value></data>
+	<data name="Val_Book_Title_Required" xml:space="preserve"><value>Naziv je obavezan!</value></data>
+	<data name="Val_Book_Genre_Required" xml:space="preserve"><value>Žanr je obavezan!</value></data>
+
+	<data name="Val_Book_ReleaseYear_Required" xml:space="preserve"><value>Godina izdanja je obavezna!</value></data>
+	<data name="Val_Book_ReleaseYear_Number" xml:space="preserve"><value>Godina izdanja mora biti broj!</value></data>
+	<data name="Val_Book_ReleaseYear_Range" xml:space="preserve"><value>Godina izdanja nije validna!</value></data>
+
+	<data name="Val_Book_Price_Required" xml:space="preserve"><value>Cena je obavezna!</value></data>
+	<data name="Val_Book_Price_Number" xml:space="preserve"><value>Cena mora biti broj!</value></data>
+	<data name="Val_Book_Price_Positive" xml:space="preserve"><value>Cena mora biti pozitivan broj!</value></data>
+
+	<data name="Val_Book_PageCount_Required" xml:space="preserve"><value>Broj strana je obavezan!</value></data>
+	<data name="Val_Book_PageCount_Number" xml:space="preserve"><value>Broj strana mora biti broj!</value></data>
+	<data name="Val_Book_PageCount_Positive" xml:space="preserve"><value>Broj strana mora biti veći od 0!</value></data>
+
+	<data name="Val_Book_Publisher_Required" xml:space="preserve"><value>Morate izabrati izdavača!</value></data>
 </root>

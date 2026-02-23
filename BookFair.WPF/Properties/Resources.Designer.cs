@@ -178,6 +178,96 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Autori.
+        /// </summary>
+        public static string AddBook_Label_Authors {
+            get {
+                return ResourceManager.GetString("AddBook_Label_Authors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Žanr.
+        /// </summary>
+        public static string AddBook_Label_Genre {
+            get {
+                return ResourceManager.GetString("AddBook_Label_Genre", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ISBN.
+        /// </summary>
+        public static string AddBook_Label_ISBN {
+            get {
+                return ResourceManager.GetString("AddBook_Label_ISBN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj strana.
+        /// </summary>
+        public static string AddBook_Label_PageCount {
+            get {
+                return ResourceManager.GetString("AddBook_Label_PageCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cena.
+        /// </summary>
+        public static string AddBook_Label_Price {
+            get {
+                return ResourceManager.GetString("AddBook_Label_Price", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izdavač.
+        /// </summary>
+        public static string AddBook_Label_Publisher {
+            get {
+                return ResourceManager.GetString("AddBook_Label_Publisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina izdanja.
+        /// </summary>
+        public static string AddBook_Label_ReleaseYear {
+            get {
+                return ResourceManager.GetString("AddBook_Label_ReleaseYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naziv.
+        /// </summary>
+        public static string AddBook_Label_Title {
+            get {
+                return ResourceManager.GetString("AddBook_Label_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate odabrati bar jednog autora..
+        /// </summary>
+        public static string AddBook_Msg_SelectAuthor {
+            get {
+                return ResourceManager.GetString("AddBook_Msg_SelectAuthor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj knjigu.
+        /// </summary>
+        public static string AddBook_Title {
+            get {
+                return ResourceManager.GetString("AddBook_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sajam Knjiga.
         /// </summary>
         public static string App_Title {
@@ -1029,6 +1119,132 @@ namespace BookFair.WPF.Properties {
         public static string Val_Author_Street_Required {
             get {
                 return ResourceManager.GetString("Val_Author_Street_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Žanr je obavezan!.
+        /// </summary>
+        public static string Val_Book_Genre_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_Genre_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ISBN nije u ispravnom formatu!.
+        /// </summary>
+        public static string Val_Book_ISBN_Format {
+            get {
+                return ResourceManager.GetString("Val_Book_ISBN_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ISBN je obavezan!.
+        /// </summary>
+        public static string Val_Book_ISBN_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_ISBN_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj strana mora biti broj!.
+        /// </summary>
+        public static string Val_Book_PageCount_Number {
+            get {
+                return ResourceManager.GetString("Val_Book_PageCount_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj strana mora biti veći od 0!.
+        /// </summary>
+        public static string Val_Book_PageCount_Positive {
+            get {
+                return ResourceManager.GetString("Val_Book_PageCount_Positive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj strana je obavezan!.
+        /// </summary>
+        public static string Val_Book_PageCount_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_PageCount_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cena mora biti broj!.
+        /// </summary>
+        public static string Val_Book_Price_Number {
+            get {
+                return ResourceManager.GetString("Val_Book_Price_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cena mora biti pozitivan broj!.
+        /// </summary>
+        public static string Val_Book_Price_Positive {
+            get {
+                return ResourceManager.GetString("Val_Book_Price_Positive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cena je obavezna!.
+        /// </summary>
+        public static string Val_Book_Price_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_Price_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate izabrati izdavača!.
+        /// </summary>
+        public static string Val_Book_Publisher_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_Publisher_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina izdanja mora biti broj!.
+        /// </summary>
+        public static string Val_Book_ReleaseYear_Number {
+            get {
+                return ResourceManager.GetString("Val_Book_ReleaseYear_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina izdanja nije validna!.
+        /// </summary>
+        public static string Val_Book_ReleaseYear_Range {
+            get {
+                return ResourceManager.GetString("Val_Book_ReleaseYear_Range", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina izdanja je obavezna!.
+        /// </summary>
+        public static string Val_Book_ReleaseYear_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_ReleaseYear_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naziv je obavezan!.
+        /// </summary>
+        public static string Val_Book_Title_Required {
+            get {
+                return ResourceManager.GetString("Val_Book_Title_Required", resourceCulture);
             }
         }
     }
