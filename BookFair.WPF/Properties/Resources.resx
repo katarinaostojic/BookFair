@@ -126,4 +126,148 @@
   <data name="Btn_Save" xml:space="preserve">
     <value>Sačuvaj</value>
   </data>
+  <data name="Lang_English" xml:space="preserve">
+    <value>Engleski</value>
+  </data>
+  <data name="Lang_Serbian" xml:space="preserve">
+    <value>Srpski</value>
+  </data>
+  <data name="Menu_Edit" xml:space="preserve">
+    <value>Izmeni</value>
+  </data>
+  <data name="Menu_Edit_Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Menu_Edit_Edit" xml:space="preserve">
+    <value>Izmeni</value>
+  </data>
+  <data name="Menu_File" xml:space="preserve">
+    <value>Fajl</value>
+  </data>
+  <data name="Menu_File_Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Menu_File_New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="Menu_File_Open" xml:space="preserve">
+    <value>Otvori</value>
+  </data>
+  <data name="Menu_File_Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
+  <data name="Menu_Help_About" xml:space="preserve">
+    <value>O programu</value>
+  </data>
+  <data name="Paging_PageFormat" xml:space="preserve">
+    <value>{0}/{1} stranica</value>
+  </data>
+  <data name="Status_DateTime_Format" xml:space="preserve">
+    <value>HH:mm dd.MM.yyyy.</value>
+  </data>
+  <data name="Status_Format" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Tab_Authors" xml:space="preserve">
+    <value>Autori</value>
+  </data>
+  <data name="Tab_Books" xml:space="preserve">
+    <value>Knjige</value>
+  </data>
+  <data name="Tab_Visitors" xml:space="preserve">
+    <value>Posetioci</value>
+  </data>
+  <data name="Tooltip_Add" xml:space="preserve">
+    <value>Dodaj (Ctrl+N)</value>
+  </data>
+  <data name="Tooltip_Delete" xml:space="preserve">
+    <value>Obriši (Ctrl+D)</value>
+  </data>
+  <data name="Tooltip_Edit" xml:space="preserve">
+    <value>Izmeni (Ctrl+E)</value>
+  </data>
+  <data name="Tooltip_Search" xml:space="preserve">
+    <value>Pretraga (Ctrl+L)</value>
+  </data>
+	<data name="Menu_File" xml:space="preserve"><value>Fajl</value></data>
+	<data name="Menu_File_New" xml:space="preserve"><value>Novo</value></data>
+	<data name="Menu_File_Save" xml:space="preserve"><value>Sačuvaj</value></data>
+	<data name="Menu_File_Open" xml:space="preserve"><value>Otvori</value></data>
+	<data name="Menu_File_Open_Visitors" xml:space="preserve"><value>Posetioci</value></data>
+	<data name="Menu_File_Open_Authors" xml:space="preserve"><value>Autori</value></data>
+	<data name="Menu_File_Open_Books" xml:space="preserve"><value>Knjige</value></data>
+	<data name="Menu_File_Open_Publishers" xml:space="preserve"><value>Izdavači</value></data>
+	<data name="Menu_File_Close" xml:space="preserve"><value>Zatvori</value></data>
+
+	<data name="Menu_Edit" xml:space="preserve"><value>Izmeni</value></data>
+	<data name="Menu_Edit_Edit" xml:space="preserve"><value>Izmeni</value></data>
+	<data name="Menu_Edit_Delete" xml:space="preserve"><value>Obriši</value></data>
+
+	<data name="Menu_Help" xml:space="preserve"><value>Pomoć</value></data>
+	<data name="Menu_Help_About" xml:space="preserve"><value>O programu</value></data>
+
+	<data name="Tab_Visitors" xml:space="preserve"><value>Posetioci</value></data>
+	<data name="Tab_Authors" xml:space="preserve"><value>Autori</value></data>
+	<data name="Tab_Books" xml:space="preserve"><value>Knjige</value></data>
+
+	<data name="Tooltip_Add" xml:space="preserve"><value>Dodaj (Ctrl+N)</value></data>
+	<data name="Tooltip_Edit" xml:space="preserve"><value>Izmeni (Ctrl+E)</value></data>
+	<data name="Tooltip_Delete" xml:space="preserve"><value>Obriši (Ctrl+D)</value></data>
+	<data name="Tooltip_Search" xml:space="preserve"><value>Pretraga (Ctrl+L)</value></data>
+
+	<data name="Lang_Serbian" xml:space="preserve"><value>Srpski</value></data>
+	<data name="Lang_English" xml:space="preserve"><value>Engleski</value></data>
+
+	<data name="Btn_VisitorAuthors" xml:space="preserve"><value>Autori sa liste želja</value></data>
+	<data name="Tooltip_VisitorAuthors" xml:space="preserve"><value>Prikaži autore čije knjige su na listi želja selektovanog posetioca</value></data>
+
+	<data name="Btn_AuthorVisitors" xml:space="preserve"><value>Posetioci autora</value></data>
+	<data name="Tooltip_AuthorVisitors" xml:space="preserve"><value>Prikaži posetioce koji imaju knjige ovog autora na listi želja</value></data>
+
+	<data name="Btn_VisitorBookCompare" xml:space="preserve"><value>Poređenje posetilaca</value></data>
+	<data name="Tooltip_VisitorBookCompare" xml:space="preserve"><value>Poredi posetioce po dve izabrane knjige</value></data>
+
+	<data name="Btn_Prev" xml:space="preserve"><value>Prethodna</value></data>
+	<data name="Btn_Next" xml:space="preserve"><value>Sledeća</value></data>
+
+	<data name="Status_Format" xml:space="preserve"><value>{0} - {1}</value></data>
+	<data name="Status_DateTime_Format" xml:space="preserve"><value>HH:mm dd.MM.yyyy.</value></data>
+	<data name="Paging_PageFormat" xml:space="preserve"><value>{0}/{1} stranica</value></data>
+
+	<data name="Col_Visitor_MembershipNumber" xml:space="preserve"><value>Broj članske karte</value></data>
+	<data name="Col_Visitor_FirstName" xml:space="preserve"><value>Ime</value></data>
+	<data name="Col_Visitor_LastName" xml:space="preserve"><value>Prezime</value></data>
+	<data name="Col_Visitor_Address" xml:space="preserve"><value>Adresa</value></data>
+	<data name="Col_Visitor_Status" xml:space="preserve"><value>Status</value></data>
+
+	<data name="Col_Author_FirstName" xml:space="preserve"><value>Ime</value></data>
+	<data name="Col_Author_LastName" xml:space="preserve"><value>Prezime</value></data>
+	<data name="Col_Author_IdCardNumber" xml:space="preserve"><value>Broj lične karte</value></data>
+	<data name="Col_Author_DateOfBirth" xml:space="preserve"><value>Datum rođenja</value></data>
+	<data name="Col_Author_Email" xml:space="preserve"><value>E-pošta</value></data>
+
+	<data name="Col_Book_ISBN" xml:space="preserve"><value>ISBN</value></data>
+	<data name="Col_Book_Title" xml:space="preserve"><value>Naziv</value></data>
+	<data name="Col_Book_Price" xml:space="preserve"><value>Cena</value></data>
+	<data name="Col_Book_ReleaseYear" xml:space="preserve"><value>Godina izdanja</value></data>
+	<data name="Col_Book_Genre" xml:space="preserve"><value>Žanr</value></data>
+
+	<data name="Msg_SelectAuthorForEdit" xml:space="preserve"><value>Morate selektovati autora za izmenu.</value></data>
+	<data name="Msg_SelectBookForEdit" xml:space="preserve"><value>Morate selektovati knjigu za izmenu.</value></data>
+	<data name="Msg_SelectVisitorForEdit" xml:space="preserve"><value>Morate selektovati posetioca za izmenu.</value></data>
+
+	<data name="Msg_NotSelectedVisitor" xml:space="preserve"><value>Niste izabrali posetioca.</value></data>
+	<data name="Msg_NotSelectedAuthor" xml:space="preserve"><value>Niste izabrali autora.</value></data>
+	<data name="Msg_NotSelectedBook" xml:space="preserve"><value>Niste izabrali knjigu.</value></data>
+
+	<data name="Msg_DeleteConfirm_Title" xml:space="preserve"><value>Potvrda brisanja</value></data>
+	<data name="Msg_DeleteVisitor_Confirm" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete posetioca:\n{0} {1}?</value></data>
+	<data name="Msg_DeleteAuthor_Confirm" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete autora:\n{0} {1}?</value></data>
+	<data name="Msg_DeleteBook_Confirm" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete knjigu:\n{0} (ISBN: {1})?</value></data>
+
+	<data name="Msg_SelectVisitor" xml:space="preserve"><value>Morate selektovati posetioca.</value></data>
+	<data name="Msg_SelectAuthor" xml:space="preserve"><value>Morate selektovati autora.</value></data>
 </root>

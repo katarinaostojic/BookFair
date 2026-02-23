@@ -126,4 +126,148 @@
   <data name="Btn_Save" xml:space="preserve">
     <value>Save</value>
   </data>
+  <data name="Lang_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Lang_Serbian" xml:space="preserve">
+    <value>Serbian</value>
+  </data>
+  <data name="Menu_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Menu_Edit_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Menu_Edit_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Menu_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Menu_File_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Menu_File_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Menu_File_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Menu_File_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Menu_Help_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Paging_PageFormat" xml:space="preserve">
+    <value>{0}/{1} pages</value>
+  </data>
+  <data name="Status_DateTime_Format" xml:space="preserve">
+    <value>HH:mm MM/dd/yyyy</value>
+  </data>
+  <data name="Status_Format" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Tab_Authors" xml:space="preserve">
+    <value>Authors</value>
+  </data>
+  <data name="Tab_Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Tab_Visitors" xml:space="preserve">
+    <value>Visitors</value>
+  </data>
+  <data name="Tooltip_Add" xml:space="preserve">
+    <value>Add (Ctrl+N)</value>
+  </data>
+  <data name="Tooltip_Delete" xml:space="preserve">
+    <value>Delete (Ctrl+D)</value>
+  </data>
+  <data name="Tooltip_Edit" xml:space="preserve">
+    <value>Edit (Ctrl+E)</value>
+  </data>
+  <data name="Tooltip_Search" xml:space="preserve">
+    <value>Search (Ctrl+L)</value>
+  </data>
+	<data name="Menu_File" xml:space="preserve"><value>File</value></data>
+	<data name="Menu_File_New" xml:space="preserve"><value>New</value></data>
+	<data name="Menu_File_Save" xml:space="preserve"><value>Save</value></data>
+	<data name="Menu_File_Open" xml:space="preserve"><value>Open</value></data>
+	<data name="Menu_File_Open_Visitors" xml:space="preserve"><value>Visitors</value></data>
+	<data name="Menu_File_Open_Authors" xml:space="preserve"><value>Authors</value></data>
+	<data name="Menu_File_Open_Books" xml:space="preserve"><value>Books</value></data>
+	<data name="Menu_File_Open_Publishers" xml:space="preserve"><value>Publishers</value></data>
+	<data name="Menu_File_Close" xml:space="preserve"><value>Close</value></data>
+
+	<data name="Menu_Edit" xml:space="preserve"><value>Edit</value></data>
+	<data name="Menu_Edit_Edit" xml:space="preserve"><value>Edit</value></data>
+	<data name="Menu_Edit_Delete" xml:space="preserve"><value>Delete</value></data>
+
+	<data name="Menu_Help" xml:space="preserve"><value>Help</value></data>
+	<data name="Menu_Help_About" xml:space="preserve"><value>About</value></data>
+
+	<data name="Tab_Visitors" xml:space="preserve"><value>Visitors</value></data>
+	<data name="Tab_Authors" xml:space="preserve"><value>Authors</value></data>
+	<data name="Tab_Books" xml:space="preserve"><value>Books</value></data>
+
+	<data name="Tooltip_Add" xml:space="preserve"><value>Add (Ctrl+N)</value></data>
+	<data name="Tooltip_Edit" xml:space="preserve"><value>Edit (Ctrl+E)</value></data>
+	<data name="Tooltip_Delete" xml:space="preserve"><value>Delete (Ctrl+D)</value></data>
+	<data name="Tooltip_Search" xml:space="preserve"><value>Search (Ctrl+L)</value></data>
+
+	<data name="Lang_Serbian" xml:space="preserve"><value>Serbian</value></data>
+	<data name="Lang_English" xml:space="preserve"><value>English</value></data>
+
+	<data name="Btn_VisitorAuthors" xml:space="preserve"><value>Wish list authors</value></data>
+	<data name="Tooltip_VisitorAuthors" xml:space="preserve"><value>Show authors whose books are on the selected visitor's wish list</value></data>
+
+	<data name="Btn_AuthorVisitors" xml:space="preserve"><value>Author visitors</value></data>
+	<data name="Tooltip_AuthorVisitors" xml:space="preserve"><value>Show visitors who have this author's books on their wish list</value></data>
+
+	<data name="Btn_VisitorBookCompare" xml:space="preserve"><value>Visitor comparison</value></data>
+	<data name="Tooltip_VisitorBookCompare" xml:space="preserve"><value>Compare visitors by two selected books</value></data>
+
+	<data name="Btn_Prev" xml:space="preserve"><value>Previous</value></data>
+	<data name="Btn_Next" xml:space="preserve"><value>Next</value></data>
+
+	<data name="Status_Format" xml:space="preserve"><value>{0} - {1}</value></data>
+	<data name="Status_DateTime_Format" xml:space="preserve"><value>HH:mm MM/dd/yyyy</value></data>
+	<data name="Paging_PageFormat" xml:space="preserve"><value>{0}/{1} pages</value></data>
+
+	<data name="Col_Visitor_MembershipNumber" xml:space="preserve"><value>Membership card No.</value></data>
+	<data name="Col_Visitor_FirstName" xml:space="preserve"><value>First name</value></data>
+	<data name="Col_Visitor_LastName" xml:space="preserve"><value>Last name</value></data>
+	<data name="Col_Visitor_Address" xml:space="preserve"><value>Address</value></data>
+	<data name="Col_Visitor_Status" xml:space="preserve"><value>Status</value></data>
+
+	<data name="Col_Author_FirstName" xml:space="preserve"><value>First name</value></data>
+	<data name="Col_Author_LastName" xml:space="preserve"><value>Last name</value></data>
+	<data name="Col_Author_IdCardNumber" xml:space="preserve"><value>ID card No.</value></data>
+	<data name="Col_Author_DateOfBirth" xml:space="preserve"><value>Date of birth</value></data>
+	<data name="Col_Author_Email" xml:space="preserve"><value>Email</value></data>
+
+	<data name="Col_Book_ISBN" xml:space="preserve"><value>ISBN</value></data>
+	<data name="Col_Book_Title" xml:space="preserve"><value>Title</value></data>
+	<data name="Col_Book_Price" xml:space="preserve"><value>Price</value></data>
+	<data name="Col_Book_ReleaseYear" xml:space="preserve"><value>Release year</value></data>
+	<data name="Col_Book_Genre" xml:space="preserve"><value>Genre</value></data>
+
+	<data name="Msg_SelectAuthorForEdit" xml:space="preserve"><value>Select an author to edit.</value></data>
+	<data name="Msg_SelectBookForEdit" xml:space="preserve"><value>Select a book to edit.</value></data>
+	<data name="Msg_SelectVisitorForEdit" xml:space="preserve"><value>Select a visitor to edit.</value></data>
+
+	<data name="Msg_NotSelectedVisitor" xml:space="preserve"><value>No visitor selected.</value></data>
+	<data name="Msg_NotSelectedAuthor" xml:space="preserve"><value>No author selected.</value></data>
+	<data name="Msg_NotSelectedBook" xml:space="preserve"><value>No book selected.</value></data>
+
+	<data name="Msg_DeleteConfirm_Title" xml:space="preserve"><value>Delete confirmation</value></data>
+	<data name="Msg_DeleteVisitor_Confirm" xml:space="preserve"><value>Are you sure you want to delete the visitor:\n{0} {1}?</value></data>
+	<data name="Msg_DeleteAuthor_Confirm" xml:space="preserve"><value>Are you sure you want to delete the author:\n{0} {1}?</value></data>
+	<data name="Msg_DeleteBook_Confirm" xml:space="preserve"><value>Are you sure you want to delete the book:\n{0} (ISBN: {1})?</value></data>
+
+	<data name="Msg_SelectVisitor" xml:space="preserve"><value>Select a visitor.</value></data>
+	<data name="Msg_SelectAuthor" xml:space="preserve"><value>Select an author.</value></data>
 </root>

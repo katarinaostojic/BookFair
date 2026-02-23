@@ -70,6 +70,15 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Posetioci autora.
+        /// </summary>
+        public static string Btn_AuthorVisitors {
+            get {
+                return ResourceManager.GetString("Btn_AuthorVisitors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Otkaži.
         /// </summary>
         public static string Btn_Cancel {
@@ -79,11 +88,551 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sledeća.
+        /// </summary>
+        public static string Btn_Next {
+            get {
+                return ResourceManager.GetString("Btn_Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prethodna.
+        /// </summary>
+        public static string Btn_Prev {
+            get {
+                return ResourceManager.GetString("Btn_Prev", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sačuvaj.
         /// </summary>
         public static string Btn_Save {
             get {
                 return ResourceManager.GetString("Btn_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori sa liste želja.
+        /// </summary>
+        public static string Btn_VisitorAuthors {
+            get {
+                return ResourceManager.GetString("Btn_VisitorAuthors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poređenje posetilaca.
+        /// </summary>
+        public static string Btn_VisitorBookCompare {
+            get {
+                return ResourceManager.GetString("Btn_VisitorBookCompare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum rođenja.
+        /// </summary>
+        public static string Col_Author_DateOfBirth {
+            get {
+                return ResourceManager.GetString("Col_Author_DateOfBirth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-pošta.
+        /// </summary>
+        public static string Col_Author_Email {
+            get {
+                return ResourceManager.GetString("Col_Author_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime.
+        /// </summary>
+        public static string Col_Author_FirstName {
+            get {
+                return ResourceManager.GetString("Col_Author_FirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj lične karte.
+        /// </summary>
+        public static string Col_Author_IdCardNumber {
+            get {
+                return ResourceManager.GetString("Col_Author_IdCardNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime.
+        /// </summary>
+        public static string Col_Author_LastName {
+            get {
+                return ResourceManager.GetString("Col_Author_LastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Žanr.
+        /// </summary>
+        public static string Col_Book_Genre {
+            get {
+                return ResourceManager.GetString("Col_Book_Genre", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ISBN.
+        /// </summary>
+        public static string Col_Book_ISBN {
+            get {
+                return ResourceManager.GetString("Col_Book_ISBN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cena.
+        /// </summary>
+        public static string Col_Book_Price {
+            get {
+                return ResourceManager.GetString("Col_Book_Price", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina izdanja.
+        /// </summary>
+        public static string Col_Book_ReleaseYear {
+            get {
+                return ResourceManager.GetString("Col_Book_ReleaseYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naziv.
+        /// </summary>
+        public static string Col_Book_Title {
+            get {
+                return ResourceManager.GetString("Col_Book_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adresa.
+        /// </summary>
+        public static string Col_Visitor_Address {
+            get {
+                return ResourceManager.GetString("Col_Visitor_Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime.
+        /// </summary>
+        public static string Col_Visitor_FirstName {
+            get {
+                return ResourceManager.GetString("Col_Visitor_FirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime.
+        /// </summary>
+        public static string Col_Visitor_LastName {
+            get {
+                return ResourceManager.GetString("Col_Visitor_LastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj članske karte.
+        /// </summary>
+        public static string Col_Visitor_MembershipNumber {
+            get {
+                return ResourceManager.GetString("Col_Visitor_MembershipNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string Col_Visitor_Status {
+            get {
+                return ResourceManager.GetString("Col_Visitor_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Engleski.
+        /// </summary>
+        public static string Lang_English {
+            get {
+                return ResourceManager.GetString("Lang_English", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Srpski.
+        /// </summary>
+        public static string Lang_Serbian {
+            get {
+                return ResourceManager.GetString("Lang_Serbian", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izmeni.
+        /// </summary>
+        public static string Menu_Edit {
+            get {
+                return ResourceManager.GetString("Menu_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obriši.
+        /// </summary>
+        public static string Menu_Edit_Delete {
+            get {
+                return ResourceManager.GetString("Menu_Edit_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izmeni.
+        /// </summary>
+        public static string Menu_Edit_Edit {
+            get {
+                return ResourceManager.GetString("Menu_Edit_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fajl.
+        /// </summary>
+        public static string Menu_File {
+            get {
+                return ResourceManager.GetString("Menu_File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zatvori.
+        /// </summary>
+        public static string Menu_File_Close {
+            get {
+                return ResourceManager.GetString("Menu_File_Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo.
+        /// </summary>
+        public static string Menu_File_New {
+            get {
+                return ResourceManager.GetString("Menu_File_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Otvori.
+        /// </summary>
+        public static string Menu_File_Open {
+            get {
+                return ResourceManager.GetString("Menu_File_Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori.
+        /// </summary>
+        public static string Menu_File_Open_Authors {
+            get {
+                return ResourceManager.GetString("Menu_File_Open_Authors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjige.
+        /// </summary>
+        public static string Menu_File_Open_Books {
+            get {
+                return ResourceManager.GetString("Menu_File_Open_Books", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izdavači.
+        /// </summary>
+        public static string Menu_File_Open_Publishers {
+            get {
+                return ResourceManager.GetString("Menu_File_Open_Publishers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Posetioci.
+        /// </summary>
+        public static string Menu_File_Open_Visitors {
+            get {
+                return ResourceManager.GetString("Menu_File_Open_Visitors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sačuvaj.
+        /// </summary>
+        public static string Menu_File_Save {
+            get {
+                return ResourceManager.GetString("Menu_File_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pomoć.
+        /// </summary>
+        public static string Menu_Help {
+            get {
+                return ResourceManager.GetString("Menu_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O programu.
+        /// </summary>
+        public static string Menu_Help_About {
+            get {
+                return ResourceManager.GetString("Menu_Help_About", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete autora:\n{0} {1}?.
+        /// </summary>
+        public static string Msg_DeleteAuthor_Confirm {
+            get {
+                return ResourceManager.GetString("Msg_DeleteAuthor_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete knjigu:\n{0} (ISBN: {1})?.
+        /// </summary>
+        public static string Msg_DeleteBook_Confirm {
+            get {
+                return ResourceManager.GetString("Msg_DeleteBook_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potvrda brisanja.
+        /// </summary>
+        public static string Msg_DeleteConfirm_Title {
+            get {
+                return ResourceManager.GetString("Msg_DeleteConfirm_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete posetioca:\n{0} {1}?.
+        /// </summary>
+        public static string Msg_DeleteVisitor_Confirm {
+            get {
+                return ResourceManager.GetString("Msg_DeleteVisitor_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Niste izabrali autora..
+        /// </summary>
+        public static string Msg_NotSelectedAuthor {
+            get {
+                return ResourceManager.GetString("Msg_NotSelectedAuthor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Niste izabrali knjigu..
+        /// </summary>
+        public static string Msg_NotSelectedBook {
+            get {
+                return ResourceManager.GetString("Msg_NotSelectedBook", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Niste izabrali posetioca..
+        /// </summary>
+        public static string Msg_NotSelectedVisitor {
+            get {
+                return ResourceManager.GetString("Msg_NotSelectedVisitor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate selektovati autora..
+        /// </summary>
+        public static string Msg_SelectAuthor {
+            get {
+                return ResourceManager.GetString("Msg_SelectAuthor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate selektovati autora za izmenu..
+        /// </summary>
+        public static string Msg_SelectAuthorForEdit {
+            get {
+                return ResourceManager.GetString("Msg_SelectAuthorForEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate selektovati knjigu za izmenu..
+        /// </summary>
+        public static string Msg_SelectBookForEdit {
+            get {
+                return ResourceManager.GetString("Msg_SelectBookForEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate selektovati posetioca..
+        /// </summary>
+        public static string Msg_SelectVisitor {
+            get {
+                return ResourceManager.GetString("Msg_SelectVisitor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate selektovati posetioca za izmenu..
+        /// </summary>
+        public static string Msg_SelectVisitorForEdit {
+            get {
+                return ResourceManager.GetString("Msg_SelectVisitorForEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}/{1} stranica.
+        /// </summary>
+        public static string Paging_PageFormat {
+            get {
+                return ResourceManager.GetString("Paging_PageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HH:mm dd.MM.yyyy..
+        /// </summary>
+        public static string Status_DateTime_Format {
+            get {
+                return ResourceManager.GetString("Status_DateTime_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} - {1}.
+        /// </summary>
+        public static string Status_Format {
+            get {
+                return ResourceManager.GetString("Status_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori.
+        /// </summary>
+        public static string Tab_Authors {
+            get {
+                return ResourceManager.GetString("Tab_Authors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjige.
+        /// </summary>
+        public static string Tab_Books {
+            get {
+                return ResourceManager.GetString("Tab_Books", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Posetioci.
+        /// </summary>
+        public static string Tab_Visitors {
+            get {
+                return ResourceManager.GetString("Tab_Visitors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj (Ctrl+N).
+        /// </summary>
+        public static string Tooltip_Add {
+            get {
+                return ResourceManager.GetString("Tooltip_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prikaži posetioce koji imaju knjige ovog autora na listi želja.
+        /// </summary>
+        public static string Tooltip_AuthorVisitors {
+            get {
+                return ResourceManager.GetString("Tooltip_AuthorVisitors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obriši (Ctrl+D).
+        /// </summary>
+        public static string Tooltip_Delete {
+            get {
+                return ResourceManager.GetString("Tooltip_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izmeni (Ctrl+E).
+        /// </summary>
+        public static string Tooltip_Edit {
+            get {
+                return ResourceManager.GetString("Tooltip_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretraga (Ctrl+L).
+        /// </summary>
+        public static string Tooltip_Search {
+            get {
+                return ResourceManager.GetString("Tooltip_Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prikaži autore čije knjige su na listi želja selektovanog posetioca.
+        /// </summary>
+        public static string Tooltip_VisitorAuthors {
+            get {
+                return ResourceManager.GetString("Tooltip_VisitorAuthors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poredi posetioce po dve izabrane knjige.
+        /// </summary>
+        public static string Tooltip_VisitorBookCompare {
+            get {
+                return ResourceManager.GetString("Tooltip_VisitorBookCompare", resourceCulture);
             }
         }
     }
