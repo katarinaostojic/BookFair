@@ -95,66 +95,66 @@ namespace BookFair.WPF.DTO
         private readonly Regex _phoneRegex = new Regex(@"^0\d{2}/\d{3}-\d{3,4}$");
         private readonly Regex _cardNumberRegex = new Regex(@"^[A-Z]{2}-[0-9]+-[0-9]+$"); // Samo brojevi za člansku kartu
         public string Error => null;
+        private string T(string key) => Localization.TranslationSource.Instance[key];
         public string this[string columnName]
         {
             get
             {
                 if (columnName == nameof(FirstName))
                 {
-                    if (string.IsNullOrWhiteSpace(FirstName)) return "Ime je obavezno!";
-                    if (!_stringRegex.IsMatch(FirstName)) return "Ime: prvo veliko slovo, samo slova.";
+                    if (string.IsNullOrWhiteSpace(FirstName)) return T("Validation_Required_FirstName");
+                    if (!_stringRegex.IsMatch(FirstName)) return T("Validation_FirstName_Format");
                 }
                 else if (columnName == nameof(LastName))
                 {
-                    if (string.IsNullOrWhiteSpace(LastName)) return "Prezime je obavezno!";
-                    if (!_stringRegex.IsMatch(LastName)) return "Prezime: prvo veliko slovo, samo slova.";
+                    if (string.IsNullOrWhiteSpace(LastName)) return T("Validation_Required_LastName");
+                    if (!_stringRegex.IsMatch(LastName)) return T("Validation_LastName_Format");
                 }
                 else if (columnName == nameof(DateOfBirth))
                 {
-                    if (DateOfBirth == null) return "Unesite datum rođenja!";
-                    if (DateOfBirth.Value.Date > DateTime.Today) return "Datum rođenja ne sme biti u budućnosti!";
+                    if (DateOfBirth == null) return T("Validation_Required_DateOfBirth");
+                    if (DateOfBirth.Value.Date > DateTime.Today) return T("Validation_DateOfBirth_Future");
                 }
                 else if (columnName == nameof(Email))
                 {
-                    if (string.IsNullOrWhiteSpace(Email)) return "E-mail je obavezan!";
-                    if (!_emailRegex.IsMatch(Email)) return "Format: primer@gmail.com";
+                    if (string.IsNullOrWhiteSpace(Email)) return T("Validation_Required_Email");
+                    if (!_emailRegex.IsMatch(Email)) return T("Validation_Email_Format");
                 }
                 else if (columnName == nameof(PhoneNumber))
                 {
-                    if (string.IsNullOrWhiteSpace(PhoneNumber)) return "Telefon je obavezan!";
-                    if (!_phoneRegex.IsMatch(PhoneNumber)) return "Format: 0xx/xxx-xxx";
+                    if (string.IsNullOrWhiteSpace(PhoneNumber)) return T("Validation_Required_Phone");
+                    if (!_phoneRegex.IsMatch(PhoneNumber)) return T("Validation_Phone_Format");
                 }
                 else if (columnName == nameof(MembershipCardNumber))
                 {
-                    if (string.IsNullOrWhiteSpace(MembershipCardNumber)) return "Broj članske karte je obavezan!";
-                    if (!_cardNumberRegex.IsMatch(MembershipCardNumber)) return "Trazeni format: CK-x-godina";
+                    if (string.IsNullOrWhiteSpace(MembershipCardNumber)) return T("Validation_Required_MembershipCard");
+                    if (!_cardNumberRegex.IsMatch(MembershipCardNumber)) return T("Validation_MembershipCard_Format");
                 }
                 else if (columnName == nameof(CurrentYearOfMembership))
                 {
-                    if (string.IsNullOrWhiteSpace(CurrentYearOfMembership)) return "Unesite godinu članstva!";
-                    if (!int.TryParse(CurrentYearOfMembership, out int staz)) return "Mora biti broj!";
-                    if (staz < 0) return "Staž ne može biti negativan!";
+                    if (string.IsNullOrWhiteSpace(CurrentYearOfMembership)) return T("Validation_Required_MembershipYear");
+                    if (!int.TryParse(CurrentYearOfMembership, out int staz)) return T("Validation_MembershipYear_NotNumber");
+                    if (staz < 0) return T("Validation_MembershipYear_Negative");
 
                     if (DateOfBirth.HasValue)
                     {
                         int godineZivota = DateTime.Today.Year - DateOfBirth.Value.Year;
                         if (DateOfBirth.Value.Date > DateTime.Today.AddYears(-godineZivota)) godineZivota--;
-
                         if (staz > godineZivota)
-                            return $"Ne može biti član {staz} god, nema toliko godina!";
+                            return string.Format(T("Validation_MembershipYear_TooOld"), staz);
                     }
                 }
                 else if (columnName == nameof(Street))
                 {
-                    if (string.IsNullOrWhiteSpace(Street)) return "Ulica je obavezna!";
+                    if (string.IsNullOrWhiteSpace(Street)) return T("Validation_Required_Street");
                 }
                 else if (columnName == nameof(City))
                 {
-                    if (string.IsNullOrWhiteSpace(City)) return "Grad je obavezan!";
+                    if (string.IsNullOrWhiteSpace(City)) return T("Validation_Required_City");
                 }
                 else if (columnName == nameof(Number))
                 {
-                    if (string.IsNullOrWhiteSpace(Number)) return "Broj je obavezan!";
+                    if (string.IsNullOrWhiteSpace(Number)) return T("Validation_Required_Number");
                 }
 
                 return null;

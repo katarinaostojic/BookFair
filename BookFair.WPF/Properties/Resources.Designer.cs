@@ -19,7 +19,7 @@ namespace BookFair.WPF.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resources {
@@ -761,6 +761,24 @@ namespace BookFair.WPF.Properties {
         public static string Col_Wishlist_Publisher {
             get {
                 return ResourceManager.GetString("Col_Wishlist_Publisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da uklonite izabranu knjigu?.
+        /// </summary>
+        public static string ConfirmRemoveBook_Text {
+            get {
+                return ResourceManager.GetString("ConfirmRemoveBook_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potvrda uklanjanja.
+        /// </summary>
+        public static string ConfirmRemoveBook_Title {
+            get {
+                return ResourceManager.GetString("ConfirmRemoveBook_Title", resourceCulture);
             }
         }
         
@@ -1940,6 +1958,177 @@ namespace BookFair.WPF.Properties {
         public static string Val_Book_Title_Required {
             get {
                 return ResourceManager.GetString("Val_Book_Title_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum rođenja ne sme biti u budućnosti!.
+        /// </summary>
+        public static string Validation_DateOfBirth_Future {
+            get {
+                return ResourceManager.GetString("Validation_DateOfBirth_Future", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format: primer@gmail.com.
+        /// </summary>
+        public static string Validation_Email_Format {
+            get {
+                return ResourceManager.GetString("Validation_Email_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime: prvo veliko slovo, samo slova..
+        /// </summary>
+        public static string Validation_FirstName_Format {
+            get {
+                return ResourceManager.GetString("Validation_FirstName_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime: prvo veliko slovo, samo slova..
+        /// </summary>
+        public static string Validation_LastName_Format {
+            get {
+                return ResourceManager.GetString("Validation_LastName_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Traženi format: CK-x-godina.
+        /// </summary>
+        public static string Validation_MembershipCard_Format {
+            get {
+                return ResourceManager.GetString("Validation_MembershipCard_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Staž ne može biti negativan!.
+        /// </summary>
+        public static string Validation_MembershipYear_Negative {
+            get {
+                return ResourceManager.GetString("Validation_MembershipYear_Negative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mora biti broj!.
+        /// </summary>
+        public static string Validation_MembershipYear_NotNumber {
+            get {
+                return ResourceManager.GetString("Validation_MembershipYear_NotNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ne može biti član {0} god, nema toliko godina!.
+        /// </summary>
+        public static string Validation_MembershipYear_TooOld {
+            get {
+                return ResourceManager.GetString("Validation_MembershipYear_TooOld", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format: 0xx/xxx-xxx.
+        /// </summary>
+        public static string Validation_Phone_Format {
+            get {
+                return ResourceManager.GetString("Validation_Phone_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grad je obavezan!.
+        /// </summary>
+        public static string Validation_Required_City {
+            get {
+                return ResourceManager.GetString("Validation_Required_City", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unesite datum rođenja!.
+        /// </summary>
+        public static string Validation_Required_DateOfBirth {
+            get {
+                return ResourceManager.GetString("Validation_Required_DateOfBirth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-mail je obavezan!.
+        /// </summary>
+        public static string Validation_Required_Email {
+            get {
+                return ResourceManager.GetString("Validation_Required_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime je obavezno!.
+        /// </summary>
+        public static string Validation_Required_FirstName {
+            get {
+                return ResourceManager.GetString("Validation_Required_FirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime je obavezno!.
+        /// </summary>
+        public static string Validation_Required_LastName {
+            get {
+                return ResourceManager.GetString("Validation_Required_LastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj članske karte je obavezan!.
+        /// </summary>
+        public static string Validation_Required_MembershipCard {
+            get {
+                return ResourceManager.GetString("Validation_Required_MembershipCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unesite godinu članstva!.
+        /// </summary>
+        public static string Validation_Required_MembershipYear {
+            get {
+                return ResourceManager.GetString("Validation_Required_MembershipYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj je obavezan!.
+        /// </summary>
+        public static string Validation_Required_Number {
+            get {
+                return ResourceManager.GetString("Validation_Required_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon je obavezan!.
+        /// </summary>
+        public static string Validation_Required_Phone {
+            get {
+                return ResourceManager.GetString("Validation_Required_Phone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ulica je obavezna!.
+        /// </summary>
+        public static string Validation_Required_Street {
+            get {
+                return ResourceManager.GetString("Validation_Required_Street", resourceCulture);
             }
         }
         
