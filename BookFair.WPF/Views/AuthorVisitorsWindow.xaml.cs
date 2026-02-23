@@ -1,5 +1,6 @@
 ﻿using BookFair.Core.Controllers;
 using BookFair.Core.Models;
+using BookFair.WPF.Localization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -19,6 +20,8 @@ namespace BookFair.WPF.Views
 
         private List<string> _queryParts = new();
 
+        private string T(string key) => TranslationSource.Instance[key];
+
         public AuthorVisitorsWindow(VisitorController visitorController, Author author)
         {
             InitializeComponent();
@@ -26,7 +29,7 @@ namespace BookFair.WPF.Views
             _visitorController = visitorController;
             _author = author;
 
-            AuthorInfoText.Text = $"Autor: {_author.FirstName} {_author.LastName}";
+            AuthorInfoText.Text = string.Format(T("AuthorVisitors_InfoFormat"), _author.FirstName, _author.LastName);
 
             foreach (var v in _visitorController.GetVisitorsByAuthorWishlist(_author.Id))
                 Visitors.Add(v);
