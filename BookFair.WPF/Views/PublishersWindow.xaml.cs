@@ -1,11 +1,12 @@
 ﻿using BookFair.Core.Controllers;
 using BookFair.Core.Models;
+using BookFair.Core.Observer;
 using System.Collections.ObjectModel;
 using System.Windows;
 
 namespace BookFair.WPF.Views
 {
-    public partial class PublishersWindow : Window
+    public partial class PublishersWindow : Window, IObserver
     {
         private readonly BookController _bookController;
 
@@ -21,6 +22,14 @@ namespace BookFair.WPF.Views
                 Publishers.Add(p);
 
             DataContext = this;
+
+            // da bi se publisherwindow automatski rifresovao
+            _bookController.Subscribe(this);
+            Closed += (_, __) => _bookController.Unsubscribe(this);
+        }
+        public void Update()
+        {
+            PublishersGrid.Items.Refresh();
         }
 
         private void OpenPublisherBooks_Click(object sender, RoutedEventArgs e)

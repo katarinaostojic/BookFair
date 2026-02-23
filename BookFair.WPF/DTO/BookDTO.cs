@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using BookFair.Core.Models;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.DTO
 {
@@ -63,44 +64,46 @@ namespace BookFair.WPF.DTO
 
         public string Error => null;
 
+        private string T(string key) => TranslationSource.Instance[key];
+
         public string this[string columnName]
         {
             get
             {
                 if (columnName == nameof(ISBN))
                 {
-                    if (string.IsNullOrWhiteSpace(ISBN)) return "ISBN je obavezan!";
-                    if (!_isbnRegex.IsMatch(ISBN)) return "ISBN nije u ispravnom formatu!";
+                    if (string.IsNullOrWhiteSpace(ISBN)) return T("Val_Book_ISBN_Required");
+                    if (!_isbnRegex.IsMatch(ISBN)) return T("Val_Book_ISBN_Format");
                 }
                 else if (columnName == nameof(Title))
                 {
-                    if (string.IsNullOrWhiteSpace(Title)) return "Naziv je obavezan!";
+                    if (string.IsNullOrWhiteSpace(Title)) return T("Val_Book_Title_Required");
                 }
                 else if (columnName == nameof(Genre))
                 {
-                    if (string.IsNullOrWhiteSpace(Genre)) return "Zanr je obavezan!";
+                    if (string.IsNullOrWhiteSpace(Genre)) return T("Val_Book_Genre_Required");
                 }
                 else if (columnName == nameof(ReleaseYear))
                 {
-                    if (string.IsNullOrWhiteSpace(ReleaseYear)) return "Godina izdanja je obavezna!";
-                    if (!int.TryParse(ReleaseYear, out int y)) return "Godina izdanja mora biti broj!";
-                    if (y <= 0 || y > DateTime.Today.Year) return "Godina izdanja nije validna!";
+                    if (string.IsNullOrWhiteSpace(ReleaseYear)) return T("Val_Book_ReleaseYear_Required");
+                    if (!int.TryParse(ReleaseYear, out int y)) return T("Val_Book_ReleaseYear_Number");
+                    if (y <= 0 || y > DateTime.Today.Year) return T("Val_Book_ReleaseYear_Range");
                 }
                 else if (columnName == nameof(Price))
                 {
-                    if (string.IsNullOrWhiteSpace(Price)) return "Cena je obavezna!";
-                    if (!double.TryParse(Price, out double p)) return "Cena mora biti broj!";
-                    if (p < 0) return "Cena mora biti pozitivan broj!";
+                    if (string.IsNullOrWhiteSpace(Price)) return T("Val_Book_Price_Required");
+                    if (!double.TryParse(Price, out double p)) return T("Val_Book_Price_Number");
+                    if (p < 0) return T("Val_Book_Price_Positive");
                 }
                 else if (columnName == nameof(PageCount))
                 {
-                    if (string.IsNullOrWhiteSpace(PageCount)) return "Broj strana je obavezan!";
-                    if (!int.TryParse(PageCount, out int pc)) return "Broj strana mora biti broj!";
-                    if (pc <= 0) return "Broj strana mora biti veci od 0!";
+                    if (string.IsNullOrWhiteSpace(PageCount)) return T("Val_Book_PageCount_Required");
+                    if (!int.TryParse(PageCount, out int pc)) return T("Val_Book_PageCount_Number");
+                    if (pc <= 0) return T("Val_Book_PageCount_Positive");
                 }
                 else if (columnName == nameof(PublisherId))
                 {
-                    if (PublisherId == null) return "Morate izabrati izdavaca!";
+                    if (PublisherId == null) return T("Val_Book_Publisher_Required");
                 }
 
                 return null;
@@ -124,6 +127,13 @@ namespace BookFair.WPF.DTO
             }
         }
 
+        private void RefreshValidation()
+        {
+            foreach (var prop in _validatedProperties)
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
+        }
+
         public Book ToBook()
         {
             return new Book(
@@ -138,11 +148,16 @@ namespace BookFair.WPF.DTO
             );
         }
 
-        public BookDTO() { }
+        public BookDTO()
+        {
+            TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
+        }
 
         // za edit
         public BookDTO(Book b)
         {
+            TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
+
             Id = b.Id;
             ISBN = b.ISBN;
             Title = b.Title;

@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using BookFair.WPF.DTO;
 using BookFair.Core.Controllers;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.Views
 {
@@ -8,6 +9,8 @@ namespace BookFair.WPF.Views
     {
         public AuthorDTO Author { get; set; }
         private readonly AuthorController _authorController;
+
+        private string T(string key) => TranslationSource.Instance[key];
 
         public AddAuthorWindow(AuthorController authorController)
         {
@@ -22,7 +25,7 @@ namespace BookFair.WPF.Views
         {
             if (!Author.IsValid)
             {
-                MessageBox.Show("Autor ne moze biti dodat. Nisu sva polja validno popunjena.");
+                MessageBox.Show(T("AddAuthor_Msg_Invalid"));
                 return;
             }
 

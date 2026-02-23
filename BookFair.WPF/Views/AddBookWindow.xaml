@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:BookFair.WPF.Localization"
         mc:Ignorable="d"
-        Title="Dodaj knjigu" Height="600" Width="550"
+        Title="{loc:Loc AddBook_Title}" Height="600" Width="550"
         WindowStartupLocation="CenterOwner">
 
     <Window.Resources>
@@ -23,49 +24,49 @@
 
     <Grid>
         <!-- ISBN -->
-        <Label Content="ISBN" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_ISBN}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0"/>
         <TextBox Text="{Binding Path=Book.ISBN, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" HorizontalAlignment="Left"
                  Margin="100,10,10,0" Width="260" Height="30"/>
 
         <!-- Naziv -->
-        <Label Content="Naziv" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_Title}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0"/>
         <TextBox Text="{Binding Path=Book.Title, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" HorizontalAlignment="Left"
                  Margin="100,50,10,0" Width="260" Height="30"/>
 
         <!-- Zanr -->
-        <Label Content="Zanr" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,90,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_Genre}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,90,0,0"/>
         <TextBox Text="{Binding Path=Book.Genre, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" HorizontalAlignment="Left"
                  Margin="100,90,10,0" Width="260" Height="30"/>
 
         <!-- Godina izdanja -->
-        <Label Content="Godina izdanja" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,130,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_ReleaseYear}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,130,0,0"/>
         <TextBox Text="{Binding Path=Book.ReleaseYear, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" HorizontalAlignment="Left"
                  Margin="100,130,10,0" Width="260" Height="30"/>
 
         <!-- Cena -->
-        <Label Content="Cena" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,170,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_Price}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,170,0,0"/>
         <TextBox Text="{Binding Path=Book.Price, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" HorizontalAlignment="Left"
                  Margin="100,170,10,0" Width="260" Height="30"/>
 
         <!-- Broj strana -->
-        <Label Content="Broj strana" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,210,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_PageCount}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,210,0,0"/>
         <TextBox Text="{Binding Path=Book.PageCount, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" HorizontalAlignment="Left"
                  Margin="100,210,10,0" Width="260" Height="30"/>
 
         <!-- Izdavac -->
-        <Label Content="Izdavač" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,250,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_Publisher}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,250,0,0"/>
         <ComboBox ItemsSource="{Binding Publishers}"
                   DisplayMemberPath="PublisherName"
                   SelectedValuePath="Id"
@@ -75,7 +76,7 @@
                   Margin="100,250,10,0" Width="260" Height="30"/>
 
         <!-- Autori (M:N) -->
-        <Label Content="Autori" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,290,0,0"/>
+        <Label Content="{loc:Loc AddBook_Label_Authors}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,290,0,0"/>
         <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Left"
                       Margin="100,290,10,0" Width="260" Height="170">
             <ItemsControl ItemsSource="{Binding AuthorsSelect}">
@@ -96,14 +97,14 @@
         </ScrollViewer>
 
         <!-- Poruka kad nije izabran nijedan autor -->
-        <TextBlock Text="Morate odabrati bar jednog autora."
+        <TextBlock Text="{loc:Loc AddBook_Msg_SelectAuthor}"
                    Foreground="Red"
                    Margin="100,465,10,0"
                    VerticalAlignment="Top"
                    Visibility="{Binding AuthorSelectionErrorVisibility}" />
 
         <!-- Odustani dugme (LEVO) -->
-        <Button Content="Odustani"
+        <Button Content="{loc:Loc Btn_Cancel}"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Bottom"
                 Width="150"
@@ -112,7 +113,7 @@
                 Click="OdustaniButton_Click"/>
 
         <!-- Potvrdi dugme (DESNO) -->
-        <Button Content="Potvrdi"
+        <Button Content="{loc:Loc Btn_Save}"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Width="150"

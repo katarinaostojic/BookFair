@@ -108,6 +108,8 @@ public class BookDAO : Subject
     public void SyncAuthors(Book book)
     {
         BindAuthors(book);
+        //izdavac knjige i autor
+        _publisherDAO.BindBooksAndAuthors(_books);
     }
 
     public void RefreshAllAuthors()
@@ -116,6 +118,7 @@ public class BookDAO : Subject
         {
             BindAuthors(book);
         }
+        _publisherDAO.BindBooksAndAuthors(_books);
     }
 
     public void SyncPublisher(Book book)
@@ -141,6 +144,7 @@ public class BookDAO : Subject
 
         BindAuthors(oldBook);
         BindPublisher(oldBook);
+        _publisherDAO.BindBooksAndAuthors(_books);
         _storage.Save(_books);
 
         NotifyObservers();

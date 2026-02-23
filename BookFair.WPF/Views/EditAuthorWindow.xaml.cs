@@ -3,10 +3,11 @@ using System.Windows;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
-using System.Collections.ObjectModel; 
+using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using System.Linq;
 using BookFair.WPF.Views;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.Views
 {
@@ -21,6 +22,8 @@ namespace BookFair.WPF.Views
         private readonly BookController _bookController;
         private readonly int _authorId;
         private readonly int _addressId;
+
+        private string T(string key) => TranslationSource.Instance[key];
 
         public EditAuthorWindow(AuthorController authorController, BookController bookController, Author selectedAuthor)
         {
@@ -41,7 +44,7 @@ namespace BookFair.WPF.Views
 
         private void AddBookToAuthor_Click(object sender, RoutedEventArgs e)
         {
-            var allBooks = _bookController.GetAllBooks(); 
+            var allBooks = _bookController.GetAllBooks();
 
             // 2. Mapiramo ih u BookSelectDTO i filtriramo one koje autor već nema
             var booksToSelect = allBooks
@@ -77,7 +80,7 @@ namespace BookFair.WPF.Views
             // 2. Provera: Ako niko nije štikliran, obavesti korisnika
             if (booksToRemove.Count == 0)
             {
-                MessageBox.Show("Morate štiklirati barem jednu knjigu koju želite da uklonite.");
+                MessageBox.Show(T("EditAuthor_Msg_SelectBookToRemove"));
                 return;
             }
 
@@ -90,7 +93,7 @@ namespace BookFair.WPF.Views
 
                 if (isOnlyAuthor)
                 {
-                    MessageBox.Show($"Knjiga \"{book.Title}\" mora imati barem jednog autora. Ne možete je ukloniti.");
+                    MessageBox.Show(string.Format(T("EditAuthor_Msg_CannotRemoveOnlyAuthor"), book.Title));
                     return;
                 }
             }
@@ -120,7 +123,7 @@ namespace BookFair.WPF.Views
         {
             if (!Author.IsValid)
             {
-                MessageBox.Show("Autor ne moze biti izmenjen. Nisu sva polja validno popunjena.");
+                MessageBox.Show(T("EditAuthor_Msg_Invalid"));
                 return;
             }
 
