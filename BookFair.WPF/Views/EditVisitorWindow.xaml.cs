@@ -2,6 +2,7 @@
 using BookFair.Core.DAO;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
+using BookFair.WPF.Localization;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,66 +17,36 @@ namespace BookFair.WPF.Views
     {
         public VisitorDTO Visitor { get; set; }
 
-        // Kupljene
         public ObservableCollection<PurchaseRowDTO> PurchasedRows { get; } = new();
 
         private PurchaseRowDTO _selectedPurchaseRow;
         public PurchaseRowDTO SelectedPurchaseRow
         {
             get => _selectedPurchaseRow;
-            set
-            {
-                if (_selectedPurchaseRow != value)
-                {
-                    _selectedPurchaseRow = value;
-                    OnPropertyChanged();
-                }
-            }
+            set { if (_selectedPurchaseRow != value) { _selectedPurchaseRow = value; OnPropertyChanged(); } }
         }
 
-        private string _averageRatingText = "Prosečna ocena: 0";
+        private string _averageRatingText;
         public string AverageRatingText
         {
             get => _averageRatingText;
-            set
-            {
-                if (_averageRatingText != value)
-                {
-                    _averageRatingText = value;
-                    OnPropertyChanged();
-                }
-            }
+            set { if (_averageRatingText != value) { _averageRatingText = value; OnPropertyChanged(); } }
         }
 
-        private string _totalSpentText = "Potrošeno: 0 RSD";
+        private string _totalSpentText;
         public string TotalSpentText
         {
             get => _totalSpentText;
-            set
-            {
-                if (_totalSpentText != value)
-                {
-                    _totalSpentText = value;
-                    OnPropertyChanged();
-                }
-            }
+            set { if (_totalSpentText != value) { _totalSpentText = value; OnPropertyChanged(); } }
         }
 
-        // Želje
         public ObservableCollection<WishlistBookRowDTO> WishlistRows { get; } = new();
 
         private WishlistBookRowDTO _selectedWishlistRow;
         public WishlistBookRowDTO SelectedWishlistRow
         {
             get => _selectedWishlistRow;
-            set
-            {
-                if (_selectedWishlistRow != value)
-                {
-                    _selectedWishlistRow = value;
-                    OnPropertyChanged();
-                }
-            }
+            set { if (_selectedWishlistRow != value) { _selectedWishlistRow = value; OnPropertyChanged(); } }
         }
 
         private readonly VisitorController _visitorController;
@@ -83,6 +54,8 @@ namespace BookFair.WPF.Views
         private readonly VisitorBookDAO _visitorBookDAO;
         private readonly int _visitorId;
         private readonly int _addressId;
+
+        private string T(string key) => TranslationSource.Instance[key];
 
         public EditVisitorWindow(
             VisitorController visitorController,
@@ -109,7 +82,6 @@ namespace BookFair.WPF.Views
         private void ReloadWishlist()
         {
             WishlistRows.Clear();
-
             var books = _visitorController.GetWishlistBooks(_visitorId);
             foreach (var book in books)
                 WishlistRows.Add(new WishlistBookRowDTO(book));
@@ -118,30 +90,29 @@ namespace BookFair.WPF.Views
         private void ReloadPurchases()
         {
             PurchasedRows.Clear();
-
             var purchases = _visitorController.GetPurchasesForVisitor(_visitorId);
             foreach (var p in purchases)
                 PurchasedRows.Add(new PurchaseRowDTO(p));
 
             if (purchases.Count == 0)
             {
-                AverageRatingText = "Prosečna ocena: 0";
-                TotalSpentText = "Potrošeno: 0 RSD";
+                AverageRatingText = string.Format(T("EditVisitor_AverageRating_Format"), "0");
+                TotalSpentText = string.Format(T("EditVisitor_TotalSpent_Format"), "0");
                 return;
             }
 
             var avg = purchases.Average(p => p.Rating);
             var spent = purchases.Sum(p => p.PurchasedBook?.Price ?? 0);
 
-            AverageRatingText = $"Prosečna ocena: {avg:0.0}";
-            TotalSpentText = $"Potrošeno: {spent:0} RSD";
+            AverageRatingText = string.Format(T("EditVisitor_AverageRating_Format"), avg.ToString("0.0"));
+            TotalSpentText = string.Format(T("EditVisitor_TotalSpent_Format"), spent.ToString("0"));
         }
 
         private void RemoveWishButton_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedWishlistRow == null)
             {
-                MessageBox.Show("Izaberite knjigu sa liste želja.");
+                MessageBox.Show(T("Msg_SelectWishlistBook"));
                 return;
             }
 
@@ -157,7 +128,7 @@ namespace BookFair.WPF.Views
         {
             if (SelectedWishlistRow == null)
             {
-                MessageBox.Show("Izaberite knjigu sa liste želja.");
+                MessageBox.Show(T("Msg_SelectWishlistBook"));
                 return;
             }
 
@@ -169,7 +140,6 @@ namespace BookFair.WPF.Views
             if (window.ShowDialog() == true)
             {
                 var dateOnly = DateOnly.FromDateTime(window.PurchaseDate!.Value);
-
                 _visitorController.AddPurchaseFromWishlist(
                     _visitorId,
                     SelectedWishlistRow.BookId,
@@ -185,45 +155,34 @@ namespace BookFair.WPF.Views
         {
             if (SelectedPurchaseRow == null)
             {
-                MessageBox.Show("Molimo selektujte kupovinu koju želite da poništite.");
+                MessageBox.Show(T("Msg_SelectPurchaseToUndo"));
                 return;
             }
 
             var confirm = new ConfirmRemovePurchaseWindow { Owner = this };
-
             if (confirm.ShowDialog() == true)
             {
                 try
                 {
                     _visitorController.DeletePurchase(SelectedPurchaseRow.PurchaseId);
                     _visitorController.AddBookToWishlist(_visitorId, SelectedPurchaseRow.BookId);
-
                     ReloadPurchases();
                     ReloadWishlist();
-
-                    //MessageBox.Show("Uspešno poništeno!");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Greška: {ex.Message}");
+                    MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
                 }
             }
         }
 
         private void AddWishButton_Click(object sender, RoutedEventArgs e)
         {
-            // 1) kupljene knjige
             var purchasedIds = _visitorController.GetPurchasesForVisitor(_visitorId)
-                                                 .Select(p => p.BookId)
-                                                 .ToList();
-
-            // 2) već u listi želja
+                                                 .Select(p => p.BookId).ToList();
             var wishlistIds = _visitorBookDAO.GetBookIdsByVisitorId(_visitorId);
-
-            // 3) sve knjige
             var allBooks = _bookController.GetAllBooks();
 
-            // 4) filtriranje: pokaži samo one koje nisu ni kupljene ni već u wishlist
             var filteredBooks = allBooks
                 .Where(b => !purchasedIds.Contains(b.Id) && !wishlistIds.Contains(b.Id))
                 .Select(b => new BookSelectDTO(b))
@@ -238,25 +197,20 @@ namespace BookFair.WPF.Views
             if (AvailableBooksDataGrid.ItemsSource is not List<BookSelectDTO> dtos)
                 return;
 
-            var selectedBooks = dtos.Where(x => x.IsSelected)
-                                    .Select(x => x.Book)
-                                    .ToList();
+            var selectedBooks = dtos.Where(x => x.IsSelected).Select(x => x.Book).ToList();
 
             if (selectedBooks.Count == 0)
             {
-                MessageBox.Show("Niste izabrali nijednu knjigu.");
+                MessageBox.Show(T("Msg_NoBookSelected"));
                 return;
             }
 
             foreach (var book in selectedBooks)
-            {
                 _visitorController.AddBookToWishlist(_visitorId, book.Id);
-            }
 
             BookSelectionPanel.Visibility = Visibility.Collapsed;
             ReloadWishlist();
-
-            MessageBox.Show("Knjige su uspešno dodate u listu želja!");
+            MessageBox.Show(T("Msg_WishlistBooksAdded"));
         }
 
         private void CancelSelection_Click(object sender, RoutedEventArgs e)
@@ -268,7 +222,7 @@ namespace BookFair.WPF.Views
         {
             if (!Visitor.IsValid)
             {
-                MessageBox.Show("Posetilac ne može biti izmenjen. Nisu sva polja validno popunjena.");
+                MessageBox.Show(T("Msg_EditVisitor_Invalid"));
                 return;
             }
 
@@ -286,17 +240,13 @@ namespace BookFair.WPF.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
             }
         }
 
-        private void OdustaniButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+        private void OdustaniButton_Click(object sender, RoutedEventArgs e) => Close();
 
         public event PropertyChangedEventHandler PropertyChanged;
-
         private void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
