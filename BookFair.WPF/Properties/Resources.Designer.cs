@@ -565,6 +565,15 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izmeni knjigu.
+        /// </summary>
+        public static string EditBook_Title {
+            get {
+                return ResourceManager.GetString("EditBook_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Engleski.
         /// </summary>
         public static string Lang_English {
