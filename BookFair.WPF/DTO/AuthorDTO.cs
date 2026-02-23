@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using BookFair.Core.Models;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.DTO
 {
@@ -98,78 +99,80 @@ namespace BookFair.WPF.DTO
 
         public string Error => null;
 
+        private string T(string key) => TranslationSource.Instance[key];
+
         public string this[string columnName]
         {
             get
             {
                 if (columnName == nameof(FirstName))
                 {
-                    if (string.IsNullOrWhiteSpace(FirstName)) return "Ime je obavezno!";
-                    if (!_stringRegex.IsMatch(FirstName)) return "Ime: prvo veliko slovo, samo slova.";
+                    if (string.IsNullOrWhiteSpace(FirstName)) return T("Val_Author_FirstName_Required");
+                    if (!_stringRegex.IsMatch(FirstName)) return T("Val_Author_FirstName_Format");
                 }
                 else if (columnName == nameof(LastName))
                 {
-                    if (string.IsNullOrWhiteSpace(LastName)) return "Prezime je obavezno!";
-                    if (!_stringRegex.IsMatch(LastName)) return "Prezime: prvo veliko slovo, samo slova.";
+                    if (string.IsNullOrWhiteSpace(LastName)) return T("Val_Author_LastName_Required");
+                    if (!_stringRegex.IsMatch(LastName)) return T("Val_Author_LastName_Format");
                 }
                 else if (columnName == nameof(DateOfBirth))
                 {
                     if (DateOfBirth == null)
-                        return "Unesite datum rodjenja!";
+                        return T("Val_Author_Dob_Required");
 
                     if (DateOfBirth.Value.Date > DateTime.Today)
-                        return "Datum rodjenja ne sme biti u buducnosti!";
+                        return T("Val_Author_Dob_Future");
                 }
                 else if (columnName == nameof(Email))
                 {
-                    if (string.IsNullOrWhiteSpace(Email)) return "E-mail je obavezan!";
-                    if (!_emailRegex.IsMatch(Email)) return "Format: primer@gmail.com";
+                    if (string.IsNullOrWhiteSpace(Email)) return T("Val_Author_Email_Required");
+                    if (!_emailRegex.IsMatch(Email)) return T("Val_Author_Email_Format");
                 }
                 else if (columnName == nameof(PhoneNumber))
                 {
-                    if (string.IsNullOrWhiteSpace(PhoneNumber)) return "Telefon je obavezan!";
-                    if (!_phoneRegex.IsMatch(PhoneNumber)) return "Format: 0xx/xxx-xxx";
+                    if (string.IsNullOrWhiteSpace(PhoneNumber)) return T("Val_Author_Phone_Required");
+                    if (!_phoneRegex.IsMatch(PhoneNumber)) return T("Val_Author_Phone_Format");
                 }
                 else if (columnName == nameof(IdCardNumber))
                 {
-                    if (string.IsNullOrWhiteSpace(IdCardNumber)) return "Broj licne karte je obavezan!";
-                    if (!_idCardRegex.IsMatch(IdCardNumber)) return "Broj licne karte mora imati tacno 9 cifara!";
+                    if (string.IsNullOrWhiteSpace(IdCardNumber)) return T("Val_Author_IdCard_Required");
+                    if (!_idCardRegex.IsMatch(IdCardNumber)) return T("Val_Author_IdCard_Length");
                 }
                 else if (columnName == nameof(YearsOfExperience))
                 {
                     if (string.IsNullOrWhiteSpace(YearsOfExperience))
-                        return "Unesite godine iskustva!";
+                        return T("Val_Author_Exp_Required");
 
                     if (!int.TryParse(YearsOfExperience, out int g))
-                        return "Godine iskustva moraju biti broj!";
+                        return T("Val_Author_Exp_Number");
 
                     if (g < 0)
-                        return "Godine iskustva moraju biti pozitivan broj!";
+                        return T("Val_Author_Exp_Positive");
 
                     // iskustvo <= godine zivota validacija
                     if (DateOfBirth != null)
                     {
                         int age = GetAgeInYears(DateOfBirth.Value);
                         if (g > age)
-                            return "Godine iskustva ne mogu biti vece od broja godina zivota!";
+                            return T("Val_Author_Exp_TooHigh");
                     }
                 }
                 else if (columnName == nameof(Street))
                 {
-                    if (string.IsNullOrWhiteSpace(Street)) return "Ulica je obavezna!";
+                    if (string.IsNullOrWhiteSpace(Street)) return T("Val_Author_Street_Required");
                 }
                 else if (columnName == nameof(Number))
                 {
-                    if (string.IsNullOrWhiteSpace(Number)) return "Broj je obavezan!";
-                    if (!_addressNumberRegex.IsMatch(Number)) return "Broj nije u ispravnom formatu!";
+                    if (string.IsNullOrWhiteSpace(Number)) return T("Val_Author_Number_Required");
+                    if (!_addressNumberRegex.IsMatch(Number)) return T("Val_Author_Number_Format");
                 }
                 else if (columnName == nameof(City))
                 {
-                    if (string.IsNullOrWhiteSpace(City)) return "Grad je obavezan!";
+                    if (string.IsNullOrWhiteSpace(City)) return T("Val_Author_City_Required");
                 }
                 else if (columnName == nameof(Country))
                 {
-                    if (string.IsNullOrWhiteSpace(Country)) return "Drzava je obavezna!";
+                    if (string.IsNullOrWhiteSpace(Country)) return T("Val_Author_Country_Required");
                 }
 
                 return null;
@@ -202,6 +205,14 @@ namespace BookFair.WPF.DTO
                 return true;
             }
         }
+
+        private void RefreshValidation()
+        {
+            foreach (var prop in _validatedProperties)
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
+        }
+
         public Address ToAddress()
         {
             return new Address(Street, Number, City, Country);
@@ -214,7 +225,10 @@ namespace BookFair.WPF.DTO
             return new Author(Id, FirstName, LastName, dob, Email, PhoneNumber, IdCardNumber, g, addressId);
         }
 
-        public AuthorDTO() { }
+        public AuthorDTO()
+        {
+            TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
@@ -224,10 +238,12 @@ namespace BookFair.WPF.DTO
         }
 
 
-    //za edit konstruktor
+        //za edit konstruktor
 
-    public AuthorDTO(Author author)
+        public AuthorDTO(Author author)
         {
+            TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
+
             Id = author.Id;
             FirstName = author.FirstName;
             LastName = author.LastName;

@@ -61,6 +61,123 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Grad.
+        /// </summary>
+        public static string AddAuthor_City {
+            get {
+                return ResourceManager.GetString("AddAuthor_City", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Država.
+        /// </summary>
+        public static string AddAuthor_Country {
+            get {
+                return ResourceManager.GetString("AddAuthor_Country", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum rođenja.
+        /// </summary>
+        public static string AddAuthor_DateOfBirth {
+            get {
+                return ResourceManager.GetString("AddAuthor_DateOfBirth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email.
+        /// </summary>
+        public static string AddAuthor_Email {
+            get {
+                return ResourceManager.GetString("AddAuthor_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime.
+        /// </summary>
+        public static string AddAuthor_FirstName {
+            get {
+                return ResourceManager.GetString("AddAuthor_FirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj lične karte.
+        /// </summary>
+        public static string AddAuthor_IdCard {
+            get {
+                return ResourceManager.GetString("AddAuthor_IdCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime.
+        /// </summary>
+        public static string AddAuthor_LastName {
+            get {
+                return ResourceManager.GetString("AddAuthor_LastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autor ne može biti dodat. Nisu sva polja validno popunjena..
+        /// </summary>
+        public static string AddAuthor_Msg_Invalid {
+            get {
+                return ResourceManager.GetString("AddAuthor_Msg_Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj.
+        /// </summary>
+        public static string AddAuthor_Number {
+            get {
+                return ResourceManager.GetString("AddAuthor_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt telefon.
+        /// </summary>
+        public static string AddAuthor_Phone {
+            get {
+                return ResourceManager.GetString("AddAuthor_Phone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ulica.
+        /// </summary>
+        public static string AddAuthor_Street {
+            get {
+                return ResourceManager.GetString("AddAuthor_Street", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj autora.
+        /// </summary>
+        public static string AddAuthor_Title {
+            get {
+                return ResourceManager.GetString("AddAuthor_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godine iskustva.
+        /// </summary>
+        public static string AddAuthor_YearsOfExperience {
+            get {
+                return ResourceManager.GetString("AddAuthor_YearsOfExperience", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sajam Knjiga.
         /// </summary>
         public static string App_Title {
@@ -633,6 +750,195 @@ namespace BookFair.WPF.Properties {
         public static string Tooltip_VisitorBookCompare {
             get {
                 return ResourceManager.GetString("Tooltip_VisitorBookCompare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grad je obavezan!.
+        /// </summary>
+        public static string Val_Author_City_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_City_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drzava je obavezna!.
+        /// </summary>
+        public static string Val_Author_Country_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Country_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum rodjenja ne sme biti u buducnosti!.
+        /// </summary>
+        public static string Val_Author_Dob_Future {
+            get {
+                return ResourceManager.GetString("Val_Author_Dob_Future", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unesite datum rodjenja!.
+        /// </summary>
+        public static string Val_Author_Dob_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Dob_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format: primer@gmail.com.
+        /// </summary>
+        public static string Val_Author_Email_Format {
+            get {
+                return ResourceManager.GetString("Val_Author_Email_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-mail je obavezan!.
+        /// </summary>
+        public static string Val_Author_Email_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Email_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godine iskustva moraju biti broj!.
+        /// </summary>
+        public static string Val_Author_Exp_Number {
+            get {
+                return ResourceManager.GetString("Val_Author_Exp_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godine iskustva moraju biti pozitivan broj!.
+        /// </summary>
+        public static string Val_Author_Exp_Positive {
+            get {
+                return ResourceManager.GetString("Val_Author_Exp_Positive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unesite godine iskustva!.
+        /// </summary>
+        public static string Val_Author_Exp_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Exp_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godine iskustva ne mogu biti vece od broja godina zivota!.
+        /// </summary>
+        public static string Val_Author_Exp_TooHigh {
+            get {
+                return ResourceManager.GetString("Val_Author_Exp_TooHigh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime: prvo veliko slovo, samo slova..
+        /// </summary>
+        public static string Val_Author_FirstName_Format {
+            get {
+                return ResourceManager.GetString("Val_Author_FirstName_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime je obavezno!.
+        /// </summary>
+        public static string Val_Author_FirstName_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_FirstName_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj licne karte mora imati tacno 9 cifara!.
+        /// </summary>
+        public static string Val_Author_IdCard_Length {
+            get {
+                return ResourceManager.GetString("Val_Author_IdCard_Length", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj licne karte je obavezan!.
+        /// </summary>
+        public static string Val_Author_IdCard_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_IdCard_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime: prvo veliko slovo, samo slova..
+        /// </summary>
+        public static string Val_Author_LastName_Format {
+            get {
+                return ResourceManager.GetString("Val_Author_LastName_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime je obavezno!.
+        /// </summary>
+        public static string Val_Author_LastName_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_LastName_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj nije u ispravnom formatu!.
+        /// </summary>
+        public static string Val_Author_Number_Format {
+            get {
+                return ResourceManager.GetString("Val_Author_Number_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj je obavezan!.
+        /// </summary>
+        public static string Val_Author_Number_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Number_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format: 0xx/xxx-xxx.
+        /// </summary>
+        public static string Val_Author_Phone_Format {
+            get {
+                return ResourceManager.GetString("Val_Author_Phone_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon je obavezan!.
+        /// </summary>
+        public static string Val_Author_Phone_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Phone_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ulica je obavezna!.
+        /// </summary>
+        public static string Val_Author_Street_Required {
+            get {
+                return ResourceManager.GetString("Val_Author_Street_Required", resourceCulture);
             }
         }
     }

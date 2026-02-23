@@ -270,4 +270,74 @@
 
 	<data name="Msg_SelectVisitor" xml:space="preserve"><value>Morate selektovati posetioca.</value></data>
 	<data name="Msg_SelectAuthor" xml:space="preserve"><value>Morate selektovati autora.</value></data>
+	<data name="AddAuthor_Title" xml:space="preserve">
+    <value>Dodaj autora</value>
+  </data>
+	<data name="AddAuthor_LastName" xml:space="preserve">
+    <value>Prezime</value>
+  </data>
+	<data name="AddAuthor_FirstName" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+	<data name="AddAuthor_DateOfBirth" xml:space="preserve">
+    <value>Datum rođenja</value>
+  </data>
+	<data name="AddAuthor_Street" xml:space="preserve">
+    <value>Ulica</value>
+  </data>
+	<data name="AddAuthor_Number" xml:space="preserve">
+    <value>Broj</value>
+  </data>
+	<data name="AddAuthor_City" xml:space="preserve">
+    <value>Grad</value>
+  </data>
+	<data name="AddAuthor_Country" xml:space="preserve">
+    <value>Država</value>
+  </data>
+	<data name="AddAuthor_Phone" xml:space="preserve">
+    <value>Kontakt telefon</value>
+  </data>
+	<data name="AddAuthor_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+	<data name="AddAuthor_IdCard" xml:space="preserve">
+    <value>Broj lične karte</value>
+  </data>
+	<data name="AddAuthor_YearsOfExperience" xml:space="preserve">
+    <value>Godine iskustva</value>
+  </data>
+	<data name="AddAuthor_Msg_Invalid" xml:space="preserve">
+    <value>Autor ne može biti dodat. Nisu sva polja validno popunjena.</value>
+  </data>
+	<data name="Val_Author_FirstName_Required" xml:space="preserve"><value>Ime je obavezno!</value></data>
+	<data name="Val_Author_FirstName_Format" xml:space="preserve"><value>Ime: prvo veliko slovo, samo slova.</value></data>
+
+	<data name="Val_Author_LastName_Required" xml:space="preserve"><value>Prezime je obavezno!</value></data>
+	<data name="Val_Author_LastName_Format" xml:space="preserve"><value>Prezime: prvo veliko slovo, samo slova.</value></data>
+
+	<data name="Val_Author_Dob_Required" xml:space="preserve"><value>Unesite datum rodjenja!</value></data>
+	<data name="Val_Author_Dob_Future" xml:space="preserve"><value>Datum rodjenja ne sme biti u buducnosti!</value></data>
+
+	<data name="Val_Author_Email_Required" xml:space="preserve"><value>E-mail je obavezan!</value></data>
+	<data name="Val_Author_Email_Format" xml:space="preserve"><value>Format: primer@gmail.com</value></data>
+
+	<data name="Val_Author_Phone_Required" xml:space="preserve"><value>Telefon je obavezan!</value></data>
+	<data name="Val_Author_Phone_Format" xml:space="preserve"><value>Format: 0xx/xxx-xxx</value></data>
+
+	<data name="Val_Author_IdCard_Required" xml:space="preserve"><value>Broj licne karte je obavezan!</value></data>
+	<data name="Val_Author_IdCard_Length" xml:space="preserve"><value>Broj licne karte mora imati tacno 9 cifara!</value></data>
+
+	<data name="Val_Author_Exp_Required" xml:space="preserve"><value>Unesite godine iskustva!</value></data>
+	<data name="Val_Author_Exp_Number" xml:space="preserve"><value>Godine iskustva moraju biti broj!</value></data>
+	<data name="Val_Author_Exp_Positive" xml:space="preserve"><value>Godine iskustva moraju biti pozitivan broj!</value></data>
+	<data name="Val_Author_Exp_TooHigh" xml:space="preserve"><value>Godine iskustva ne mogu biti vece od broja godina zivota!</value></data>
+
+	<data name="Val_Author_Street_Required" xml:space="preserve"><value>Ulica je obavezna!</value></data>
+
+	<data name="Val_Author_Number_Required" xml:space="preserve"><value>Broj je obavezan!</value></data>
+	<data name="Val_Author_Number_Format" xml:space="preserve"><value>Broj nije u ispravnom formatu!</value></data>
+
+	<data name="Val_Author_City_Required" xml:space="preserve"><value>Grad je obavezan!</value></data>
+
+	<data name="Val_Author_Country_Required" xml:space="preserve"><value>Drzava je obavezna!</value></data>
 </root>
