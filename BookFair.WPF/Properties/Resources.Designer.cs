@@ -340,6 +340,15 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izaberi.
+        /// </summary>
+        public static string Col_Select {
+            get {
+                return ResourceManager.GetString("Col_Select", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Adresa.
         /// </summary>
         public static string Col_Visitor_Address {
@@ -381,6 +390,87 @@ namespace BookFair.WPF.Properties {
         public static string Col_Visitor_Status {
             get {
                 return ResourceManager.GetString("Col_Visitor_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj knjigu.
+        /// </summary>
+        public static string EditAuthor_Btn_AddBook {
+            get {
+                return ResourceManager.GetString("EditAuthor_Btn_AddBook", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ukloni knjigu.
+        /// </summary>
+        public static string EditAuthor_Btn_RemoveBook {
+            get {
+                return ResourceManager.GetString("EditAuthor_Btn_RemoveBook", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selektuj sve.
+        /// </summary>
+        public static string EditAuthor_Btn_SelectAll {
+            get {
+                return ResourceManager.GetString("EditAuthor_Btn_SelectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjiga &quot;{0}&quot; mora imati barem jednog autora. Ne možete je ukloniti..
+        /// </summary>
+        public static string EditAuthor_Msg_CannotRemoveOnlyAuthor {
+            get {
+                return ResourceManager.GetString("EditAuthor_Msg_CannotRemoveOnlyAuthor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autor ne moze biti izmenjen. Nisu sva polja validno popunjena..
+        /// </summary>
+        public static string EditAuthor_Msg_Invalid {
+            get {
+                return ResourceManager.GetString("EditAuthor_Msg_Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morate štiklirati barem jednu knjigu koju želite da uklonite..
+        /// </summary>
+        public static string EditAuthor_Msg_SelectBookToRemove {
+            get {
+                return ResourceManager.GetString("EditAuthor_Msg_SelectBookToRemove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjige.
+        /// </summary>
+        public static string EditAuthor_Tab_Books {
+            get {
+                return ResourceManager.GetString("EditAuthor_Tab_Books", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informacije.
+        /// </summary>
+        public static string EditAuthor_Tab_Info {
+            get {
+                return ResourceManager.GetString("EditAuthor_Tab_Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izmeni autora.
+        /// </summary>
+        public static string EditAuthor_Title {
+            get {
+                return ResourceManager.GetString("EditAuthor_Title", resourceCulture);
             }
         }
         

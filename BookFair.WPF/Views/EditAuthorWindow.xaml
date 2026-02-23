@@ -3,26 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:BookFair.WPF.Localization"
         mc:Ignorable="d"
-        Title="Izmeni autora" Height="650" Width="600"
+        Title="{loc:Loc EditAuthor_Title}" Height="650" Width="600"
         WindowStartupLocation="CenterOwner">
-
-    <Window.Resources>
-        <ControlTemplate x:Key="ValidationTemplate">
-            <DockPanel LastChildFill="True">
-                <AdornedElementPlaceholder x:Name="textBox" />
-                <TextBlock Text="{Binding ElementName=textBox, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}"
-                           Foreground="Red"
-                           Margin="5,0,0,0"
-                           Width="160"
-                           TextWrapping="Wrap"/>
-            </DockPanel>
-        </ControlTemplate>
-    </Window.Resources>
 
     <Grid>
         <TabControl Margin="10,10,10,60">
-            <TabItem Header="Informacije">
+            <TabItem Header="{loc:Loc EditAuthor_Tab_Info}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <Grid Margin="10">
                         <Grid.RowDefinitions>
@@ -43,54 +31,230 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Label Grid.Row="0" Content="Prezime" Margin="0,5"/>
-                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Path=Author.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="0" Content="{loc:Loc AddAuthor_LastName}" Margin="0,5"/>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="LastNameInput"
+                                     Text="{Binding Path=Author.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=LastNameInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=LastNameInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="1" Content="Ime" Margin="0,5"/>
-                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Path=Author.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="1" Content="{loc:Loc AddAuthor_FirstName}" Margin="0,5"/>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="FirstNameInput"
+                                     Text="{Binding Path=Author.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=FirstNameInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=FirstNameInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="2" Content="Datum rodjenja" Margin="0,5"/>
-                        <DatePicker Grid.Row="2" Grid.Column="1" SelectedDate="{Binding Path=Author.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,5"/>
+                        <Label Grid.Row="2" Content="{loc:Loc AddAuthor_DateOfBirth}" Margin="0,5"/>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,5">
+                            <DatePicker x:Name="DobInput"
+                                        SelectedDate="{Binding Path=Author.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=DobInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=DobInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="3" Content="Ulica" Margin="0,5"/>
-                        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Path=Author.Street, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="3" Content="{loc:Loc AddAuthor_Street}" Margin="0,5"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="StreetInput"
+                                     Text="{Binding Path=Author.Street, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=StreetInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=StreetInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="4" Content="Broj" Margin="0,5"/>
-                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Path=Author.Number, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="4" Content="{loc:Loc AddAuthor_Number}" Margin="0,5"/>
+                        <StackPanel Grid.Row="4" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="NumberInput"
+                                     Text="{Binding Path=Author.Number, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=NumberInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=NumberInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="5" Content="Grad" Margin="0,5"/>
-                        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Path=Author.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="5" Content="{loc:Loc AddAuthor_City}" Margin="0,5"/>
+                        <StackPanel Grid.Row="5" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="CityInput"
+                                     Text="{Binding Path=Author.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=CityInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=CityInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="6" Content="Drzava" Margin="0,5"/>
-                        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Path=Author.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="6" Content="{loc:Loc AddAuthor_Country}" Margin="0,5"/>
+                        <StackPanel Grid.Row="6" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="CountryInput"
+                                     Text="{Binding Path=Author.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=CountryInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=CountryInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="7" Content="Kontakt telefon" Margin="0,5"/>
-                        <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Path=Author.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="7" Content="{loc:Loc AddAuthor_Phone}" Margin="0,5"/>
+                        <StackPanel Grid.Row="7" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="PhoneInput"
+                                     Text="{Binding Path=Author.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=PhoneInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=PhoneInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="8" Content="Email" Margin="0,5"/>
-                        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Path=Author.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="8" Content="{loc:Loc AddAuthor_Email}" Margin="0,5"/>
+                        <StackPanel Grid.Row="8" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="EmailInput"
+                                     Text="{Binding Path=Author.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=EmailInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=EmailInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="9" Content="Broj licne karte" Margin="0,5"/>
-                        <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Path=Author.IdCardNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="9" Content="{loc:Loc AddAuthor_IdCard}" Margin="0,5"/>
+                        <StackPanel Grid.Row="9" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="IdCardInput"
+                                     Text="{Binding Path=Author.IdCardNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=IdCardInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=IdCardInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
 
-                        <Label Grid.Row="10" Content="Godine iskustva" Margin="0,5"/>
-                        <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding Path=Author.YearsOfExperience, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Height="30" Margin="0,5"/>
+                        <Label Grid.Row="10" Content="{loc:Loc AddAuthor_YearsOfExperience}" Margin="0,5"/>
+                        <StackPanel Grid.Row="10" Grid.Column="1" Margin="0,5">
+                            <TextBox x:Name="ExpInput"
+                                     Text="{Binding Path=Author.YearsOfExperience, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                     Height="30"/>
+                            <TextBlock Margin="0,2,0,0" Foreground="Red" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=ExpInput, Path=(Validation.HasError)}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{Binding ElementName=ExpInput, Path=(Validation.Errors)[0].ErrorContent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+
                     </Grid>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Knjige">
+            <TabItem Header="{loc:Loc EditAuthor_Tab_Books}">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -98,37 +262,37 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
-                        <Button Content="Dodaj knjigu" Width="100" Height="30" Margin="0,0,10,0" Click="AddBookToAuthor_Click"/>
-                        <Button Content="Ukloni knjigu" Width="100" Height="30" Click="RemoveBookFromAuthor_Click"/>
-                        <Button Content="Selektuj sve" Width="100" Height="30" Click="SelectAll_Click"/>
+                        <Button Content="{loc:Loc EditAuthor_Btn_AddBook}" Width="100" Height="30" Margin="0,0,10,0" Click="AddBookToAuthor_Click"/>
+                        <Button Content="{loc:Loc EditAuthor_Btn_RemoveBook}" Width="100" Height="30" Click="RemoveBookFromAuthor_Click"/>
+                        <Button Content="{loc:Loc EditAuthor_Btn_SelectAll}" Width="100" Height="30" Click="SelectAll_Click"/>
                     </StackPanel>
 
-                    <DataGrid x:Name="AuthorBooksGrid" 
+                    <DataGrid x:Name="AuthorBooksGrid"
                               Grid.Row="1"
                               ItemsSource="{Binding AuthorBooks}"
-                              AutoGenerateColumns="False" 
+                              AutoGenerateColumns="False"
                               IsReadOnly="False">
                         <DataGrid.Columns>
-                            <DataGridCheckBoxColumn Header="Izaberi" 
-                                                    Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
+                            <DataGridCheckBoxColumn Header="{loc:Loc Col_Select}"
+                                                    Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
                                                     Width="Auto"/>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding Book.ISBN}" IsReadOnly="True" Width="*"/>
-                            <DataGridTextColumn Header="Naziv" Binding="{Binding Book.Title}" IsReadOnly="True" Width="2*"/>
-                            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding Book.ReleaseYear}" IsReadOnly="True" Width="*"/>
-                            <DataGridTextColumn Header="Žanr" Binding="{Binding Book.Genre}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_ISBN}" Binding="{Binding Book.ISBN}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_Title}" Binding="{Binding Book.Title}" IsReadOnly="True" Width="2*"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_ReleaseYear}" Binding="{Binding Book.ReleaseYear}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_Genre}" Binding="{Binding Book.Genre}" IsReadOnly="True" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
         </TabControl>
 
-        <Button Content="Odustani"
+        <Button Content="{loc:Loc Btn_Cancel}"
                 HorizontalAlignment="Left" VerticalAlignment="Bottom"
                 Width="120" Height="35"
                 Margin="15,0,0,15"
                 Click="OdustaniButton_Click"/>
 
-        <Button Content="Potvrdi"
+        <Button Content="{loc:Loc Btn_Save}"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom"
                 Width="120" Height="35"
                 Margin="0,0,15,15"
