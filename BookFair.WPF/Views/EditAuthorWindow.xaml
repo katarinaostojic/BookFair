@@ -261,11 +261,30 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
-                        <Button Content="{loc:Loc EditAuthor_Btn_AddBook}" Width="100" Height="30" Margin="0,0,10,0" Click="AddBookToAuthor_Click"/>
-                        <Button Content="{loc:Loc EditAuthor_Btn_RemoveBook}" Width="100" Height="30" Click="RemoveBookFromAuthor_Click"/>
-                        <Button Content="{loc:Loc EditAuthor_Btn_SelectAll}" Width="100" Height="30" Click="SelectAll_Click"/>
-                    </StackPanel>
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                            Content="{loc:Loc EditAuthor_Btn_AddBook}"
+                            Width="100" Height="30"
+                            Margin="0,0,10,0"
+                            Click="AddBookToAuthor_Click"/>
+
+                        <Button Grid.Column="1"
+                            Content="{loc:Loc EditAuthor_Btn_RemoveBook}"
+                            Width="100" Height="30"
+                            Click="RemoveBookFromAuthor_Click"/>
+
+                        <Button Grid.Column="2"
+                            Content="{loc:Loc EditAuthor_Btn_SelectAll}"
+                            Width="100" Height="30"
+                            HorizontalAlignment="Right"
+                            Click="SelectAll_Click"/>   
+                    </Grid>
 
                     <DataGrid x:Name="AuthorBooksGrid"
                               Grid.Row="1"
