@@ -14,11 +14,19 @@
     <None Remove="Icons\delete.png" />
     <None Remove="Icons\edit.png" />
     <None Remove="Icons\edit2.png" />
+    <None Remove="Icons\english.png" />
     <None Remove="Icons\kanta.png" />
     <None Remove="Icons\open.png" />
     <None Remove="Icons\plus.png" />
     <None Remove="Icons\save.png" />
     <None Remove="Icons\search.png" />
+    <None Remove="Icons\srpski.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Icons\srpski.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
   <ItemGroup>
@@ -39,6 +47,9 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Icons\edit2.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Icons\english.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Icons\kanta.png">

@@ -19,7 +19,7 @@ namespace BookFair.WPF.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resources {
@@ -414,7 +414,7 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Posetioci autora.
+        ///   Looks up a localized string similar to Posetioci na listi želja.
         /// </summary>
         public static string AuthorVisitors_Title {
             get {
@@ -477,7 +477,7 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Posetioci autora.
+        ///   Looks up a localized string similar to Posetioci na listi želja.
         /// </summary>
         public static string Btn_AuthorVisitors {
             get {
@@ -1170,7 +1170,8 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete autora:\n{0} {1}?.
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete autora:
+        ///{0} {1}?.
         /// </summary>
         public static string Msg_DeleteAuthor_Confirm {
             get {
@@ -1179,7 +1180,8 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete knjigu:\n{0} (ISBN: {1})?.
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete knjigu:
+        ///{0} (ISBN: {1})?.
         /// </summary>
         public static string Msg_DeleteBook_Confirm {
             get {
@@ -1197,7 +1199,8 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete posetioca:\n{0} {1}?.
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete posetioca:
+        ///{0} {1}?.
         /// </summary>
         public static string Msg_DeleteVisitor_Confirm {
             get {

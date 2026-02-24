@@ -15,7 +15,8 @@
         <KeyBinding Key="E" Modifiers="Ctrl" Command="{x:Static local:MainWindow.EditCmd}" />
         <KeyBinding Key="D" Modifiers="Ctrl" Command="{x:Static local:MainWindow.DeleteCmd}" />
         <KeyBinding Key="L" Modifiers="Ctrl" Command="{x:Static local:MainWindow.FocusSearchCmd}" />
-        <KeyBinding Key="C" Modifiers="Ctrl" Command="{x:Static local:MainWindow.CloseCmd}" />
+        <KeyBinding Key="Q" Modifiers="Ctrl" Command="{x:Static local:MainWindow.CloseCmd}" />
+        <KeyBinding Key="Y" Modifiers="Ctrl" Command="{x:Static local:MainWindow.ToggleLangCmd}" />
     </Window.InputBindings>
 
     <Window.CommandBindings>
@@ -35,6 +36,9 @@
 
         <CommandBinding Command="{x:Static local:MainWindow.CloseCmd}"
                     Executed="CloseCmd_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.ToggleLangCmd}" 
+                    Executed="ToggleLangCmd_Executed"/>
+        
     </Window.CommandBindings>
 
     <DockPanel>
@@ -63,7 +67,7 @@
 
                 <Separator/>
 
-                <MenuItem Header="{loc:Loc Menu_File_Close}" Click="Close_Click" InputGestureText="Ctrl+C">
+                <MenuItem Header="{loc:Loc Menu_File_Close}" Click="Close_Click" InputGestureText="Ctrl+Q">
                     <MenuItem.Icon>
                         <Image Source="/Icons/close.png" Width="16" Height="16"/>
                     </MenuItem.Icon>
@@ -71,12 +75,25 @@
             </MenuItem>
 
             <MenuItem Header="{loc:Loc Menu_Edit}">
-                <MenuItem Header="{loc:Loc Menu_Edit_Edit}" Click="EditButton_Click" InputGestureText="Ctrl+E"/>
-                <MenuItem Header="{loc:Loc Menu_Edit_Delete}" Click="DeleteButton_Click" InputGestureText="Ctrl+D"/>
+                <MenuItem Header="{loc:Loc Menu_Edit_Edit}" Click="EditButton_Click" InputGestureText="Ctrl+E">
+                    <MenuItem.Icon>
+                        <Image Source="/Icons/edit.png" Width="16" Height="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+                <MenuItem Header="{loc:Loc Menu_Edit_Delete}" Click="DeleteButton_Click" InputGestureText="Ctrl+D">
+                    <MenuItem.Icon>
+                        <Image Source="/Icons/kanta.png" Width="16" Height="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
 
             <MenuItem Header="{loc:Loc Menu_Help}">
-                <MenuItem Header="{loc:Loc Menu_Help_About}" Click="About_Click"/>
+                <MenuItem Header="{loc:Loc Menu_Help_About}" Click="About_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Icons/about.png" Width="16" Height="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
         </Menu>
 
@@ -127,8 +144,6 @@
             <StatusBarItem HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock x:Name="DisplayDateTextBlock" Text="" Margin="0,0,10,0" />
-                    <Button Content="SR" Click="SRB_Click" Width="34" Margin="0,0,4,0" ToolTip="{loc:Loc Lang_Serbian}"/>
-                    <Button Content="EN" Click="ENG_Click" Width="34" ToolTip="{loc:Loc Lang_English}"/>
                 </StackPanel>
             </StatusBarItem>
         </StatusBar>
@@ -146,13 +161,44 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="6,6,6,0">
-                        <Button Content="{loc:Loc Btn_VisitorAuthors}"
+                    <Grid Grid.Row="0" Margin="6,6,6,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Button Content="{loc:Loc Btn_VisitorAuthors}"
                                 Width="170"
                                 Height="25"
                                 Click="OpenVisitorAuthors_Click"
                                 ToolTip="{loc:Loc Tooltip_VisitorAuthors}"/>
+                        </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <Button Click="SRB_Click"
+                                ToolTip="{loc:Loc Lang_Serbian}"
+                                Padding="2"
+                                Margin="0,0,6,0">
+                            <Image Source="/Icons/srpski.jpg"
+                                   Width="22"
+                                   Height="22"
+                                   Stretch="UniformToFill"/>
+                        </Button>
+
+                        <Button Click="ENG_Click"
+                                ToolTip="{loc:Loc Lang_English}"
+                                Padding="2">
+                            <Image Source="/Icons/english.png"
+                                   Width="22"
+                                   Height="22"
+                                   Stretch="UniformToFill"/>
+                        </Button>
                     </StackPanel>
+                    </Grid>
 
                     <DataGrid x:Name="VisitorsGrid"
                               Grid.Row="1"
@@ -233,13 +279,44 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
-                        <Button Content="{loc:Loc Btn_AuthorVisitors}"
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Button Content="{loc:Loc Btn_AuthorVisitors}"
                                 Width="170"
                                 Height="25"
                                 Click="OpenAuthorVisitors_Click"
                                 ToolTip="{loc:Loc Tooltip_AuthorVisitors}"/>
+                        </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <Button Click="SRB_Click"
+                                ToolTip="{loc:Loc Lang_Serbian}"
+                                Padding="2"
+                                Margin="0,0,6,0">
+                            <Image Source="/Icons/srpski.jpg"
+                                   Width="22"
+                                   Height="16"
+                                   Stretch="UniformToFill"/>
+                        </Button>
+
+                        <Button Click="ENG_Click"
+                                ToolTip="{loc:Loc Lang_English}"
+                                Padding="2">
+                            <Image Source="/Icons/english.png"
+                                   Width="22"
+                                   Height="16"
+                                   Stretch="UniformToFill"/>
+                        </Button>
                     </StackPanel>
+                    </Grid>
 
                     <DataGrid x:Name="AuthorsGrid"
                               Grid.Row="1"
@@ -275,13 +352,44 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
-                        <Button Content="{loc:Loc Btn_VisitorBookCompare}"
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Button Content="{loc:Loc Btn_VisitorBookCompare}"
                                 Width="170"
                                 Height="25"
                                 Click="OpenVisitorBookCompare_Click"
                                 ToolTip="{loc:Loc Tooltip_VisitorBookCompare}"/>
+                        </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <Button Click="SRB_Click"
+                                ToolTip="{loc:Loc Lang_Serbian}"
+                                Padding="2"
+                                Margin="0,0,6,0">
+                            <Image Source="/Icons/srpski.jpg"
+                                   Width="22"
+                                   Height="16"
+                                   Stretch="UniformToFill"/>
+                        </Button>
+
+                        <Button Click="ENG_Click"
+                                ToolTip="{loc:Loc Lang_English}"
+                                Padding="2">
+                            <Image Source="/Icons/english.png"
+                                   Width="22"
+                                   Height="16"
+                                   Stretch="UniformToFill"/>
+                        </Button>
                     </StackPanel>
+                    </Grid>
 
                     <DataGrid x:Name="BooksGrid"
                               Grid.Row="1"
