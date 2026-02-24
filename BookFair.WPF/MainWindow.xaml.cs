@@ -684,5 +684,19 @@ namespace BookFair.WPF
             var w = new AboutWindow { Owner = this };
             w.ShowDialog();
         }
+
+        public static readonly RoutedUICommand ToggleLangCmd =
+        new RoutedUICommand("Toggle language", "ToggleLangCmd", typeof(MainWindow));
+
+        private void ToggleLangCmd_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            // koristi tvoje postojeće metode
+            var name = Localization.TranslationSource.Instance.CurrentCulture?.Name ?? "";
+
+            if (name.StartsWith("en"))
+                SRB_Click(null, null);
+            else
+                ENG_Click(null, null);
+        }
     }
 }
