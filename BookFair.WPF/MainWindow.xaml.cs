@@ -355,7 +355,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditVisitorWindow(AppData.VisitorController, AppData.BookController, AppData.VisitorBookDAO, SelectedVisitor)
+                var win = new EditVisitorWindow(AppData.VisitorController, AppData.BookController, SelectedVisitor)
                 { Owner = this };
                 win.ShowDialog();
                 Update();
@@ -690,7 +690,6 @@ namespace BookFair.WPF
 
         private void ToggleLangCmd_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // koristi tvoje postojeće metode
             var name = Localization.TranslationSource.Instance.CurrentCulture?.Name ?? "";
 
             if (name.StartsWith("en"))

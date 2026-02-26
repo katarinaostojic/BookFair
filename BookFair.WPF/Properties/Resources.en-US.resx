@@ -890,4 +890,13 @@
   <data name="Err_DeleteBook_HasPurchases" xml:space="preserve">
     <value>The book cannot be deleted because there are recorded purchases for this book.</value>
   </data>
+	<data name="Val_Purchase_Rating_Required" xml:space="preserve">
+  <value>Rating is required.</value>
+</data>
+	<data name="Val_Purchase_Rating_Int" xml:space="preserve">
+  <value>Rating must be an integer between 1 and 5.</value>
+</data>
+	<data name="Val_Purchase_Date_Required" xml:space="preserve">
+  <value>Purchase date is required.</value>
+</data>
 </root>

@@ -100,7 +100,6 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            // Specifikacija kaže: Najmanje 5 godina iskustva
             if (SelectedAuthor.YearsOfExperience < 5)
             {
                 MessageBox.Show(
@@ -115,16 +114,14 @@ namespace BookFair.WPF.Views
                 return;
             }
 
-            // Ako ispunjava uslov, postavljamo ga za šefa
+            // Uslov ispunjen
             _publisher.HeadOfPublisher = SelectedAuthor;
             _publisher.AuthorId = SelectedAuthor.Id;
 
-            // Snimamo promene preko kontrolera (pretpostavka da kontroler ima Update metodu)
             _bookController.UpdatePublisher(_publisher);
 
             MessageBox.Show(string.Format(C, T("Msg_SetHead_Success"), SelectedAuthor.FirstName, SelectedAuthor.LastName));
 
-            // Opciono: Možeš zatvoriti prozor da bi se osvežio prikaz u glavnom prozoru izdavača
             this.Close();
         }
         private void Reset_Click(object sender, RoutedEventArgs e)

@@ -1,5 +1,4 @@
 ﻿using BookFair.Core.Controllers;
-using BookFair.Core.DAO;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 using BookFair.WPF.Localization;
@@ -51,7 +50,6 @@ namespace BookFair.WPF.Views
 
         private readonly VisitorController _visitorController;
         private readonly BookController _bookController;
-        private readonly VisitorBookDAO _visitorBookDAO;
         private readonly int _visitorId;
         private readonly int _addressId;
 
@@ -65,7 +63,6 @@ namespace BookFair.WPF.Views
         public EditVisitorWindow(
             VisitorController visitorController,
             BookController bookController,
-            VisitorBookDAO visitorBookDAO,
             Visitor selectedVisitor)
         {
             InitializeComponent();
@@ -73,7 +70,6 @@ namespace BookFair.WPF.Views
 
             _visitorController = visitorController;
             _bookController = bookController;
-            _visitorBookDAO = visitorBookDAO;
 
             _visitorId = selectedVisitor.Id;
             _addressId = selectedVisitor.AddressId;
@@ -188,8 +184,13 @@ namespace BookFair.WPF.Views
         private void AddWishButton_Click(object sender, RoutedEventArgs e)
         {
             var purchasedIds = _visitorController.GetPurchasesForVisitor(_visitorId)
-                                                 .Select(p => p.BookId).ToList();
-            var wishlistIds = _visitorBookDAO.GetBookIdsByVisitorId(_visitorId);
+                                                 .Select(p => p.BookId)
+                                                 .ToList();
+
+            var wishlistIds = _visitorController.GetWishlistBooks(_visitorId)
+                                                .Select(b => b.Id)
+                                                .ToList();
+
             var allBooks = _bookController.GetAllBooks();
 
             var filteredBooks = allBooks

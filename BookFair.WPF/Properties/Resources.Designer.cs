@@ -2001,6 +2001,33 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Datum kupovine je obavezan..
+        /// </summary>
+        public static string Val_Purchase_Date_Required {
+            get {
+                return ResourceManager.GetString("Val_Purchase_Date_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena mora biti ceo broj od 1 do 5..
+        /// </summary>
+        public static string Val_Purchase_Rating_Int {
+            get {
+                return ResourceManager.GetString("Val_Purchase_Rating_Int", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena je obavezna..
+        /// </summary>
+        public static string Val_Purchase_Rating_Required {
+            get {
+                return ResourceManager.GetString("Val_Purchase_Rating_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Datum rođenja ne sme biti u budućnosti!.
         /// </summary>
         public static string Validation_DateOfBirth_Future {
