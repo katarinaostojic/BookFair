@@ -1017,6 +1017,42 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu..
+        /// </summary>
+        public static string Err_DeleteBook_HasPurchases {
+            get {
+                return ResourceManager.GetString("Err_DeleteBook_HasPurchases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj lične karte već postoji..
+        /// </summary>
+        public static string Err_Unique_IdCard {
+            get {
+                return ResourceManager.GetString("Err_Unique_IdCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ISBN već postoji..
+        /// </summary>
+        public static string Err_Unique_ISBN {
+            get {
+                return ResourceManager.GetString("Err_Unique_ISBN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Članska karta već postoji..
+        /// </summary>
+        public static string Err_Unique_MembershipCard {
+            get {
+                return ResourceManager.GetString("Err_Unique_MembershipCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Engleski.
         /// </summary>
         public static string Lang_English {
@@ -1961,6 +1997,33 @@ namespace BookFair.WPF.Properties {
         public static string Val_Book_Title_Required {
             get {
                 return ResourceManager.GetString("Val_Book_Title_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum kupovine je obavezan..
+        /// </summary>
+        public static string Val_Purchase_Date_Required {
+            get {
+                return ResourceManager.GetString("Val_Purchase_Date_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena mora biti ceo broj od 1 do 5..
+        /// </summary>
+        public static string Val_Purchase_Rating_Int {
+            get {
+                return ResourceManager.GetString("Val_Purchase_Rating_Int", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena je obavezna..
+        /// </summary>
+        public static string Val_Purchase_Rating_Required {
+            get {
+                return ResourceManager.GetString("Val_Purchase_Rating_Required", resourceCulture);
             }
         }
         

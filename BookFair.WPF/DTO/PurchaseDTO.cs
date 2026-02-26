@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.DTO
 {
@@ -38,14 +39,14 @@ namespace BookFair.WPF.DTO
             {
                 if (columnName == nameof(Ocena))
                 {
-                    if (string.IsNullOrWhiteSpace(Ocena)) return "Ocena je obavezna.";
-                    if (!int.TryParse(Ocena, out var r)) return "Ocena mora biti ceo broj.";
-                    if (r < 1 || r > 5) return "Ocena mora biti u opsegu 1-5.";
+                    if (string.IsNullOrWhiteSpace(Ocena)) return TranslationSource.Instance["Val_Purchase_Rating_Required"];
+                    if (!int.TryParse(Ocena, out var r)) return TranslationSource.Instance["Val_Purchase_Rating_Int"];
+                    if (r < 1 || r > 5) return TranslationSource.Instance["Val_Purchase_Rating_Int"];
                 }
 
                 if (columnName == nameof(DatumKupovine))
                 {
-                    if (DatumKupovine == null) return "Datum kupovine je obavezan.";
+                    if (DatumKupovine == null) return TranslationSource.Instance["Val_Purchase_Date_Required"];
                 }
 
                 return null;

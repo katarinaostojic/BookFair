@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using BookFair.Core.Models;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.DTO
 {
@@ -34,12 +33,14 @@ namespace BookFair.WPF.DTO
             get => dateOfBirth;
             set { if (value != dateOfBirth) { dateOfBirth = value; OnPropertyChanged(); } }
         }
+
         private string email = string.Empty;
         public string Email
         {
             get => email;
             set { if (value != email) { email = value; OnPropertyChanged(); } }
         }
+
         private string phoneNumber = string.Empty;
         public string PhoneNumber
         {
@@ -54,15 +55,17 @@ namespace BookFair.WPF.DTO
             set { if (value != membershipCardNumber) { membershipCardNumber = value; OnPropertyChanged(); } }
         }
 
+        // UNIQUE hook (WPF side sets this)
+        public Func<int, string, bool>? MembershipCardExists { get; set; }
+
         private string currentYearOfMembership = "1";
         public string CurrentYearOfMembership
         {
             get => currentYearOfMembership;
             set { if (value != currentYearOfMembership) { currentYearOfMembership = value; OnPropertyChanged(); } }
         }
-        //public MembershipStatus VisitorStatus { get; set; } = MembershipStatus.R;
-        private MembershipStatus _visitorStatus;
 
+        private MembershipStatus _visitorStatus;
         public MembershipStatus VisitorStatus
         {
             get => _visitorStatus;
@@ -71,11 +74,10 @@ namespace BookFair.WPF.DTO
                 if (_visitorStatus != value)
                 {
                     _visitorStatus = value;
-                    OnPropertyChanged(nameof(VisitorStatus)); // Ključno da XAML Trigger odreaguje
+                    OnPropertyChanged(nameof(VisitorStatus));
                 }
             }
         }
-
 
         private string street;
         public string Street { get => street; set { street = value; OnPropertyChanged(); } }
@@ -89,13 +91,15 @@ namespace BookFair.WPF.DTO
         public string Country { get; set; }
 
         // Validacija
-
         private readonly Regex _stringRegex = new Regex(@"^[A-ZŠĐČĆŽ][a-zšđčćž]*( [A-ZŠĐČĆŽ][a-zšđčćž]*)*$");
         private readonly Regex _emailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
         private readonly Regex _phoneRegex = new Regex(@"^0\d{2}/\d{3}-\d{3,4}$");
-        private readonly Regex _cardNumberRegex = new Regex(@"^[A-Z]{2}-[0-9]+-[0-9]+$"); // Samo brojevi za člansku kartu
+        private readonly Regex _cardNumberRegex = new Regex(@"^[A-Z]{2}-[0-9]+-[0-9]+$");
+
         public string Error => null;
-        private string T(string key) => Localization.TranslationSource.Instance[key];
+
+        private string T(string key) => TranslationSource.Instance[key];
+
         public string this[string columnName]
         {
             get
@@ -129,6 +133,10 @@ namespace BookFair.WPF.DTO
                 {
                     if (string.IsNullOrWhiteSpace(MembershipCardNumber)) return T("Validation_Required_MembershipCard");
                     if (!_cardNumberRegex.IsMatch(MembershipCardNumber)) return T("Validation_MembershipCard_Format");
+
+                    // UNIQUE
+                    if (MembershipCardExists != null && MembershipCardExists(Id, MembershipCardNumber))
+                        return T("Err_Unique_MembershipCard");
                 }
                 else if (columnName == nameof(CurrentYearOfMembership))
                 {
@@ -169,9 +177,19 @@ namespace BookFair.WPF.DTO
 
         public bool IsValid => _validatedProperties.All(p => this[p] == null);
 
-        public VisitorDTO() { }
+        private void RefreshValidation()
+        {
+            foreach (var prop in _validatedProperties)
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
+        }
 
-        public VisitorDTO(Visitor v)
+        public VisitorDTO()
+        {
+            TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
+        }
+
+        public VisitorDTO(Visitor v) : this()
         {
             Id = v.Id;
             FirstName = v.FirstName;
@@ -179,7 +197,7 @@ namespace BookFair.WPF.DTO
             DateOfBirth = v.DateOfBirth.ToDateTime(TimeOnly.MinValue);
             Email = v.Email;
             PhoneNumber = v.PhoneNumber;
-            MembershipCardNumber = v.MembershipNumberCard; // Konverzija
+            MembershipCardNumber = v.MembershipNumberCard;
             CurrentYearOfMembership = v.CurrentYearOfMembership.ToString();
             VisitorStatus = v.VisitorStatus;
 
@@ -194,7 +212,7 @@ namespace BookFair.WPF.DTO
 
         public Visitor ToVisitor(int addressId)
         {
-                return new Visitor(
+            return new Visitor(
                 Id,
                 FirstName,
                 LastName,
@@ -205,7 +223,7 @@ namespace BookFair.WPF.DTO
                 MembershipCardNumber,
                 int.Parse(CurrentYearOfMembership),
                 VisitorStatus,
-                0 // Bonus bodovi inicijalno 0
+                0
             );
         }
 
@@ -223,4 +241,3 @@ namespace BookFair.WPF.DTO
         }
     }
 }
-

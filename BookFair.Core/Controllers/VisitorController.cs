@@ -34,8 +34,23 @@ namespace BookFair.Core.Controllers
 
         public List<Visitor> GetAllVisitors() => _visitorDAO.getAllVisitors();
 
+        private void EnsureUniqueMembershipCard(Visitor visitor)
+        {
+            string ck = (visitor.MembershipNumberCard ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(ck)) return;
+
+            bool exists = _visitorDAO.getAllVisitors().Any(v =>
+                v.Id != visitor.Id &&
+                string.Equals((v.MembershipNumberCard ?? "").Trim(), ck, StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+                throw new InvalidOperationException("Err_Unique_MembershipCard");
+        }
+
         public void AddVisitor(Visitor visitor, Address address)
         {
+            EnsureUniqueMembershipCard(visitor);
+
             var savedAddress = _addressDAO.AddAddress(address);
             visitor.AddressId = savedAddress.Id;
 
@@ -45,6 +60,8 @@ namespace BookFair.Core.Controllers
 
         public void UpdateVisitor(Visitor visitor, Address address)
         {
+            EnsureUniqueMembershipCard(visitor);
+
             _addressDAO.UpdateAddress(address);
             _visitorDAO.EditVisitor(visitor);
 
@@ -66,6 +83,7 @@ namespace BookFair.Core.Controllers
             // 3) osveži prikaz
             _visitorDAO.NotifyObservers();
         }
+
         public List<Book> GetWishlistBooks(int visitorId)
         {
             var bookIds = _visitorBookDAO.GetBookIdsByVisitorId(visitorId);

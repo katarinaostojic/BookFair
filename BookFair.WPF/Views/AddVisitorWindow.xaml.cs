@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows;
 using BookFair.WPF.DTO;
 using BookFair.Core.Controllers;
@@ -12,14 +13,25 @@ namespace BookFair.WPF.Views
 
         private readonly VisitorController _visitorController;
         private string T(string key) => TranslationSource.Instance[key];
+        private string L(string msgOrKey)
+        {
+            var t = T(msgOrKey);
+            return t == $"!{msgOrKey}!" ? msgOrKey : t;
+        }
 
         public AddVisitorWindow(VisitorController visitorController)
         {
             InitializeComponent();
-            DataContext = this;
+
+            _visitorController = visitorController;
 
             Visitor = new VisitorDTO();
-            _visitorController = visitorController;
+            Visitor.MembershipCardExists = (id, ck) =>
+                _visitorController.GetAllVisitors().Any(v =>
+                    v.Id != id &&
+                    string.Equals((v.MembershipNumberCard ?? "").Trim(), (ck ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
+
+            DataContext = this;
         }
 
         private void Confirm_Click(object sender, RoutedEventArgs e)
@@ -39,7 +51,7 @@ namespace BookFair.WPF.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
+                MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
             }
         }
 

@@ -69,13 +69,15 @@
                 <DataGridTemplateColumn Header="{loc:Loc Col_Visitor_Status}" Width="*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock x:Name="StatusText" Text="Redovan" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="StatusText"
+                   Text="{loc:Loc Visitor_Status_Regular}"
+                   VerticalAlignment="Center"/>
                             <DataTemplate.Triggers>
                                 <DataTrigger Binding="{Binding VisitorStatus}" Value="V">
-                                    <Setter TargetName="StatusText" Property="Text" Value="VIP"/>
+                                    <Setter TargetName="StatusText" Property="Text" Value="{loc:Loc Visitor_Status_VIP}"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding VisitorStatus}" Value="R">
-                                    <Setter TargetName="StatusText" Property="Text" Value="Redovan"/>
+                                    <Setter TargetName="StatusText" Property="Text" Value="{loc:Loc Visitor_Status_Regular}"/>
                                 </DataTrigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>
@@ -100,13 +102,15 @@
                 <DataGridTemplateColumn Header="{loc:Loc Col_Visitor_Status}" Width="*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock x:Name="StatusText2" Text="Redovan" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="StatusText2"
+                               Text="{loc:Loc Visitor_Status_Regular}"
+                               VerticalAlignment="Center"/> 
                             <DataTemplate.Triggers>
                                 <DataTrigger Binding="{Binding VisitorStatus}" Value="V">
-                                    <Setter TargetName="StatusText2" Property="Text" Value="VIP"/>
+                                    <Setter TargetName="StatusText2" Property="Text" Value="{loc:Loc Visitor_Status_VIP}"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding VisitorStatus}" Value="R">
-                                    <Setter TargetName="StatusText2" Property="Text" Value="Redovan"/>
+                                    <Setter TargetName="StatusText2" Property="Text" Value="{loc:Loc Visitor_Status_Regular}"/>
                                 </DataTrigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>

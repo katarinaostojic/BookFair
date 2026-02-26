@@ -18,6 +18,9 @@ namespace BookFair.WPF.DTO
             set { if (value != isbn) { isbn = value; OnPropertyChanged(); } }
         }
 
+        // UNIQUE hook (WPF side sets this)
+        public Func<int, string, bool>? IsbnExists { get; set; }
+
         private string title;
         public string Title
         {
@@ -74,6 +77,10 @@ namespace BookFair.WPF.DTO
                 {
                     if (string.IsNullOrWhiteSpace(ISBN)) return T("Val_Book_ISBN_Required");
                     if (!_isbnRegex.IsMatch(ISBN)) return T("Val_Book_ISBN_Format");
+
+                    // UNIQUE
+                    if (IsbnExists != null && IsbnExists(Id, ISBN))
+                        return T("Err_Unique_ISBN");
                 }
                 else if (columnName == nameof(Title))
                 {
@@ -153,7 +160,6 @@ namespace BookFair.WPF.DTO
             TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
         }
 
-        // za edit
         public BookDTO(Book b)
         {
             TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();

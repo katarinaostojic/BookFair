@@ -283,7 +283,7 @@
                               SelectedItem="{Binding SelectedPurchaseRow, Mode=TwoWay}"
                               AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="140"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_ISBN}" Binding="{Binding ISBN}" Width="140"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Book_Title}" Binding="{Binding Naziv}" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Purchase_Date}" Binding="{Binding Datum}" Width="140"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Purchase_Rating}" Binding="{Binding Ocena}" Width="80"/>
@@ -344,7 +344,7 @@
                               SelectedItem="{Binding SelectedWishlistRow, Mode=TwoWay}"
                               AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="140"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_ISBN}" Binding="{Binding ISBN}" Width="140"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Book_Title}" Binding="{Binding Naziv}" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Wishlist_Author}" Binding="{Binding Autor}" Width="180"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Wishlist_Publisher}" Binding="{Binding Izdavac}" Width="160"/>
@@ -368,7 +368,7 @@
                                                             Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
                                                             Width="60"/>
                                     <DataGridTextColumn Header="{loc:Loc Col_Book_Title}" Binding="{Binding Book.Title}" Width="*"/>
-                                    <DataGridTextColumn Header="ISBN" Binding="{Binding Book.ISBN}" Width="120"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Book_ISBN}" Binding="{Binding Book.ISBN}" Width="120"/>
                                 </DataGrid.Columns>
                             </DataGrid>
 

@@ -1,5 +1,4 @@
 ﻿using BookFair.Core.Controllers;
-using BookFair.Core.DAO;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 using BookFair.WPF.Localization;
@@ -51,16 +50,19 @@ namespace BookFair.WPF.Views
 
         private readonly VisitorController _visitorController;
         private readonly BookController _bookController;
-        private readonly VisitorBookDAO _visitorBookDAO;
         private readonly int _visitorId;
         private readonly int _addressId;
 
         private string T(string key) => TranslationSource.Instance[key];
+        private string L(string msgOrKey)
+        {
+            var t = T(msgOrKey);
+            return t == $"!{msgOrKey}!" ? msgOrKey : t;
+        }
 
         public EditVisitorWindow(
             VisitorController visitorController,
             BookController bookController,
-            VisitorBookDAO visitorBookDAO,
             Visitor selectedVisitor)
         {
             InitializeComponent();
@@ -68,12 +70,15 @@ namespace BookFair.WPF.Views
 
             _visitorController = visitorController;
             _bookController = bookController;
-            _visitorBookDAO = visitorBookDAO;
 
             _visitorId = selectedVisitor.Id;
             _addressId = selectedVisitor.AddressId;
 
             Visitor = new VisitorDTO(selectedVisitor);
+            Visitor.MembershipCardExists = (id, ck) =>
+                _visitorController.GetAllVisitors().Any(v =>
+                    v.Id != id &&
+                    string.Equals((v.MembershipNumberCard ?? "").Trim(), (ck ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
 
             ReloadWishlist();
             ReloadPurchases();
@@ -171,7 +176,7 @@ namespace BookFair.WPF.Views
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
+                    MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
                 }
             }
         }
@@ -179,8 +184,13 @@ namespace BookFair.WPF.Views
         private void AddWishButton_Click(object sender, RoutedEventArgs e)
         {
             var purchasedIds = _visitorController.GetPurchasesForVisitor(_visitorId)
-                                                 .Select(p => p.BookId).ToList();
-            var wishlistIds = _visitorBookDAO.GetBookIdsByVisitorId(_visitorId);
+                                                 .Select(p => p.BookId)
+                                                 .ToList();
+
+            var wishlistIds = _visitorController.GetWishlistBooks(_visitorId)
+                                                .Select(b => b.Id)
+                                                .ToList();
+
             var allBooks = _bookController.GetAllBooks();
 
             var filteredBooks = allBooks
@@ -240,7 +250,7 @@ namespace BookFair.WPF.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
+                MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
             }
         }
 

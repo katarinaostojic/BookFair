@@ -878,4 +878,25 @@
 • Student 1: Nenad Veselinović RA155/2023
 • Student 2: Katarina Ostojić RA212/2023</value>
   </data>
+  <data name="Err_Unique_MembershipCard" xml:space="preserve">
+    <value>Članska karta već postoji.</value>
+  </data>
+  <data name="Err_Unique_IdCard" xml:space="preserve">
+    <value>Broj lične karte već postoji.</value>
+  </data>
+  <data name="Err_Unique_ISBN" xml:space="preserve">
+    <value>ISBN već postoji.</value>
+  </data>
+  <data name="Err_DeleteBook_HasPurchases" xml:space="preserve">
+    <value>Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu.</value>
+  </data>
+	<data name="Val_Purchase_Rating_Required" xml:space="preserve">
+  <value>Ocena je obavezna.</value>
+</data>
+	<data name="Val_Purchase_Rating_Int" xml:space="preserve">
+  <value>Ocena mora biti ceo broj od 1 do 5.</value>
+</data>
+	<data name="Val_Purchase_Date_Required" xml:space="preserve">
+  <value>Datum kupovine je obavezan.</value>
+</data>
 </root>

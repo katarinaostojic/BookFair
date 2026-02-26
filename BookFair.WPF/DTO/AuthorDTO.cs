@@ -53,7 +53,9 @@ namespace BookFair.WPF.DTO
             set { if (value != idCardNumber) { idCardNumber = value; OnPropertyChanged(); } }
         }
 
-        // BITNO: string da ne bi pucao WPF konverter kad je prazno
+        // UNIQUE hook (WPF side sets this)
+        public Func<int, string, bool>? IdCardExists { get; set; }
+
         private string yearsOfExperience;
         public string YearsOfExperience
         {
@@ -61,7 +63,6 @@ namespace BookFair.WPF.DTO
             set { if (value != yearsOfExperience) { yearsOfExperience = value; OnPropertyChanged(); } }
         }
 
-        // Adresa
         private string street;
         public string Street
         {
@@ -90,7 +91,6 @@ namespace BookFair.WPF.DTO
             set { if (value != country) { country = value; OnPropertyChanged(); } }
         }
 
-        // validacija
         private readonly Regex _stringRegex = new Regex(@"^[A-ZŠĐČĆŽ][a-zA-ZŠĐČĆŽšđčćž]*$");
         private readonly Regex _phoneRegex = new Regex(@"^0[0-9]{2}/[0-9]{3}-[0-9]{3,4}$");
         private readonly Regex _emailRegex = new Regex(@"^[a-zA-Z0-9\._-]+@[a-zA-Z0-9\.-]+\.[a-zA-Z]{2,}$");
@@ -117,11 +117,8 @@ namespace BookFair.WPF.DTO
                 }
                 else if (columnName == nameof(DateOfBirth))
                 {
-                    if (DateOfBirth == null)
-                        return T("Val_Author_Dob_Required");
-
-                    if (DateOfBirth.Value.Date > DateTime.Today)
-                        return T("Val_Author_Dob_Future");
+                    if (DateOfBirth == null) return T("Val_Author_Dob_Required");
+                    if (DateOfBirth.Value.Date > DateTime.Today) return T("Val_Author_Dob_Future");
                 }
                 else if (columnName == nameof(Email))
                 {
@@ -137,24 +134,21 @@ namespace BookFair.WPF.DTO
                 {
                     if (string.IsNullOrWhiteSpace(IdCardNumber)) return T("Val_Author_IdCard_Required");
                     if (!_idCardRegex.IsMatch(IdCardNumber)) return T("Val_Author_IdCard_Length");
+
+                    // UNIQUE
+                    if (IdCardExists != null && IdCardExists(Id, IdCardNumber))
+                        return T("Err_Unique_IdCard");
                 }
                 else if (columnName == nameof(YearsOfExperience))
                 {
-                    if (string.IsNullOrWhiteSpace(YearsOfExperience))
-                        return T("Val_Author_Exp_Required");
+                    if (string.IsNullOrWhiteSpace(YearsOfExperience)) return T("Val_Author_Exp_Required");
+                    if (!int.TryParse(YearsOfExperience, out int g)) return T("Val_Author_Exp_Number");
+                    if (g < 0) return T("Val_Author_Exp_Positive");
 
-                    if (!int.TryParse(YearsOfExperience, out int g))
-                        return T("Val_Author_Exp_Number");
-
-                    if (g < 0)
-                        return T("Val_Author_Exp_Positive");
-
-                    // iskustvo <= godine zivota validacija
                     if (DateOfBirth != null)
                     {
                         int age = GetAgeInYears(DateOfBirth.Value);
-                        if (g > age)
-                            return T("Val_Author_Exp_TooHigh");
+                        if (g > age) return T("Val_Author_Exp_TooHigh");
                     }
                 }
                 else if (columnName == nameof(Street))
@@ -179,14 +173,12 @@ namespace BookFair.WPF.DTO
             }
         }
 
-        // pomocna funkcija za validaciju iskustvo <= godine zivota validacija
         private int GetAgeInYears(DateTime dob)
         {
             int age = DateTime.Today.Year - dob.Year;
             if (dob.Date > DateTime.Today.AddYears(-age)) age--;
             return age;
         }
-
 
         private readonly string[] _validatedProperties =
         {
@@ -213,10 +205,7 @@ namespace BookFair.WPF.DTO
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
         }
 
-        public Address ToAddress()
-        {
-            return new Address(Street, Number, City, Country);
-        }
+        public Address ToAddress() => new Address(Street, Number, City, Country);
 
         public Author ToAuthor(int addressId)
         {
@@ -229,16 +218,6 @@ namespace BookFair.WPF.DTO
         {
             TranslationSource.Instance.PropertyChanged += (_, __) => RefreshValidation();
         }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
-        }
-
-
-        //za edit konstruktor
 
         public AuthorDTO(Author author)
         {
@@ -263,6 +242,13 @@ namespace BookFair.WPF.DTO
                 City = author.Address.City;
                 Country = author.Address.Country;
             }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
         }
     }
 }
