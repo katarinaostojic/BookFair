@@ -1017,6 +1017,42 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu..
+        /// </summary>
+        public static string Err_DeleteBook_HasPurchases {
+            get {
+                return ResourceManager.GetString("Err_DeleteBook_HasPurchases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj lične karte već postoji..
+        /// </summary>
+        public static string Err_Unique_IdCard {
+            get {
+                return ResourceManager.GetString("Err_Unique_IdCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ISBN već postoji..
+        /// </summary>
+        public static string Err_Unique_ISBN {
+            get {
+                return ResourceManager.GetString("Err_Unique_ISBN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Članska karta već postoji..
+        /// </summary>
+        public static string Err_Unique_MembershipCard {
+            get {
+                return ResourceManager.GetString("Err_Unique_MembershipCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Engleski.
         /// </summary>
         public static string Lang_English {

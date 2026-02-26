@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -8,6 +9,7 @@ using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
 using BookFair.Core.Observer;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.Views
 {
@@ -21,13 +23,16 @@ namespace BookFair.WPF.Views
         private readonly BookController _bookController;
         private readonly int _bookId;
 
-        // kontrola potvrde i poruka za kad nema selectovanih autora
+        private string T(string key) => TranslationSource.Instance[key];
+        private string L(string msgOrKey)
+        {
+            var t = T(msgOrKey);
+            return t == $"!{msgOrKey}!" ? msgOrKey : t;
+        }
+
         public bool HasSelectedAuthor => AuthorsSelect != null && AuthorsSelect.Any(x => x.IsSelected);
-
         public bool CanConfirm => Book != null && Book.IsValid && HasSelectedAuthor;
-
-        public Visibility AuthorSelectionErrorVisibility =>
-            HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility AuthorSelectionErrorVisibility => HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
 
         public EditBookWindow(BookController bookController, Book selectedBook)
         {
@@ -37,10 +42,14 @@ namespace BookFair.WPF.Views
             _bookController = bookController;
             _bookId = selectedBook.Id;
 
-            _bookController.Subscribe(this); // Prijavi se
+            _bookController.Subscribe(this);
             this.Closed += (s, e) => _bookController.Unsubscribe(this);
 
             Book = new BookDTO(selectedBook);
+            Book.IsbnExists = (id, isbn) =>
+                _bookController.GetAllBooks().Any(b =>
+                    b.Id != id &&
+                    string.Equals((b.ISBN ?? "").Trim(), (isbn ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
 
             Publishers = _bookController.GetAllPublishers();
 
@@ -54,12 +63,7 @@ namespace BookFair.WPF.Views
             );
 
             if (Book is INotifyPropertyChanged npcBook)
-            {
-                npcBook.PropertyChanged += (sender, e) =>
-                {
-                    RefreshConfirmState();
-                };
-            }
+                npcBook.PropertyChanged += (sender, e) => RefreshConfirmState();
 
             foreach (var item in AuthorsSelect)
             {
@@ -88,23 +92,27 @@ namespace BookFair.WPF.Views
             if (!Book.IsValid || !HasSelectedAuthor)
                 return;
 
-            var authorIds = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author.Id).ToList();
+            try
+            {
+                var authorIds = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author.Id).ToList();
 
-            var updated = Book.ToBook();
-            updated.Id = _bookId;
+                var updated = Book.ToBook();
+                updated.Id = _bookId;
 
-            _bookController.UpdateBookWithAuthors(updated, authorIds);
-
-            Close();
+                _bookController.UpdateBookWithAuthors(updated, authorIds);
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
+            }
         }
 
         public void Update()
         {
-            // Uzimamo SVEŽU verziju knjige iz kontrolera da vidimo nove autore
             var freshBook = _bookController.GetAllBooks().FirstOrDefault(b => b.Id == _bookId);
             if (freshBook != null)
             {
-                // Ponovo izvuci ID-eve autora (ovaj put su tu i novi)
                 _bookController.SyncAuthors(freshBook);
 
                 var existingIds = (freshBook.Authors ?? new List<Author>())
@@ -113,27 +121,19 @@ namespace BookFair.WPF.Views
 
                 var authors = _bookController.GetAllAuthors();
 
-                // Osveži kolekciju koju DataGrid prikazuje
                 AuthorsSelect = new ObservableCollection<AuthorSelectDTO>(
                     authors.Select(a => new AuthorSelectDTO(a, existingIds.Contains(a.Id)))
                 );
 
                 foreach (var item in AuthorsSelect)
-                {
                     item.PropertyChanged += AuthorsSelectItem_PropertyChanged;
-                }
 
-                // Javi WPF-u da se lista promenila da bi ponovo nacrtao tabelu
                 OnPropertyChanged(nameof(AuthorsSelect));
-
                 RefreshConfirmState();
             }
         }
 
-        private void OdustaniButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+        private void OdustaniButton_Click(object sender, RoutedEventArgs e) => Close();
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)

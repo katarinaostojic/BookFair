@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -6,6 +7,7 @@ using System.Windows;
 using BookFair.Core.Controllers;
 using BookFair.Core.Models;
 using BookFair.WPF.DTO;
+using BookFair.WPF.Localization;
 
 namespace BookFair.WPF.Views
 {
@@ -18,13 +20,16 @@ namespace BookFair.WPF.Views
 
         private readonly BookController _bookController;
 
-        // kontrola potvrde i poruka za kad nema selectovanih autora
+        private string T(string key) => TranslationSource.Instance[key];
+        private string L(string msgOrKey)
+        {
+            var t = T(msgOrKey);
+            return t == $"!{msgOrKey}!" ? msgOrKey : t;
+        }
+
         public bool HasSelectedAuthor => AuthorsSelect != null && AuthorsSelect.Any(x => x.IsSelected);
-
         public bool CanConfirm => Book != null && Book.IsValid && HasSelectedAuthor;
-
-        public Visibility AuthorSelectionErrorVisibility =>
-            HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility AuthorSelectionErrorVisibility => HasSelectedAuthor ? Visibility.Collapsed : Visibility.Visible;
 
         public AddBookWindow(BookController bookController)
         {
@@ -34,6 +39,10 @@ namespace BookFair.WPF.Views
             _bookController = bookController;
 
             Book = new BookDTO();
+            Book.IsbnExists = (id, isbn) =>
+                _bookController.GetAllBooks().Any(b =>
+                    b.Id != id &&
+                    string.Equals((b.ISBN ?? "").Trim(), (isbn ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
 
             Publishers = _bookController.GetAllPublishers();
 
@@ -43,12 +52,7 @@ namespace BookFair.WPF.Views
             );
 
             if (Book is INotifyPropertyChanged npcBook)
-            {
-                npcBook.PropertyChanged += (sender, e) =>
-                {
-                    RefreshConfirmState();
-                };
-            }
+                npcBook.PropertyChanged += (sender, e) => RefreshConfirmState();
 
             foreach (var item in AuthorsSelect)
             {
@@ -77,19 +81,21 @@ namespace BookFair.WPF.Views
             if (!Book.IsValid || !HasSelectedAuthor)
                 return;
 
-            var authorIds = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author.Id).ToList();
+            try
+            {
+                var authorIds = AuthorsSelect.Where(x => x.IsSelected).Select(x => x.Author.Id).ToList();
+                var book = Book.ToBook();
 
-            var book = Book.ToBook();
-
-            _bookController.AddBookWithAuthors(book, authorIds);
-
-            Close();
+                _bookController.AddBookWithAuthors(book, authorIds);
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
+            }
         }
 
-        private void OdustaniButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+        private void OdustaniButton_Click(object sender, RoutedEventArgs e) => Close();
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)

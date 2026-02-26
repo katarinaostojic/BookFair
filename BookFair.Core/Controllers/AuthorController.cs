@@ -27,6 +27,19 @@ namespace BookFair.Core.Controllers
         public void Subscribe(IObserver observer) => _authorDAO.Subscribe(observer);
         public void Unsubscribe(IObserver observer) => _authorDAO.Unsubscribe(observer);
 
+        private void EnsureUniqueIdCard(Author author)
+        {
+            string lk = (author.IdCardNumber ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(lk)) return;
+
+            bool exists = _authorDAO.GetAllAuthors().Any(a =>
+                a.Id != author.Id &&
+                string.Equals((a.IdCardNumber ?? "").Trim(), lk, StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+                throw new InvalidOperationException("Err_Unique_IdCard");
+        }
+
         public List<Author> GetAllAuthors()
         {
             var authors = _authorDAO.GetAllAuthors();
@@ -49,6 +62,8 @@ namespace BookFair.Core.Controllers
 
         public void AddAuthor(Author author, Address address)
         {
+            EnsureUniqueIdCard(author);
+
             var savedAddress = _addressDAO.AddAddress(address);
             author.AddressId = savedAddress.Id;
             _authorDAO.AddAuthor(author);
@@ -82,6 +97,8 @@ namespace BookFair.Core.Controllers
 
         public void UpdateAuthor(Author author, Address address)
         {
+            EnsureUniqueIdCard(author);
+
             // address.Id i author.AddressId moraju vec biti postavljeni
             _addressDAO.UpdateAddress(address);
             _authorDAO.UpdateAuthor(author);
@@ -91,7 +108,6 @@ namespace BookFair.Core.Controllers
                 .Where(ab => ab.AuthorId == author.Id)
                 .Select(ab => ab.BookId)
                 .ToHashSet();
-
 
             _authorBookDAO.RemoveByAuthorId(author.Id);
 

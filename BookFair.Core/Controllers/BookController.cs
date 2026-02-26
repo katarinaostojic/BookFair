@@ -34,6 +34,19 @@ namespace BookFair.Core.Controllers
         public List<Author> GetAllAuthors() => _authorDAO.GetAllAuthors();
         public List<Publisher> GetAllPublishers() => _publisherDAO.GetAllPublishers();
 
+        private void EnsureUniqueISBN(Book book)
+        {
+            string isbn = (book.ISBN ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(isbn)) return;
+
+            bool exists = _bookDAO.GetAllBooks().Any(b =>
+                b.Id != book.Id &&
+                string.Equals((b.ISBN ?? "").Trim(), isbn, StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+                throw new InvalidOperationException("Err_Unique_ISBN");
+        }
+
         // izdavac_knjige - knjige izdavaca
         public List<Book> GetBooksByPublisher(int publisherId)
         {
@@ -58,6 +71,8 @@ namespace BookFair.Core.Controllers
 
         public Book AddBookWithAuthors(Book book, List<int> authorIds)
         {
+            EnsureUniqueISBN(book);
+
             if (authorIds == null || authorIds.Count == 0)
                 throw new InvalidOperationException("Morate izabrati bar jednog autora.");
 
@@ -71,9 +86,10 @@ namespace BookFair.Core.Controllers
             return saved;
         }
 
-
         public void UpdateBookWithAuthors(Book book, List<int> authorIds)
         {
+            EnsureUniqueISBN(book);
+
             if (authorIds == null || authorIds.Count == 0)
                 throw new InvalidOperationException("Morate izabrati bar jednog autora.");
 
@@ -104,6 +120,7 @@ namespace BookFair.Core.Controllers
         {
             _bookDAO.RefreshAllAuthors();
         }
+
         public void Notify()
         {
             _bookDAO.NotifyObservers();
@@ -113,14 +130,12 @@ namespace BookFair.Core.Controllers
         {
             // 1) Kupovine = istorija -> NE sme da se briše knjiga
             if (_purchaseDAO.ExistsByBookId(bookId))
-                throw new InvalidOperationException(
-                    "Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu.");
+                throw new InvalidOperationException("Err_DeleteBook_HasPurchases");
 
             // 2) Wishlist veza može kaskadno da se očisti (nije istorija)
             if (_visitorBookDAO.ExistsByBookId(bookId))
             {
                 _visitorBookDAO.RemoveByBookId(bookId);
-
             }
 
             // 3) Autor–knjiga relacija: kaskadno brisanje veze
@@ -129,6 +144,5 @@ namespace BookFair.Core.Controllers
             // brisanje
             _bookDAO.RemoveBook(bookId);
         }
-
     }
 }

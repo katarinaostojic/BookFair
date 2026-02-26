@@ -878,4 +878,16 @@
 • Student 1: Nenad Veselinović RA155/2023
 • Student 2: Katarina Ostojić RA212/2023</value>
   </data>
+  <data name="Err_Unique_MembershipCard" xml:space="preserve">
+    <value>Membership card number already exists.</value>
+  </data>
+  <data name="Err_Unique_IdCard" xml:space="preserve">
+    <value>ID card number already exists.</value>
+  </data>
+  <data name="Err_Unique_ISBN" xml:space="preserve">
+    <value>ISBN already exists.</value>
+  </data>
+  <data name="Err_DeleteBook_HasPurchases" xml:space="preserve">
+    <value>The book cannot be deleted because there are recorded purchases for this book.</value>
+  </data>
 </root>

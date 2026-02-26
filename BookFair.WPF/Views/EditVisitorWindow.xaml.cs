@@ -56,6 +56,11 @@ namespace BookFair.WPF.Views
         private readonly int _addressId;
 
         private string T(string key) => TranslationSource.Instance[key];
+        private string L(string msgOrKey)
+        {
+            var t = T(msgOrKey);
+            return t == $"!{msgOrKey}!" ? msgOrKey : t;
+        }
 
         public EditVisitorWindow(
             VisitorController visitorController,
@@ -74,6 +79,10 @@ namespace BookFair.WPF.Views
             _addressId = selectedVisitor.AddressId;
 
             Visitor = new VisitorDTO(selectedVisitor);
+            Visitor.MembershipCardExists = (id, ck) =>
+                _visitorController.GetAllVisitors().Any(v =>
+                    v.Id != id &&
+                    string.Equals((v.MembershipNumberCard ?? "").Trim(), (ck ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
 
             ReloadWishlist();
             ReloadPurchases();
@@ -171,7 +180,7 @@ namespace BookFair.WPF.Views
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
+                    MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
                 }
             }
         }
@@ -240,7 +249,7 @@ namespace BookFair.WPF.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show(string.Format(T("Msg_Error_Format"), ex.Message));
+                MessageBox.Show(string.Format(T("Msg_Error_Format"), L(ex.Message)));
             }
         }
 
