@@ -3,6 +3,8 @@ using BookFair.Core.Models;
 using BookFair.Core.Observer;
 using System.Collections.ObjectModel;
 using System.Windows;
+using BookFair.WPF.Localization;
+using System.Globalization;
 
 namespace BookFair.WPF.Views
 {
@@ -12,6 +14,8 @@ namespace BookFair.WPF.Views
 
         public ObservableCollection<Publisher> Publishers { get; set; } = new();
         public Publisher SelectedPublisher { get; set; }
+        private string T(string key) => TranslationSource.Instance[key];
+        private CultureInfo C => TranslationSource.Instance.CurrentCulture;
 
         public PublishersWindow(BookController bookController)
         {
@@ -36,7 +40,7 @@ namespace BookFair.WPF.Views
         {
             if (SelectedPublisher == null)
             {
-                MessageBox.Show(Properties.Resources.Msg_SelectPublisher);
+                MessageBox.Show(T("Msg_SelectPublisher"));
                 return;
             }
 
@@ -48,7 +52,7 @@ namespace BookFair.WPF.Views
         {
             if (SelectedPublisher == null)
             {
-                MessageBox.Show(Properties.Resources.Msg_SelectPublisher);
+                MessageBox.Show(T("Msg_SelectPublisher"));
                 return;
             }
 

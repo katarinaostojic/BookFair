@@ -283,7 +283,7 @@
                               SelectedItem="{Binding SelectedPurchaseRow, Mode=TwoWay}"
                               AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="140"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Book_ISBN}" Binding="{Binding ISBN}" Width="140"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Book_Title}" Binding="{Binding Naziv}" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Purchase_Date}" Binding="{Binding Datum}" Width="140"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Purchase_Rating}" Binding="{Binding Ocena}" Width="80"/>

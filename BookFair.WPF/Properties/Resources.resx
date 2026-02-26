@@ -890,4 +890,5 @@
   <data name="Err_DeleteBook_HasPurchases" xml:space="preserve">
     <value>Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu.</value>
   </data>
+	
 </root>

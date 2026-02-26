@@ -6,6 +6,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Data;
+using BookFair.WPF.Localization;
+using System.Globalization;
 
 namespace BookFair.WPF.Views
 {
@@ -19,6 +21,9 @@ namespace BookFair.WPF.Views
 
         private string _query = string.Empty;
 
+        private string T(string key) => TranslationSource.Instance[key];
+        private CultureInfo C => TranslationSource.Instance.CurrentCulture;
+
         public PublisherBooksWindow(BookController bookController, Publisher publisher)
         {
             InitializeComponent();
@@ -26,7 +31,7 @@ namespace BookFair.WPF.Views
             _bookController = bookController;
             _publisher = publisher;
 
-            PublisherInfoText.Text = string.Format(Properties.Resources.Publisher_InfoFormat, _publisher.PublisherName);
+            PublisherInfoText.Text = string.Format(C, T("Publisher_InfoFormat"), _publisher.PublisherName);
 
             foreach (var b in _bookController.GetBooksByPublisher(_publisher.Id))
                 Books.Add(b);

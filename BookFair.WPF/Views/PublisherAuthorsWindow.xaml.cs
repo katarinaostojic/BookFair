@@ -8,6 +8,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Data;
+using BookFair.WPF.Localization;
+using System.Globalization;
 
 namespace BookFair.WPF.Views
 {
@@ -22,6 +24,9 @@ namespace BookFair.WPF.Views
 
         private List<string> _queryParts = new();
 
+        private string T(string key) => TranslationSource.Instance[key];
+        private CultureInfo C => TranslationSource.Instance.CurrentCulture;
+
         public PublisherAuthorsWindow(BookController bookController, Publisher publisher)
         {
             InitializeComponent();
@@ -29,7 +34,7 @@ namespace BookFair.WPF.Views
             _bookController = bookController;
             _publisher = publisher;
 
-            PublisherInfoText.Text = string.Format(Properties.Resources.Publisher_InfoFormat, _publisher.PublisherName);
+            PublisherInfoText.Text = string.Format(C, T("Publisher_InfoFormat"), _publisher.PublisherName);
 
             foreach (var a in _bookController.GetAuthorsByPublisher(_publisher.Id))
                 Authors.Add(a);
@@ -91,7 +96,7 @@ namespace BookFair.WPF.Views
         {
             if (SelectedAuthor == null)
             {
-                MessageBox.Show(Properties.Resources.Msg_SelectAuthor);
+                MessageBox.Show(T("Msg_SelectAuthor"));
                 return;
             }
 
@@ -99,12 +104,12 @@ namespace BookFair.WPF.Views
             if (SelectedAuthor.YearsOfExperience < 5)
             {
                 MessageBox.Show(
-                    string.Format(Properties.Resources.Msg_SetHead_InvalidExperience,
+                    string.Format(C, T("Msg_SetHead_InvalidExperience"),
                         SelectedAuthor.FirstName,
                         SelectedAuthor.LastName,
                         5,
                         SelectedAuthor.YearsOfExperience),
-                    Properties.Resources.Msg_SetHead_ErrorTitle,
+                    T("Msg_SetHead_ErrorTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
                 return;
@@ -117,7 +122,7 @@ namespace BookFair.WPF.Views
             // Snimamo promene preko kontrolera (pretpostavka da kontroler ima Update metodu)
             _bookController.UpdatePublisher(_publisher);
 
-            MessageBox.Show(string.Format(Properties.Resources.Msg_SetHead_Success, SelectedAuthor.FirstName, SelectedAuthor.LastName));
+            MessageBox.Show(string.Format(C, T("Msg_SetHead_Success"), SelectedAuthor.FirstName, SelectedAuthor.LastName));
 
             // Opciono: Možeš zatvoriti prozor da bi se osvežio prikaz u glavnom prozoru izdavača
             this.Close();
