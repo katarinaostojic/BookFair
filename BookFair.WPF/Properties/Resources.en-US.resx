@@ -899,4 +899,24 @@
 	<data name="Val_Purchase_Date_Required" xml:space="preserve">
   <value>Purchase date is required.</value>
 </data>
+	<data name="Err_DeleteAuthor_HasBooks" xml:space="preserve">
+  <value>The author cannot be deleted because they are linked to books.</value>
+</data>
+	<data name="Err_DeleteAuthor_IsHead" xml:space="preserve">
+  <value>The author cannot be deleted because they are set as the publisher head.</value>
+</data>
+
+	<data name="Err_Book_MustHaveAuthor" xml:space="preserve">
+  <value>You must select at least one author.</value>
+</data>
+	<data name="Err_Book_NotFound" xml:space="preserve">
+  <value>Book not found.</value>
+</data>
+	<data name="Err_Publisher_NotFound" xml:space="preserve">
+  <value>Publisher not found.</value>
+</data>
+
+	<data name="Err_Rating_OutOfRange" xml:space="preserve">
+  <value>Rating must be in the range 1–5.</value>
+</data>
 </root>

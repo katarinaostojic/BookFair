@@ -27,19 +27,6 @@ namespace BookFair.Core.Controllers
         public void Subscribe(IObserver observer) => _authorDAO.Subscribe(observer);
         public void Unsubscribe(IObserver observer) => _authorDAO.Unsubscribe(observer);
 
-        private void EnsureUniqueIdCard(Author author)
-        {
-            string lk = (author.IdCardNumber ?? "").Trim();
-            if (string.IsNullOrWhiteSpace(lk)) return;
-
-            bool exists = _authorDAO.GetAllAuthors().Any(a =>
-                a.Id != author.Id &&
-                string.Equals((a.IdCardNumber ?? "").Trim(), lk, StringComparison.OrdinalIgnoreCase));
-
-            if (exists)
-                throw new InvalidOperationException("Err_Unique_IdCard");
-        }
-
         public List<Author> GetAllAuthors()
         {
             var authors = _authorDAO.GetAllAuthors();
@@ -136,13 +123,27 @@ namespace BookFair.Core.Controllers
         {
             bool hasBooks = _authorBookDAO.GetAll().Any(ab => ab.AuthorId == authorId);
             if (hasBooks)
-                throw new InvalidOperationException("Autor ne može biti obrisan jer je povezan sa knjigama.");
+                throw new InvalidOperationException("Err_DeleteAuthor_HasBooks");
 
             bool isHead = _publisherDAO.GetAllPublishers().Any(p => p.AuthorId == authorId);
             if (isHead)
-                throw new InvalidOperationException("Autor ne može biti obrisan jer je postavljen kao šef izdavača.");
+                throw new InvalidOperationException("Err_DeleteAuthor_IsHead");
 
             _authorDAO.RemoveAuthor(authorId);
+
+        }
+
+        private void EnsureUniqueIdCard(Author author)
+        {
+            string lk = (author.IdCardNumber ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(lk)) return;
+
+            bool exists = _authorDAO.GetAllAuthors().Any(a =>
+                a.Id != author.Id &&
+                string.Equals((a.IdCardNumber ?? "").Trim(), lk, StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+                throw new InvalidOperationException("Err_Unique_IdCard");
         }
     }
 }

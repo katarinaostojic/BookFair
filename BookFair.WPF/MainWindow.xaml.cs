@@ -419,7 +419,9 @@ namespace BookFair.WPF
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show(ex.Message);
+                        var msg = T(ex.Message);
+                        if (string.IsNullOrWhiteSpace(msg)) msg = ex.Message;
+                        MessageBox.Show(string.Format(T("Msg_Error_Format"), msg));
                     }
                     break;
 
@@ -447,7 +449,9 @@ namespace BookFair.WPF
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show(ex.Message);
+                        var msg = T(ex.Message);
+                        if (string.IsNullOrWhiteSpace(msg)) msg = ex.Message;
+                        MessageBox.Show(string.Format(T("Msg_Error_Format"), msg));
                     }
                     break;
             }

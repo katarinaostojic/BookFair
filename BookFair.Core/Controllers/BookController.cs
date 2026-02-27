@@ -74,7 +74,7 @@ namespace BookFair.Core.Controllers
             EnsureUniqueISBN(book);
 
             if (authorIds == null || authorIds.Count == 0)
-                throw new InvalidOperationException("Morate izabrati bar jednog autora.");
+                throw new InvalidOperationException("Err_Book_MustHaveAuthor");
 
             var saved = _bookDAO.AddBook(book);
 
@@ -91,7 +91,7 @@ namespace BookFair.Core.Controllers
             EnsureUniqueISBN(book);
 
             if (authorIds == null || authorIds.Count == 0)
-                throw new InvalidOperationException("Morate izabrati bar jednog autora.");
+                throw new InvalidOperationException("Err_Book_MustHaveAuthor");
 
             _authorBookDAO.RemoveByBookId(book.Id);
             foreach (var authorId in authorIds)
@@ -99,16 +99,15 @@ namespace BookFair.Core.Controllers
 
             var updated = _bookDAO.UpdateBook(book);
             if (updated == null)
-                throw new InvalidOperationException("Knjiga nije pronađena.");
+                throw new InvalidOperationException("Err_Book_NotFound");
         }
 
         public void UpdatePublisher(Publisher publisher)
         {
-            // Nađi izdavača u listi i zameni ga
             var updated = _publisherDAO.EditPublisher(publisher);
 
             if (updated == null)
-                throw new InvalidOperationException("Izdavač nije pronađen.");
+                throw new InvalidOperationException("Err_Publisher_NotFound");
         }
 
         public void SyncAuthors(Book book)
