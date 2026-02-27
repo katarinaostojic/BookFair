@@ -1,61 +1,35 @@
-1|Trg Majke Jevrosime|15|Novi Sad|Srbija
-2|Mornarska|50|Novi Sad|Srbija
-3|Trg 1.Maja|6|Novi Sad|Srbija
-4|Micurinova|12|Novi Sad|Srbija
-5|Nova|1|Novi Sad|Srbija
-6|Iva Andrica|1|Novi Sad|Srbija
-7|Mese Selimovica|2|Novi Sad|Srbija
-8|Danila Kisa|3|Novi Sad|Srbija
-9|Janka Cmelika|35a|Novi Sad|Srbija
-10|Heroja Pinkija|2|Novi Sad|Srbija
-11|Molijerova|2|Novi Sad|Srbija
-12|Kisacka|34|Novi Sad|Srbija
-13|Vardarska|23|Novi Sad|Srbija
-14|Kodera|3|Novi Sad|Srbija
-15|Gugla Nenada|20|Novi Sad|Srbija
-16|Janka Veselinovica|123|Novi Sad|Srbija
-17|Mike Antica|22|Sremska Mitrovica|Srbija
-18|Mornarska|50|Novi Sad|
-19|Molijerova|2b|Novi Sad|
-20|Branimira Cosica|3|Novi Sad|
-21|Kisacka|34|Novi Sad|Srbija
-1|Bulevar Oslobodjenja|89|Novi Sad|Srbija
-2|Narodnog fronta|12|Novi Sad|Srbija
-3|Cara Dusana|45|Novi Sad|Srbija
-4|Bulevar kralja Petra I|17|Novi Sad|Srbija
-5|Futoska|101|Novi Sad|Srbija
-6|Kralja Milana|3|Beograd|Srbija
-7|Kneza Mihaila|28|Beograd|Srbija
-8|Gospodar Jevremova|6|Beograd|Srbija
-9|Bulevar Nemanjica|70|Nis|Srbija
-10|Jovana Ducica|9|Nis|Srbija
-11|Oslobodjenja|55|Subotica|Srbija
-12|Korzo|1|Subotica|Srbija
-13|Vojvode Stepe|22|Kragujevac|Srbija
-14|Kralja Aleksandra|14|Kragujevac|Srbija
-15|Dunavska|8|Novi Sad|Srbija
-16|Zmaj Jovina|19|Novi Sad|Srbija
-17|Svetozara Miletica|33|Novi Sad|Srbija
-18|Maksima Gorkog|5|Novi Sad|Srbija
-19|Bulevar Evrope|210|Novi Sad|Srbija
-20|Temerinska|77|Novi Sad|Srbija
-21|Andriceva|1|Novi Sad|Srbija
-22|Selimoviceva|2|Novi Sad|Srbija
-23|Kisova|3|Novi Sad|Srbija
-24|Njegoseva|11|Beograd|Srbija
-25|Kolarceva|4|Beograd|Srbija
-26|Vuka Karadzica|6|Beograd|Srbija
-27|Trg Republike|2|Beograd|Srbija
-28|Knez Mihailova|44|Beograd|Srbija
-29|Ban Jelaciceva|10|Zagreb|Hrvatska
-30|Ilica|99|Zagreb|Hrvatska
-31|Kralja Tomislava|7|Split|Hrvatska
-32|Stradun|15|Dubrovnik|Hrvatska
-33|Ferhadija|8|Sarajevo|BiH
-34|Zelenih beretki|12|Sarajevo|BiH
-35|Bulevar|25|Banja Luka|BiH
-36|Kralja Petra I|18|Banja Luka|BiH
-37|Makedonska|5|Skoplje|Severna Makedonija
-38|Partizanska|60|Skoplje|Severna Makedonija
-39|Dunavska|3|Sombor|Srbija
-40|Glavna|120|Zrenjanin|Srbija
+1|Bulevar Oslobodjenja|88|Novi Sad|Serbia
+2|Bulevar Evrope|14|Novi Sad|Serbia
+3|Kralja Petra I|23|Novi Sad|Serbia
+4|Narodnog Fronta|5|Novi Sad|Serbia
+5|Vojvode Stepe|112|Belgrade|Serbia
+6|Knez Mihailova|12|Belgrade|Serbia
+7|Cara Dusana|44|Belgrade|Serbia
+8|Zmaj Jovina|7|Novi Sad|Serbia
+9|Gogoljeva|16|Novi Sad|Serbia
+10|Bulevar Patrijarha Pavla|90|Novi Sad|Serbia
+11|Strazilovska|21|Novi Sad|Serbia
+12|Futoska|30|Novi Sad|Serbia
+13|Jevrejska|10|Novi Sad|Serbia
+14|Maksima Gorkog|9|Novi Sad|Serbia
+15|Bulevar Kralja Aleksandra|73|Belgrade|Serbia
+16|Nemanjina|4|Belgrade|Serbia
+17|Ruzveltova|33|Belgrade|Serbia
+18|Trg Slobode|1|Novi Sad|Serbia
+19|Kosovska|18|Novi Sad|Serbia
+20|Veselina Maslese|2|Novi Sad|Serbia
+21|Dunavska|19|Novi Sad|Serbia
+22|Vladike Platona|8|Banja Luka|Bosnia and Herzegovina
+23|Titova|55|Sarajevo|Bosnia and Herzegovina
+24|Njegoseva|11|Podgorica|Montenegro
+25|Viale Romagna|47|Milan|Italy
+26|Via Pacini|14|Milan|Italy
+27|Via Sarfatti|25|Milan|Italy
+28|Ulica Laze Kostica|6|Novi Sad|Serbia
+29|Bulevar Mihajla Pupina|3|Novi Sad|Serbia
+30|Palmoticeva|9|Belgrade|Serbia
+31|Kraljice Natalije|27|Belgrade|Serbia
+32|Svetog Save|15|Nis|Serbia
+33|Cara Lazara|9|Kragujevac|Serbia
+34|Hilandarska|40|Belgrade|Serbia
+35|Puskinova|6|Novi Sad|Serbia
