@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BookFair.WPF.Views"
         xmlns:loc="clr-namespace:BookFair.WPF.Localization"
         mc:Ignorable="d"
-        Title="{loc:Loc AddAuthor_Title}" Height="600" Width="550"
+        Title="{loc:Loc AddAuthor_Title}" Height="600" Width="680"
         WindowStartupLocation="CenterOwner">
 
     <Window.Resources>
@@ -18,7 +18,7 @@
                    Foreground="Red"
                    Margin="5,0,0,0"
                    VerticalAlignment="Center"
-                   Width="160"
+                   Width="200"
                    TextWrapping="Wrap"/>
             </DockPanel>
         </ControlTemplate>
@@ -31,77 +31,77 @@
         <TextBox Text="{Binding Path=Author.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="PrezimeInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,10,10,0" Width="260" Height="30"/>
+                 Margin="170,10,10,0" Width="220" Height="30"/>
 
         <!-- Ime -->
         <Label Content="{loc:Loc AddAuthor_FirstName}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0"/>
         <TextBox Text="{Binding Path=Author.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="ImeInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,50,10,0" Width="260" Height="30"/>
+                 Margin="170,50,10,0" Width="220" Height="30"/>
 
         <!-- Datum rodjenja -->
         <Label Content="{loc:Loc AddAuthor_DateOfBirth}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,90,0,0"/>
         <DatePicker SelectedDate="{Binding Path=Author.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     x:Name="DatumRodjenjaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Margin="100,90,10,0" Width="260"/>
+                    Margin="170,90,10,0" Width="220"/>
 
         <!-- Ulica -->
         <Label Content="{loc:Loc AddAuthor_Street}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,130,0,0"/>
         <TextBox Text="{Binding Path=Author.Street, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="UlicaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,130,10,0" Width="260" Height="30"/>
+                 Margin="170,130,10,0" Width="220" Height="30"/>
 
         <!-- Broj -->
         <Label Content="{loc:Loc AddAuthor_Number}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,170,0,0"/>
         <TextBox Text="{Binding Path=Author.Number, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="BrojInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,170,10,0" Width="260" Height="30"/>
+                 Margin="170,170,10,0" Width="220" Height="30"/>
 
         <!-- Grad -->
         <Label Content="{loc:Loc AddAuthor_City}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,210,0,0"/>
         <TextBox Text="{Binding Path=Author.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="GradInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,210,10,0" Width="260" Height="30"/>
+                 Margin="170,210,10,0" Width="220" Height="30"/>
 
         <!-- Drzava -->
         <Label Content="{loc:Loc AddAuthor_Country}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,250,0,0"/>
         <TextBox Text="{Binding Path=Author.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="DrzavaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,250,10,0" Width="260" Height="30"/>
+                 Margin="170,250,10,0" Width="220" Height="30"/>
 
         <!-- Telefon -->
         <Label Content="{loc:Loc AddAuthor_Phone}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,290,0,0"/>
         <TextBox Text="{Binding Path=Author.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="TelefonInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,290,10,0" Width="260" Height="30"/>
+                 Margin="170,290,10,0" Width="220" Height="30"/>
 
         <!-- Email -->
         <Label Content="{loc:Loc AddAuthor_Email}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,330,0,0"/>
         <TextBox Text="{Binding Path=Author.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="EmailInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,330,10,0" Width="260" Height="30"/>
+                 Margin="170,330,10,0" Width="220" Height="30"/>
 
         <!-- Broj licne karte -->
         <Label Content="{loc:Loc AddAuthor_IdCard}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,370,0,0"/>
         <TextBox Text="{Binding Path=Author.IdCardNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="LicnaInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,370,10,0" Width="260" Height="30"/>
+                 Margin="170,370,10,0" Width="220" Height="30"/>
 
         <!-- Godine iskustva -->
         <Label Content="{loc:Loc AddAuthor_YearsOfExperience}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,410,0,0"/>
         <TextBox Text="{Binding Path=Author.YearsOfExperience, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  x:Name="GodineInput" VerticalAlignment="Top" HorizontalAlignment="Left"
-                 Margin="100,410,10,0" Width="260" Height="30"/>
+                 Margin="170,410,10,0" Width="220" Height="30"/>
 
         <!-- Odustani dugme (LEVO) -->
         <Button Content="{loc:Loc Btn_Cancel}"

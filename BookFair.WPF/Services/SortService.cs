@@ -34,8 +34,8 @@ namespace BookFair.WPF.Services
                     "LastName" => source.OrderBy(v => v.LastName),
                     "VisitorStatus" => source.OrderBy(v => v.VisitorStatus),
                     "Address" => source.OrderBy(v => $"{v.Address.City} {v.Address.Street} {v.Address.Number}"),
-                    "MembershipNumberCard" => source.OrderBy(v => v.MembershipNumberCard)
-                                                   .ThenBy(v => v.CurrentYearOfMembership),
+                    "MembershipNumberCard" => source.OrderBy(v => ParseCardNumber(v.MembershipNumberCard))
+                                                    .ThenBy(v => ParseCardYear(v.MembershipNumberCard)),
                     _ => source.OrderBy(v => v.LastName)
                 };
             }
@@ -46,10 +46,24 @@ namespace BookFair.WPF.Services
                 "LastName" => source.OrderByDescending(v => v.LastName),
                 "VisitorStatus" => source.OrderByDescending(v => v.VisitorStatus),
                 "Address" => source.OrderByDescending(v => $"{v.Address.City} {v.Address.Street} {v.Address.Number}"),
-                "MembershipNumberCard" => source.OrderByDescending(v => v.MembershipNumberCard)
-                                               .ThenByDescending(v => v.CurrentYearOfMembership),
+                "MembershipNumberCard" => source.OrderByDescending(v => ParseCardNumber(v.MembershipNumberCard))
+                                                .ThenByDescending(v => ParseCardYear(v.MembershipNumberCard)),
                 _ => source.OrderByDescending(v => v.LastName)
             };
+        }
+
+        private static int ParseCardNumber(string card)
+        {
+            if (string.IsNullOrEmpty(card)) return 0;
+            var parts = card.Split('-');
+            return parts.Length >= 2 && int.TryParse(parts[1], out int n) ? n : 0;
+        }
+
+        private static int ParseCardYear(string card)
+        {
+            if (string.IsNullOrEmpty(card)) return 0;
+            var parts = card.Split('-');
+            return parts.Length >= 3 && int.TryParse(parts[2], out int y) ? y : 0;
         }
     }
 }

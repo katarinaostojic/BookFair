@@ -705,6 +705,9 @@
   <data name="Validation_Required_Number" xml:space="preserve">
     <value>Broj je obavezan!</value>
   </data>
+	<data name="Validation_Number_Format" xml:space="preserve">
+		<value>Broj nije u ispravnom formatu! (npr. 25 ili 25a)</value>
+  </data>
   <data name="Msg_AddVisitor_Invalid" xml:space="preserve">
     <value>Posetilac ne može biti dodat. Nisu sva polja validno popunjena.</value>
   </data>

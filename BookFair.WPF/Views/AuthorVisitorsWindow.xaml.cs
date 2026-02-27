@@ -78,6 +78,8 @@ namespace BookFair.WPF.Views
             VisitorsView.Refresh();
         }
 
+        
+
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

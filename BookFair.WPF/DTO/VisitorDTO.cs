@@ -95,6 +95,7 @@ namespace BookFair.WPF.DTO
         private readonly Regex _emailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
         private readonly Regex _phoneRegex = new Regex(@"^0\d{2}/\d{3}-\d{3,4}$");
         private readonly Regex _cardNumberRegex = new Regex(@"^[A-Z]{2}-[0-9]+-[0-9]+$");
+        private readonly Regex _addressNumberRegex = new Regex(@"^[1-9][0-9]*[a-zA-Z]?$");
 
         public string Error => null;
 
@@ -163,6 +164,7 @@ namespace BookFair.WPF.DTO
                 else if (columnName == nameof(Number))
                 {
                     if (string.IsNullOrWhiteSpace(Number)) return T("Validation_Required_Number");
+                    if (!_addressNumberRegex.IsMatch(Number)) return T("Validation_Number_Format");
                 }
 
                 return null;

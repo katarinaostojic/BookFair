@@ -240,6 +240,9 @@
   <data name="Col_Visitor_Address" xml:space="preserve">
     <value>Address</value>
   </data>
+  <data name="Validation_Number_Format" xml:space="preserve">
+	<value>Number is not in correct format! (e.g. 25 or 25a)</value>
+  </data>
   <data name="Col_Visitor_Status" xml:space="preserve">
     <value>Status</value>
   </data>
