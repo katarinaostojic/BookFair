@@ -1017,11 +1017,65 @@ namespace BookFair.WPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Morate odabrati bar jednog autora..
+        /// </summary>
+        public static string Err_Book_MustHaveAuthor {
+            get {
+                return ResourceManager.GetString("Err_Book_MustHaveAuthor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjiga nije pronađena..
+        /// </summary>
+        public static string Err_Book_NotFound {
+            get {
+                return ResourceManager.GetString("Err_Book_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autor ne može biti obrisan jer je povezan sa knjigama..
+        /// </summary>
+        public static string Err_DeleteAuthor_HasBooks {
+            get {
+                return ResourceManager.GetString("Err_DeleteAuthor_HasBooks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autor ne može biti obrisan jer je postavljen kao šef izdavača..
+        /// </summary>
+        public static string Err_DeleteAuthor_IsHead {
+            get {
+                return ResourceManager.GetString("Err_DeleteAuthor_IsHead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu..
         /// </summary>
         public static string Err_DeleteBook_HasPurchases {
             get {
                 return ResourceManager.GetString("Err_DeleteBook_HasPurchases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izdavač nije pronađen..
+        /// </summary>
+        public static string Err_Publisher_NotFound {
+            get {
+                return ResourceManager.GetString("Err_Publisher_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena mora biti u opsegu 1-5..
+        /// </summary>
+        public static string Err_Rating_OutOfRange {
+            get {
+                return ResourceManager.GetString("Err_Rating_OutOfRange", resourceCulture);
             }
         }
         

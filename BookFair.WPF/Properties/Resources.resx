@@ -899,4 +899,24 @@
 	<data name="Val_Purchase_Date_Required" xml:space="preserve">
   <value>Datum kupovine je obavezan.</value>
 </data>
+	<data name="Err_DeleteAuthor_HasBooks" xml:space="preserve">
+  <value>Autor ne može biti obrisan jer je povezan sa knjigama.</value>
+</data>
+	<data name="Err_DeleteAuthor_IsHead" xml:space="preserve">
+  <value>Autor ne može biti obrisan jer je postavljen kao šef izdavača.</value>
+</data>
+
+	<data name="Err_Book_MustHaveAuthor" xml:space="preserve">
+  <value>Morate odabrati bar jednog autora.</value>
+</data>
+	<data name="Err_Book_NotFound" xml:space="preserve">
+  <value>Knjiga nije pronađena.</value>
+</data>
+	<data name="Err_Publisher_NotFound" xml:space="preserve">
+  <value>Izdavač nije pronađen.</value>
+</data>
+
+	<data name="Err_Rating_OutOfRange" xml:space="preserve">
+  <value>Ocena mora biti u opsegu 1-5.</value>
+</data>
 </root>

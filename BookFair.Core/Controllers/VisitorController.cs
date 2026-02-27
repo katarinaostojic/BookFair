@@ -123,7 +123,7 @@ namespace BookFair.Core.Controllers
         public Purchase AddPurchaseFromWishlist(int visitorId, int bookId, DateOnly purchaseDate, int rating)
         {
             if (rating < 1 || rating > 5)
-                throw new ArgumentOutOfRangeException(nameof(rating), "Ocena mora biti u opsegu 1-5.");
+                throw new ArgumentOutOfRangeException(nameof(rating), "Err_Rating_OutOfRange");
 
             // ukloni iz liste želja
             _visitorBookDAO.RemoveWishlist(visitorId, bookId);
