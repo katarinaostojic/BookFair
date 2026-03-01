@@ -15,6 +15,7 @@ using System.Linq;
 using System.Windows.Input;
 using System.Windows.Data;
 using System.Globalization;
+using BookFair.WPF.DTO;
 
 namespace BookFair.WPF
 {
@@ -24,11 +25,11 @@ namespace BookFair.WPF
 
         public AppData AppData { get; private set; }
 
-        public ObservableCollection<Author> Authors { get; set; }
-        public Author SelectedAuthor { get; set; }
+        public ObservableCollection<AuthorDTO> Authors { get; set; }
+        public AuthorDTO SelectedAuthor { get; set; }
 
-        public ObservableCollection<Book> Books { get; set; }
-        public Book SelectedBook { get; set; }
+        public ObservableCollection<BookDTO> Books { get; set; }
+        public BookDTO SelectedBook { get; set; }
 
         public ObservableCollection<Visitor> Visitors { get; set; }
         public Visitor SelectedVisitor { get; set; }
@@ -51,12 +52,12 @@ namespace BookFair.WPF
         private ListSortDirection _sortDirection = ListSortDirection.Ascending;
 
         // AUTHORS paging
-        public ObservableCollection<Author> PagedAuthors { get; } = new();
+        public ObservableCollection<AuthorDTO> PagedAuthors { get; } = new();
         private int _authorsPageIndex = 0;
         private int _authorsTotalPages = 1;
 
         // BOOKS paging
-        public ObservableCollection<Book> PagedBooks { get; } = new();
+        public ObservableCollection<BookDTO> PagedBooks { get; } = new();
         private int _booksPageIndex = 0;
         private int _booksTotalPages = 1;
 
@@ -123,8 +124,8 @@ namespace BookFair.WPF
 
             AppData = new AppData();
 
-            Authors = new ObservableCollection<Author>();
-            Books = new ObservableCollection<Book>();
+            Authors = new ObservableCollection<AuthorDTO>();
+            Books = new ObservableCollection<BookDTO>();
             Visitors = new ObservableCollection<Visitor>();
 
             _authorsView = CollectionViewSource.GetDefaultView(Authors);
@@ -210,11 +211,11 @@ namespace BookFair.WPF
         {
             Authors.Clear();
             foreach (var a in AppData.AuthorController.GetAllAuthors())
-                Authors.Add(a);
+                Authors.Add(new AuthorDTO(a));
 
             Books.Clear();
             foreach (var b in AppData.BookController.GetAllBooks())
-                Books.Add(b);
+                Books.Add(new BookDTO(b));
 
             var visitorsFromDb = AppData.VisitorController.GetAllVisitors();
 
@@ -265,7 +266,7 @@ namespace BookFair.WPF
         {
             if (resetToFirstPage) _authorsPageIndex = 0;
 
-            var pageItems = PagingService.Page(_authorsView.Cast<Author>(), ref _authorsPageIndex, PageSize, out _authorsTotalPages);
+            var pageItems = PagingService.Page(_authorsView.Cast<AuthorDTO>(), ref _authorsPageIndex, PageSize, out _authorsTotalPages);
 
             PagedAuthors.Clear();
             foreach (var a in pageItems) PagedAuthors.Add(a);
@@ -279,7 +280,7 @@ namespace BookFair.WPF
         {
             if (resetToFirstPage) _booksPageIndex = 0;
 
-            var pageItems = PagingService.Page(_booksView.Cast<Book>(), ref _booksPageIndex, PageSize, out _booksTotalPages);
+            var pageItems = PagingService.Page(_booksView.Cast<BookDTO>(), ref _booksPageIndex, PageSize, out _booksTotalPages);
 
             PagedBooks.Clear();
             foreach (var b in pageItems) PagedBooks.Add(b);
@@ -326,7 +327,9 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditAuthorWindow(AppData.AuthorController, AppData.BookController, SelectedAuthor);
+                var author = AppData.AuthorController.GetAllAuthors()
+                .First(a => a.Id == SelectedAuthor.Id);      // dohvati model po ID-u iz DTO-a
+                var win = new EditAuthorWindow(AppData.AuthorController, AppData.BookController, author);
                 win.Owner = this;
                 win.ShowDialog();
                 Update();
@@ -341,7 +344,10 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var win = new EditBookWindow(AppData.BookController, SelectedBook) { Owner = this };
+                var book = AppData.BookController.GetAllBooks()
+                .First(b => b.Id == SelectedBook.Id);
+                var win = new EditBookWindow(AppData.BookController, book)
+                { Owner = this };
                 win.ShowDialog();
                 Update();
                 return;
@@ -588,7 +594,7 @@ namespace BookFair.WPF
 
         private bool AuthorFilter(object item)
         {
-            if (item is not Author a) return false;
+            if (item is not AuthorDTO a) return false;
 
             if (_authorQueryParts.Count == 0) return true;
 
@@ -601,7 +607,7 @@ namespace BookFair.WPF
 
         private bool BookFilter(object item)
         {
-            if (item is not Book b) return false;
+            if (item is not BookDTO b) return false;
 
             if (string.IsNullOrWhiteSpace(_bookQuery)) return true;
 
@@ -650,7 +656,9 @@ namespace BookFair.WPF
                 return;
             }
 
-            var win = new AuthorVisitorsWindow(AppData.VisitorController, SelectedAuthor)
+            var author = AppData.AuthorController.GetAllAuthors()
+            .First(a => a.Id == SelectedAuthor.Id);
+            var win = new AuthorVisitorsWindow(AppData.VisitorController, author)
             {
                 Owner = this
             };

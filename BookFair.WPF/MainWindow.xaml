@@ -208,7 +208,8 @@
                               IsReadOnly="True"
                               Margin="6"
                               Sorting="VisitorsGrid_Sorting"
-                              RowHeight="18.28"
+                              RowHeight="18"
+                              Height="318.5"
                               ColumnHeaderHeight="24">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{loc:Loc Col_Visitor_MembershipNumber}"
@@ -328,6 +329,7 @@
                               IsReadOnly="True"
                               Sorting="AuthorsGrid_Sorting"
                               RowHeight="18.28"
+                              Height="318.5"
                               ColumnHeaderHeight="24">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{loc:Loc Col_Author_FirstName}" Binding="{Binding FirstName}" SortMemberPath="FirstName" Width="*"/>
@@ -401,6 +403,7 @@
                               IsReadOnly="True"
                               Sorting="BooksGrid_Sorting"
                               RowHeight="18.28"
+                              Height="318.5"
                               ColumnHeaderHeight="24">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{loc:Loc Col_Book_ISBN}" Binding="{Binding ISBN}" SortMemberPath="ISBN" Width="*"/>
