@@ -1,4 +1,4 @@
-﻿using BookFair.Core.DAO;
+using BookFair.Core.DAO;
 using BookFair.Core.Models;
 using System;
 using System.Collections.Generic;
@@ -83,8 +83,6 @@ namespace BookFair.Console.Commands.PurchaseCommands
 
             Purchase newPurchase = new Purchase(visitorId, bookId, dob, rating, comment);
             _purchaseDao.AddPurchase(newPurchase);
-
-            _visitorDao.BindPurchasesAndCalculateScores(_purchaseDao.getAllPurchases());
 
             System.Console.WriteLine("\nSuccessfully saved Purchase!");
         }

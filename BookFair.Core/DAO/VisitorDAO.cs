@@ -1,4 +1,4 @@
-﻿using BookFair.Core.Models;
+using BookFair.Core.Models;
 using BookFair.Core.Storage;
 using System;
 using System.Collections.Generic;
@@ -121,26 +121,6 @@ public class VisitorDAO : Subject
         return new List<Visitor>(_visitors);
     }
 
-    public void BindPurchasesAndCalculateScores(List<Purchase> allPurchases)
-    {
-        foreach (var visitor in _visitors)
-        {
-            //Filtriramo kupovine samo za ovog posetioca
-            var visitorPurchases = allPurchases.Where(p => p.VisitorId == visitor.Id).ToList();
-
-            if (visitorPurchases.Count > 0)
-            {
-                visitor.AverageReviewScore = visitorPurchases.Average(p => p.Rating);
-            }
-            else
-            {
-                visitor.AverageReviewScore = 0;
-            }
-        }
-        _storage.Save(_visitors);
-    }
-
-
     public void UpdateSingleVisitorScore(int visitorId, List<Purchase> allPurchases)
     {
         Visitor? visitor = getVisitorId(visitorId);
@@ -155,25 +135,6 @@ public class VisitorDAO : Subject
 
         _storage.Save(_visitors);
     }
-
-
-    public void BindBooksToVisitors(List<Purchase> allPurchases)
-    {
-        foreach (var visitor in _visitors)
-        {
-            visitor.ListOfPurchasedBooks.Clear();
-
-            // Pronalazimo sve knjige koje je ovaj posetilac kupio
-            var visitorBooks = allPurchases
-                .Where(p => p.VisitorId == visitor.Id && p.PurchasedBook != null)
-                .Select(p => p.PurchasedBook)
-                .ToList();
-
-            visitor.ListOfPurchasedBooks.AddRange(visitorBooks);
-        }
-    }
-
-
 
 
 }

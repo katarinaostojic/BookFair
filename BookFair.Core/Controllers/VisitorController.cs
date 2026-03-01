@@ -1,4 +1,4 @@
-﻿using BookFair.Core.DAO;
+using BookFair.Core.DAO;
 using BookFair.Core.Models;
 using BookFair.Core.Observer;
 using System;
@@ -118,6 +118,40 @@ namespace BookFair.Core.Controllers
             return _purchaseDAO.getAllPurchases()
                 .Where(p => p.VisitorId == visitorId)
                 .ToList();
+        }
+
+        public void BindPurchasesAndCalculateScores(List<Purchase> allPurchases)
+        {
+            var visitors = _visitorDAO.getAllVisitors();
+
+            foreach (var visitor in visitors)
+            {
+                var visitorPurchases = allPurchases
+                    .Where(p => p.VisitorId == visitor.Id)
+                    .ToList();
+
+                visitor.AverageReviewScore =
+                    visitorPurchases.Count > 0
+                        ? visitorPurchases.Average(p => p.Rating)
+                        : 0;
+            }
+        }
+
+        public void BindBooksToVisitors(List<Purchase> allPurchases)
+        {
+            var visitors = _visitorDAO.getAllVisitors();
+
+            foreach (var visitor in visitors)
+            {
+                visitor.ListOfPurchasedBooks.Clear();
+
+                var visitorBooks = allPurchases
+                    .Where(p => p.VisitorId == visitor.Id && p.PurchasedBook != null)
+                    .Select(p => p.PurchasedBook!)
+                    .ToList();
+
+                visitor.ListOfPurchasedBooks.AddRange(visitorBooks);
+            }
         }
 
         public Purchase AddPurchaseFromWishlist(int visitorId, int bookId, DateOnly purchaseDate, int rating)

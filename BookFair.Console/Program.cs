@@ -1,4 +1,5 @@
-﻿using BookFair.Console.Controllers;
+using BookFair.Console.Controllers;
+using BookFair.Core.Controllers;
 using BookFair.Core.DAO;
 
 namespace BookFair.Console
@@ -16,18 +17,17 @@ namespace BookFair.Console
             PurchaseDAO purchaseDao = new PurchaseDAO(visitorDao, bookDao);
             VisitorBookDAO visitorBookDao = new VisitorBookDAO();
 
-            visitorDao.BindPurchasesAndCalculateScores(purchaseDao.getAllPurchases());
+            var coreVisitorController = new VisitorController(visitorDao, addressDao, visitorBookDao, purchaseDao, bookDao);
 
-            visitorDao.BindBooksToVisitors(purchaseDao.getAllPurchases());
-
-
+            coreVisitorController.BindPurchasesAndCalculateScores(purchaseDao.getAllPurchases());
+            coreVisitorController.BindBooksToVisitors(purchaseDao.getAllPurchases());
 
             // za prikazivanje u publisheru authora i booka
             var sveKupovine = purchaseDao.getAllPurchases();
             var sveKnjige = bookDao.GetAllBooks();
 
-            visitorDao.BindPurchasesAndCalculateScores(sveKupovine);
-            visitorDao.BindBooksToVisitors(sveKupovine);
+            coreVisitorController.BindPurchasesAndCalculateScores(sveKupovine);
+            coreVisitorController.BindBooksToVisitors(sveKupovine);
 
             publisherDao.BindBooksAndAuthors(sveKnjige);
 

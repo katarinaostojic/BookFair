@@ -305,7 +305,7 @@
                                 Margin="0,0,6,0">
                             <Image Source="/Icons/srpski.jpg"
                                    Width="22"
-                                   Height="16"
+                                   Height="20"
                                    Stretch="UniformToFill"/>
                         </Button>
 
@@ -314,7 +314,7 @@
                                 Padding="2">
                             <Image Source="/Icons/english.png"
                                    Width="22"
-                                   Height="16"
+                                   Height="20"
                                    Stretch="UniformToFill"/>
                         </Button>
                     </StackPanel>
@@ -378,7 +378,7 @@
                                 Margin="0,0,6,0">
                             <Image Source="/Icons/srpski.jpg"
                                    Width="22"
-                                   Height="16"
+                                   Height="20"
                                    Stretch="UniformToFill"/>
                         </Button>
 
@@ -387,7 +387,7 @@
                                 Padding="2">
                             <Image Source="/Icons/english.png"
                                    Width="22"
-                                   Height="16"
+                                   Height="20"
                                    Stretch="UniformToFill"/>
                         </Button>
                     </StackPanel>
