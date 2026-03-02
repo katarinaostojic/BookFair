@@ -141,6 +141,7 @@ namespace BookFair.Core.Controllers
             if (isHead)
                 throw new InvalidOperationException("Err_DeleteAuthor_IsHead");
 
+            _authorBookDAO.RemoveByAuthorId(authorId);
             _authorDAO.RemoveAuthor(authorId);
         }
 
