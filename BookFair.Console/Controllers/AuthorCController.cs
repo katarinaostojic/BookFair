@@ -4,7 +4,7 @@ using System;
 
 namespace BookFair.Console.Controllers;
 
-public class AuthorController
+public class AuthorCController
 {
     private readonly AuthorDAO _authorDao;
     private readonly AddressDAO _addressDao;
@@ -16,7 +16,7 @@ public class AuthorController
     private readonly RemoveAuthorCommand _removeCommand;
     private readonly UpdateAuthorCommand _updateCommand;
 
-    public AuthorController(AuthorDAO authorDao, AddressDAO addressDao, AuthorBookDAO authorBookDao, BookDAO bookDao)
+    public AuthorCController(AuthorDAO authorDao, AddressDAO addressDao, AuthorBookDAO authorBookDao, BookDAO bookDao)
     {
         _authorDao = authorDao;
         _addressDao = addressDao;

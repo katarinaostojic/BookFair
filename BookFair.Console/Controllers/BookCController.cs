@@ -3,7 +3,7 @@ using BookFair.Console.Commands.BookCommands;
 
 namespace BookFair.Console.Controllers;
 
-public class BookController
+public class BookCController
 {
     private readonly BookDAO _bookDao;
     private readonly AuthorDAO _authorDao;
@@ -16,7 +16,7 @@ public class BookController
     private readonly RemoveBookCommand _removeCommand;
 
     // Dodat PublisherDAO u konstruktor
-    public BookController(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao, PublisherDAO publisherDao)
+    public BookCController(BookDAO bookDao, AuthorDAO authorDao, AuthorBookDAO authorBookDao, PublisherDAO publisherDao)
     {
         _bookDao = bookDao;
         _authorDao = authorDao;

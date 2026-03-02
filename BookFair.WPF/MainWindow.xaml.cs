@@ -327,8 +327,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var author = AppData.AuthorController.GetAllAuthors()
-                .First(a => a.Id == SelectedAuthor.Id);      // dohvati model po ID-u iz DTO-a
+                var author = AppData.AuthorController.GetAuthorById(SelectedAuthor.Id);
                 var win = new EditAuthorWindow(AppData.AuthorController, AppData.BookController, author);
                 win.Owner = this;
                 win.ShowDialog();
@@ -344,8 +343,7 @@ namespace BookFair.WPF
                     return;
                 }
 
-                var book = AppData.BookController.GetAllBooks()
-                .First(b => b.Id == SelectedBook.Id);
+                var book = AppData.BookController.GetBookById(SelectedBook.Id);
                 var win = new EditBookWindow(AppData.BookController, book)
                 { Owner = this };
                 win.ShowDialog();
@@ -557,7 +555,7 @@ namespace BookFair.WPF
 
         private void AuthorsGrid_Sorting(object sender, DataGridSortingEventArgs e)
         {
-            e.Handled = true;
+            e.Handled = true; //da bi sve a ne samo trenutnu stranicu
 
             var direction = SortService.Toggle(e.Column.SortDirection);
             SortService.ApplySort(_authorsView, e.Column.SortMemberPath, direction);
@@ -656,8 +654,7 @@ namespace BookFair.WPF
                 return;
             }
 
-            var author = AppData.AuthorController.GetAllAuthors()
-            .First(a => a.Id == SelectedAuthor.Id);
+            var author = AppData.AuthorController.GetAuthorById(SelectedAuthor.Id);
             var win = new AuthorVisitorsWindow(AppData.VisitorController, author)
             {
                 Owner = this

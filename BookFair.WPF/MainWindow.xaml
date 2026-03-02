@@ -334,8 +334,8 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{loc:Loc Col_Author_FirstName}" Binding="{Binding FirstName}" SortMemberPath="FirstName" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Author_LastName}" Binding="{Binding LastName}" SortMemberPath="LastName" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Col_Author_IdCardNumber}" Binding="{Binding IdCardNumber}" SortMemberPath="IdCardNumber" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Col_Author_DateOfBirth}" Binding="{Binding DateOfBirth}" SortMemberPath="DateOfBirth" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Author_IdCardNumber}" Binding="{Binding IdCardNumber}" CanUserSort="False" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Col_Author_DateOfBirth}" Binding="{Binding DateOfBirth, StringFormat=\{0:dd.MM.yyyy.\}}" CanUserSort="False" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Author_Email}" Binding="{Binding Email}" SortMemberPath="Email" Width="2*"/>
                         </DataGrid.Columns>
                     </DataGrid>

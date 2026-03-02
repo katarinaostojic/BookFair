@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookFair.Console.Controllers
 {
-    internal class PublisherController
+    internal class PublisherCController
     {
         private readonly PublisherDAO _publisherDao;
         private readonly AuthorDAO _authorDao;
@@ -19,7 +19,7 @@ namespace BookFair.Console.Controllers
         private readonly RemovePublisherCommand _removeCommand;
         private readonly UpdatePublisherCommand _updateCommand;
 
-        public PublisherController(PublisherDAO publisherDao, AuthorDAO authorDao, BookDAO bookDao)
+        public PublisherCController(PublisherDAO publisherDao, AuthorDAO authorDao, BookDAO bookDao)
         {
             _publisherDao = publisherDao;
             _authorDao = authorDao;

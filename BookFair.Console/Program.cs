@@ -33,10 +33,10 @@ namespace BookFair.Console
 
 
             AddressController addressController = new AddressController(addressDao);
-            AuthorController authorController = new AuthorController(authorDao, addressDao, authorBookDao, bookDao);
-            BookController bookController = new BookController(bookDao, authorDao, authorBookDao, publisherDao);
-            VisitorController visitorController = new VisitorController(visitorDao, addressDao, visitorBookDao, bookDao);
-            PublisherController publisherController = new PublisherController(publisherDao, authorDao, bookDao);
+            AuthorCController authorController = new AuthorCController(authorDao, addressDao, authorBookDao, bookDao);
+            BookCController bookController = new BookCController(bookDao, authorDao, authorBookDao, publisherDao);
+            VisitorCController visitorController = new VisitorCController(visitorDao, addressDao, visitorBookDao, bookDao);
+            PublisherCController publisherController = new PublisherCController(publisherDao, authorDao, bookDao);
             PurchaseController purchaseController = new PurchaseController(purchaseDao, visitorDao, bookDao);
 
             while (true)

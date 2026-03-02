@@ -121,16 +121,32 @@ namespace BookFair.Core.Controllers
 
         public void DeleteAuthor(int authorId)
         {
-            bool hasBooks = _authorBookDAO.GetAll().Any(ab => ab.AuthorId == authorId);
-            if (hasBooks)
-                throw new InvalidOperationException("Err_DeleteAuthor_HasBooks");
+            // Nađi sve knjige ovog autora
+            var authorBookIds = _authorBookDAO.GetAll()
+                .Where(ab => ab.AuthorId == authorId)
+                .Select(ab => ab.BookId)
+                .ToList();
+
+            // Za svaku knjigu proveri koliko autora ima
+            foreach (var bookId in authorBookIds)
+            {
+                var authorCount = _authorBookDAO.GetAll()
+                    .Count(ab => ab.BookId == bookId);
+
+                if (authorCount == 1)
+                    throw new InvalidOperationException("Err_DeleteAuthor_IsOnlyAuthor");
+            }
 
             bool isHead = _publisherDAO.GetAllPublishers().Any(p => p.AuthorId == authorId);
             if (isHead)
                 throw new InvalidOperationException("Err_DeleteAuthor_IsHead");
 
             _authorDAO.RemoveAuthor(authorId);
+        }
 
+        public Author GetAuthorById(int id)
+        {
+            return GetAllAuthors().FirstOrDefault(a => a.Id == id);
         }
 
         private void EnsureUniqueIdCard(Author author)

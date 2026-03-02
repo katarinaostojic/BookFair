@@ -34,19 +34,6 @@ namespace BookFair.Core.Controllers
         public List<Author> GetAllAuthors() => _authorDAO.GetAllAuthors();
         public List<Publisher> GetAllPublishers() => _publisherDAO.GetAllPublishers();
 
-        private void EnsureUniqueISBN(Book book)
-        {
-            string isbn = (book.ISBN ?? "").Trim();
-            if (string.IsNullOrWhiteSpace(isbn)) return;
-
-            bool exists = _bookDAO.GetAllBooks().Any(b =>
-                b.Id != book.Id &&
-                string.Equals((b.ISBN ?? "").Trim(), isbn, StringComparison.OrdinalIgnoreCase));
-
-            if (exists)
-                throw new InvalidOperationException("Err_Unique_ISBN");
-        }
-
         // izdavac_knjige - knjige izdavaca
         public List<Book> GetBooksByPublisher(int publisherId)
         {
@@ -142,6 +129,24 @@ namespace BookFair.Core.Controllers
 
             // brisanje
             _bookDAO.RemoveBook(bookId);
+        }
+
+        public Book GetBookById(int id)
+        {
+            return GetAllBooks().FirstOrDefault(b => b.Id == id);
+        }
+
+        private void EnsureUniqueISBN(Book book)
+        {
+            string isbn = (book.ISBN ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(isbn)) return;
+
+            bool exists = _bookDAO.GetAllBooks().Any(b =>
+                b.Id != book.Id &&
+                string.Equals((b.ISBN ?? "").Trim(), isbn, StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+                throw new InvalidOperationException("Err_Unique_ISBN");
         }
     }
 }

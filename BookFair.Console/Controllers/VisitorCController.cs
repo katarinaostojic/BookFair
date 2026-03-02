@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookFair.Console.Controllers
 {
-    public class VisitorController
+    public class VisitorCController
     {
         private readonly VisitorDAO _visitorDao;
         private readonly AddressDAO _addressDao;
@@ -20,7 +20,7 @@ namespace BookFair.Console.Controllers
         private readonly RemoveVisitorCommand _removeCommand;
         private readonly UpdateVisitorCommand _updateCommand;
 
-        public VisitorController(VisitorDAO visitorDao, AddressDAO addressDao, VisitorBookDAO visitorBookDao, BookDAO bookDao)
+        public VisitorCController(VisitorDAO visitorDao, AddressDAO addressDao, VisitorBookDAO visitorBookDao, BookDAO bookDao)
         {
             _visitorDao = visitorDao;
             _addressDao = addressDao;

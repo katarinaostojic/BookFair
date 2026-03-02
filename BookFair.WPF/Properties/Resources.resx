@@ -705,8 +705,8 @@
   <data name="Validation_Required_Number" xml:space="preserve">
     <value>Broj je obavezan!</value>
   </data>
-	<data name="Validation_Number_Format" xml:space="preserve">
-		<value>Broj nije u ispravnom formatu! (npr. 25 ili 25a)</value>
+  <data name="Validation_Number_Format" xml:space="preserve">
+    <value>Broj nije u ispravnom formatu! (npr. 25 ili 25a)</value>
   </data>
   <data name="Msg_AddVisitor_Invalid" xml:space="preserve">
     <value>Posetilac ne može biti dodat. Nisu sva polja validno popunjena.</value>
@@ -893,33 +893,34 @@
   <data name="Err_DeleteBook_HasPurchases" xml:space="preserve">
     <value>Knjigu nije moguće obrisati jer postoje evidentirane kupovine za ovu knjigu.</value>
   </data>
-	<data name="Val_Purchase_Rating_Required" xml:space="preserve">
-  <value>Ocena je obavezna.</value>
-</data>
-	<data name="Val_Purchase_Rating_Int" xml:space="preserve">
-  <value>Ocena mora biti ceo broj od 1 do 5.</value>
-</data>
-	<data name="Val_Purchase_Date_Required" xml:space="preserve">
-  <value>Datum kupovine je obavezan.</value>
-</data>
-	<data name="Err_DeleteAuthor_HasBooks" xml:space="preserve">
-  <value>Autor ne može biti obrisan jer je povezan sa knjigama.</value>
-</data>
-	<data name="Err_DeleteAuthor_IsHead" xml:space="preserve">
-  <value>Autor ne može biti obrisan jer je postavljen kao šef izdavača.</value>
-</data>
-
-	<data name="Err_Book_MustHaveAuthor" xml:space="preserve">
-  <value>Morate odabrati bar jednog autora.</value>
-</data>
-	<data name="Err_Book_NotFound" xml:space="preserve">
-  <value>Knjiga nije pronađena.</value>
-</data>
-	<data name="Err_Publisher_NotFound" xml:space="preserve">
-  <value>Izdavač nije pronađen.</value>
-</data>
-
-	<data name="Err_Rating_OutOfRange" xml:space="preserve">
-  <value>Ocena mora biti u opsegu 1-5.</value>
-</data>
+  <data name="Val_Purchase_Rating_Required" xml:space="preserve">
+    <value>Ocena je obavezna.</value>
+  </data>
+  <data name="Val_Purchase_Rating_Int" xml:space="preserve">
+    <value>Ocena mora biti ceo broj od 1 do 5.</value>
+  </data>
+  <data name="Val_Purchase_Date_Required" xml:space="preserve">
+    <value>Datum kupovine je obavezan.</value>
+  </data>
+  <data name="Err_DeleteAuthor_HasBooks" xml:space="preserve">
+    <value>Autor ne može biti obrisan jer je povezan sa knjigama.</value>
+  </data>
+  <data name="Err_DeleteAuthor_IsHead" xml:space="preserve">
+    <value>Autor ne može biti obrisan jer je postavljen kao šef izdavača.</value>
+  </data>
+  <data name="Err_Book_MustHaveAuthor" xml:space="preserve">
+    <value>Morate odabrati bar jednog autora.</value>
+  </data>
+  <data name="Err_Book_NotFound" xml:space="preserve">
+    <value>Knjiga nije pronađena.</value>
+  </data>
+  <data name="Err_Publisher_NotFound" xml:space="preserve">
+    <value>Izdavač nije pronađen.</value>
+  </data>
+  <data name="Err_Rating_OutOfRange" xml:space="preserve">
+    <value>Ocena mora biti u opsegu 1-5.</value>
+  </data>
+  <data name="Err_DeleteAuthor_IsOnlyAuthor" xml:space="preserve">
+    <value>Autor ne može biti obrisan jer je jedini autor na nekoj knjizi!</value>
+  </data>
 </root>

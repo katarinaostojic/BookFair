@@ -240,9 +240,6 @@
   <data name="Col_Visitor_Address" xml:space="preserve">
     <value>Address</value>
   </data>
-  <data name="Validation_Number_Format" xml:space="preserve">
-	<value>Number is not in correct format! (e.g. 25 or 25a)</value>
-  </data>
   <data name="Col_Visitor_Status" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -708,6 +705,9 @@
   <data name="Validation_Required_Number" xml:space="preserve">
     <value>Number is required!</value>
   </data>
+  <data name="Validation_Number_Format" xml:space="preserve">
+    <value>Number is not in correct format! (e.g. 25 or 25a)</value>
+  </data>
   <data name="Msg_AddVisitor_Invalid" xml:space="preserve">
     <value>Visitor cannot be added. Not all fields are valid.</value>
   </data>
@@ -893,33 +893,35 @@
   <data name="Err_DeleteBook_HasPurchases" xml:space="preserve">
     <value>The book cannot be deleted because there are recorded purchases for this book.</value>
   </data>
-	<data name="Val_Purchase_Rating_Required" xml:space="preserve">
-  <value>Rating is required.</value>
-</data>
-	<data name="Val_Purchase_Rating_Int" xml:space="preserve">
-  <value>Rating must be an integer between 1 and 5.</value>
-</data>
-	<data name="Val_Purchase_Date_Required" xml:space="preserve">
-  <value>Purchase date is required.</value>
-</data>
-	<data name="Err_DeleteAuthor_HasBooks" xml:space="preserve">
-  <value>The author cannot be deleted because they are linked to books.</value>
-</data>
-	<data name="Err_DeleteAuthor_IsHead" xml:space="preserve">
-  <value>The author cannot be deleted because they are set as the publisher head.</value>
-</data>
-
-	<data name="Err_Book_MustHaveAuthor" xml:space="preserve">
-  <value>You must select at least one author.</value>
-</data>
-	<data name="Err_Book_NotFound" xml:space="preserve">
-  <value>Book not found.</value>
-</data>
-	<data name="Err_Publisher_NotFound" xml:space="preserve">
-  <value>Publisher not found.</value>
-</data>
-
-	<data name="Err_Rating_OutOfRange" xml:space="preserve">
-  <value>Rating must be in the range 1–5.</value>
-</data>
+  <data name="Val_Purchase_Rating_Required" xml:space="preserve">
+    <value>Rating is required.</value>
+  </data>
+  <data name="Val_Purchase_Rating_Int" xml:space="preserve">
+    <value>Rating must be an integer between 1 and 5.</value>
+  </data>
+  <data name="Val_Purchase_Date_Required" xml:space="preserve">
+    <value>Purchase date is required.</value>
+  </data>
+  <data name="Err_DeleteAuthor_HasBooks" xml:space="preserve">
+    <value>The author cannot be deleted because they are linked to books.</value>
+  </data>
+  <data name="Err_DeleteAuthor_IsHead" xml:space="preserve">
+    <value>The author cannot be deleted because they are set as the publisher head.</value>
+  </data>
+  <data name="Err_Book_MustHaveAuthor" xml:space="preserve">
+    <value>You must select at least one author.</value>
+  </data>
+  <data name="Err_Book_NotFound" xml:space="preserve">
+    <value>Book not found.</value>
+  </data>
+  <data name="Err_Publisher_NotFound" xml:space="preserve">
+    <value>Publisher not found.</value>
+  </data>
+  <data name="Err_Rating_OutOfRange" xml:space="preserve">
+    <value>Rating must be in the range 1–5.</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Err_DeleteAuthor_IsOnlyAuthor" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
 </root>
